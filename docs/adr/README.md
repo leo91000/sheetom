@@ -205,3 +205,4 @@ accepted. New ADRs should declare `status: accepted` or a supported
 | 0194 | [Validate legacy HSL channels and round-trip their alpha](./0194-validate-legacy-hsl-and-alpha.md) | accepted |
 | 0195 | [Preserve conditional import conditions and type stepped math before folding](./0195-preserve-conditional-imports-and-stepped-math.md) | accepted |
 | 0196 | [Preserve random sharing in authored calculations](./0196-preserve-random-sharing-in-authored-calculations.md) | accepted |
+| 0197 | [Reify Typed OM from owned CSS syntax](./0197-reify-typed-om-from-owned-css-syntax.md) | accepted |

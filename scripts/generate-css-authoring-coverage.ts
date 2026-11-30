@@ -5,14 +5,15 @@ import probes from "../compatibility/css-authoring-probes.json" with { type: "js
 import properties from "../compatibility/webref-property-branches.json" with { type: "json" };
 
 const excludedApi = new Set(["CSSAnimation", "CSSTransition", "StyleSheetList"]);
+const typedOmSuites = ["tests/typed-om.test.ts", "scripts/check-css-authoring-target.ts"];
 const apiSuites = {
-  CSS: ["tests/css-namespace.test.ts", "scripts/check-css-authoring-target.ts"],
+  CSS: ["tests/css-namespace.test.ts", ...typedOmSuites],
   StyleSheet: ["tests/css-namespace.test.ts", "tests/stylesheet-metadata.test.ts"],
   CSSStyleSheet: ["tests/replace.test.ts", "tests/insert-rule.test.ts", "tests/stylesheet-metadata.test.ts"],
   CSSStyleDeclaration: ["tests/declaration-css-text.test.ts", "tests/webidl-conversion.test.ts", "tests/custom-properties.test.ts"],
   CSSRule: ["tests/rule-webidl.test.ts", "tests/rule-identity.test.ts"],
   CSSRuleList: ["tests/rule-webidl.test.ts", "tests/rule-identity.test.ts"],
-  CSSStyleRule: ["tests/selector-text.test.ts", "tests/grouping-rules.test.ts"],
+  CSSStyleRule: ["tests/selector-text.test.ts", "tests/grouping-rules.test.ts", ...typedOmSuites],
   CSSGroupingRule: ["tests/grouping-rules.test.ts", "tests/rule-identity.test.ts"],
   CSSConditionRule: ["tests/grouping-rules.test.ts"],
   CSSMediaRule: ["tests/grouping-rules.test.ts"],
@@ -36,6 +37,34 @@ const apiSuites = {
   CSSPositionTryRule: ["tests/baseline-september.test.ts"],
   CSSPositionTryDescriptors: ["tests/baseline-september.test.ts"],
   CSSPropertyRule: ["tests/static-rule-interfaces.test.ts"],
+  CSSImageValue: typedOmSuites,
+  CSSKeywordValue: typedOmSuites,
+  CSSMathClamp: typedOmSuites,
+  CSSMathInvert: typedOmSuites,
+  CSSMathMax: typedOmSuites,
+  CSSMathMin: typedOmSuites,
+  CSSMathNegate: typedOmSuites,
+  CSSMathProduct: typedOmSuites,
+  CSSMathSum: typedOmSuites,
+  CSSMathValue: typedOmSuites,
+  CSSMatrixComponent: typedOmSuites,
+  CSSNumericArray: typedOmSuites,
+  CSSNumericValue: typedOmSuites,
+  CSSPerspective: typedOmSuites,
+  CSSRotate: typedOmSuites,
+  CSSScale: typedOmSuites,
+  CSSSkew: typedOmSuites,
+  CSSSkewX: typedOmSuites,
+  CSSSkewY: typedOmSuites,
+  CSSStyleValue: typedOmSuites,
+  CSSTransformComponent: typedOmSuites,
+  CSSTransformValue: typedOmSuites,
+  CSSTranslate: typedOmSuites,
+  CSSUnitValue: typedOmSuites,
+  CSSUnparsedValue: typedOmSuites,
+  CSSVariableReferenceValue: typedOmSuites,
+  StylePropertyMap: typedOmSuites,
+  StylePropertyMapReadOnly: typedOmSuites,
 };
 const surfaces = new Map();
 const features = [];
@@ -51,21 +80,13 @@ for (const feature of target.features) {
       dispositions.push({ key: branch.key, disposition: "dom-or-evaluation", reason: "Vertical orientation of table cells is a layout effect of the existing writing-mode grammar." });
       continue;
     }
-    if (["css-typed-om", "numeric-factory-functions"].includes(feature.id)) {
-      if (/^api\.(Element\.computedStyleMap|HTMLElement\.attributeStyleMap)$/u.test(branch.key)) {
-        dispositions.push({ key: branch.key, disposition: "dom-or-evaluation", reason: "Element attachment and computed styles are browser APIs." });
-      } else {
-        dispositions.push({ key: branch.key, disposition: "missing-authoring", reason: "Declared property maps and standalone typed values require a public Typed OM authoring API." });
-      }
-      continue;
-    }
     // Inheritance is evaluation; the accompanying ::backdrop syntax has its own probe.
     if (branch.key === "css.selectors.backdrop.inherit_from_originating_element") {
       dispositions.push({ key: branch.key, disposition: "dom-or-evaluation", reason: "Computed inheritance from the originating element; ::backdrop selector authoring is audited separately." });
       continue;
     }
     const [namespace, category, name] = branch.key.split(".");
-    if (namespace !== "css" && !(namespace === "api" && /^(CSS|StyleSheet|MediaList)/u.test(category))
+    if (namespace !== "css" && !(namespace === "api" && /^(CSS|StyleSheet|MediaList|StylePropertyMap)/u.test(category))
       || namespace === "api" && (excludedApi.has(category) || ["highlights_static", "registerProperty_static"].includes(name))) {
       dispositions.push({ key: branch.key, disposition: "dom-or-evaluation", reason: "DOM association, document registry, browser collection, rendering, or animation execution; accompanying CSS syntax is audited separately." });
       continue;

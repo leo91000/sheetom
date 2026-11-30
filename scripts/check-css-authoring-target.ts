@@ -3,6 +3,8 @@ import { writeFile } from "node:fs/promises";
 import { chromium, firefox } from "playwright-oracle";
 import { chromium as consumerChromium } from "playwright";
 import { chromium as baselineChromium } from "playwright-baseline";
+import target from "../compatibility/css-feature-target.json" with { type: "json" };
+import { observeTypedOM } from "./observe-typed-om.ts";
 import corpus from "../compatibility/css-authoring-probes.json" with { type: "json" };
 import propertyCorpus from "../compatibility/webref-property-branches.json" with { type: "json" };
 import { assertAuthoringRoundTrip, snapshotAuthoringRule as snapshotRule } from "./css-authoring-roundtrip.ts";
@@ -97,6 +99,16 @@ try {
   assert.equal(baselineBrowser.version(), "153.0.8010.12", "Review the alpha oracle before advancing evidence");
   assert.equal(mediaBrowser.version(), "153.0", "Review the media selector oracle before advancing evidence");
   const mismatches = [];
+  const factoryNames = target.features.find(feature => feature.id === "numeric-factory-functions").branches
+    .filter(branch => branch.eligible).map(branch => branch.key.slice("api.CSS.".length, -"_static".length));
+  const expectedTypedOM = await consumerPage.evaluate(({ source, factoryNames }) =>
+    (0, eval)(`(${source})`)(globalThis, factoryNames), { source: observeTypedOM.toString(), factoryNames });
+  for (const [backend, api] of backends) {
+    const actual = observeTypedOM(api, factoryNames);
+    try { assert.deepEqual(actual, expectedTypedOM); }
+    catch { mismatches.push({ id: "typed-om", backend, actual, expected: expectedTypedOM }); }
+  }
+
   const evaluator = `(function () { const snapshotRule = ${snapshotRule.toString()}; return ${observe.toString()}; })()`;
   for (const probe of corpus.probes) {
     const reference = probe.oracle ? references[probe.oracle] : page;
@@ -164,7 +176,7 @@ try {
   const identifiers = [...Array.from({ length: 256 }, (_, index) => String.fromCharCode(index)), "-", "-0x", "123", "é🐕", "\uD800", "\uDC00", "a\uD800b", "--name"];
   const expectedEscapes = await page.evaluate(values => values.map(value => CSS.escape(value)), identifiers);
   for (const [, api] of backends) assert.deepEqual(identifiers.map(value => api.CSS.escape(value)), expectedEscapes);
-  const report = { browser: browser.version(), baselineBrowser: baselineBrowser.version(), mediaSelectorBrowser: mediaBrowser.version(), consumerChromiumBrowser: consumerBrowser.version(), probes: corpus.probes.length, supportsChecksPerBackend: expectedSupports.length, escapeChecksPerBackend: identifiers.length, mismatches };
+  const report = { browser: browser.version(), baselineBrowser: baselineBrowser.version(), mediaSelectorBrowser: mediaBrowser.version(), consumerChromiumBrowser: consumerBrowser.version(), typedOMNumericFactories: factoryNames.length, probes: corpus.probes.length, supportsChecksPerBackend: expectedSupports.length, escapeChecksPerBackend: identifiers.length, mismatches };
   const reportPath = process.argv.find(argument => argument.startsWith("--report="))?.slice(9) ?? new URL("../target/css-authoring-target-report.json", import.meta.url);
   await writeFile(reportPath, `${JSON.stringify(report, null, 2)}\n`);
   console.log(JSON.stringify({ ...report, mismatches: mismatches.length }));

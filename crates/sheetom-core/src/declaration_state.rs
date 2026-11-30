@@ -259,6 +259,13 @@ impl DeclarationState {
         &self.records
     }
 
+    /// Source spelling of an individual authored declaration for Typed OM.
+    pub fn authored_property_value(&self, name: &str) -> Option<&str> {
+        let name = self.canonical_name(name)?;
+        let declaration = self.records.iter().find(|record| record.name == name)?;
+        Some(declaration.value.semantic_value()?.recovered().source())
+    }
+
     pub fn get_property_value(&self, name: &str) -> String {
         let hides_semantic_value =
             self.context == DeclarationContext::Style && property_alias_hides_value(name);

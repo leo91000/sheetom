@@ -4,9 +4,9 @@
   "evidenceGranularity": "Authoring surfaces: properties link to executable grammar profiles; selector/type/rule roots link to operation probes; APIs link to operation suites. BCD rendering subkeys do not imply evaluation support or a standalone test per compatibility key.",
   "summary": {
     "families": 338,
-    "authoringSurfaces": 618,
-    "authoringKeyRecords": 2910,
-    "missingAuthoringKeyRecords": 189,
+    "authoringSurfaces": 646,
+    "authoringKeyRecords": 3099,
+    "missingAuthoringKeyRecords": 0,
     "domOrEvaluationKeyRecords": 1138,
     "deferredKeyRecords": 484
   },
@@ -15,6 +15,7 @@
       "root": "api.CSS",
       "evidence": [
         "tests/css-namespace.test.ts",
+        "tests/typed-om.test.ts",
         "scripts/check-css-authoring-target.ts",
         "scripts/test-wasm-backend.ts"
       ],
@@ -86,6 +87,16 @@
       "probeIds": []
     },
     {
+      "root": "api.CSSImageValue",
+      "evidence": [
+        "tests/typed-om.test.ts",
+        "scripts/check-css-authoring-target.ts",
+        "scripts/test-wasm-backend.ts"
+      ],
+      "profileIds": [],
+      "probeIds": []
+    },
+    {
       "root": "api.CSSImportRule",
       "evidence": [
         "tests/parse-style-sheet.test.ts",
@@ -114,6 +125,16 @@
       "probeIds": []
     },
     {
+      "root": "api.CSSKeywordValue",
+      "evidence": [
+        "tests/typed-om.test.ts",
+        "scripts/check-css-authoring-target.ts",
+        "scripts/test-wasm-backend.ts"
+      ],
+      "profileIds": [],
+      "probeIds": []
+    },
+    {
       "root": "api.CSSLayerBlockRule",
       "evidence": [
         "tests/grouping-rules.test.ts",
@@ -126,6 +147,96 @@
       "root": "api.CSSLayerStatementRule",
       "evidence": [
         "tests/static-rule-interfaces.test.ts",
+        "scripts/test-wasm-backend.ts"
+      ],
+      "profileIds": [],
+      "probeIds": []
+    },
+    {
+      "root": "api.CSSMathClamp",
+      "evidence": [
+        "tests/typed-om.test.ts",
+        "scripts/check-css-authoring-target.ts",
+        "scripts/test-wasm-backend.ts"
+      ],
+      "profileIds": [],
+      "probeIds": []
+    },
+    {
+      "root": "api.CSSMathInvert",
+      "evidence": [
+        "tests/typed-om.test.ts",
+        "scripts/check-css-authoring-target.ts",
+        "scripts/test-wasm-backend.ts"
+      ],
+      "profileIds": [],
+      "probeIds": []
+    },
+    {
+      "root": "api.CSSMathMax",
+      "evidence": [
+        "tests/typed-om.test.ts",
+        "scripts/check-css-authoring-target.ts",
+        "scripts/test-wasm-backend.ts"
+      ],
+      "profileIds": [],
+      "probeIds": []
+    },
+    {
+      "root": "api.CSSMathMin",
+      "evidence": [
+        "tests/typed-om.test.ts",
+        "scripts/check-css-authoring-target.ts",
+        "scripts/test-wasm-backend.ts"
+      ],
+      "profileIds": [],
+      "probeIds": []
+    },
+    {
+      "root": "api.CSSMathNegate",
+      "evidence": [
+        "tests/typed-om.test.ts",
+        "scripts/check-css-authoring-target.ts",
+        "scripts/test-wasm-backend.ts"
+      ],
+      "profileIds": [],
+      "probeIds": []
+    },
+    {
+      "root": "api.CSSMathProduct",
+      "evidence": [
+        "tests/typed-om.test.ts",
+        "scripts/check-css-authoring-target.ts",
+        "scripts/test-wasm-backend.ts"
+      ],
+      "profileIds": [],
+      "probeIds": []
+    },
+    {
+      "root": "api.CSSMathSum",
+      "evidence": [
+        "tests/typed-om.test.ts",
+        "scripts/check-css-authoring-target.ts",
+        "scripts/test-wasm-backend.ts"
+      ],
+      "profileIds": [],
+      "probeIds": []
+    },
+    {
+      "root": "api.CSSMathValue",
+      "evidence": [
+        "tests/typed-om.test.ts",
+        "scripts/check-css-authoring-target.ts",
+        "scripts/test-wasm-backend.ts"
+      ],
+      "profileIds": [],
+      "probeIds": []
+    },
+    {
+      "root": "api.CSSMatrixComponent",
+      "evidence": [
+        "tests/typed-om.test.ts",
+        "scripts/check-css-authoring-target.ts",
         "scripts/test-wasm-backend.ts"
       ],
       "profileIds": [],
@@ -160,9 +271,39 @@
       "probeIds": []
     },
     {
+      "root": "api.CSSNumericArray",
+      "evidence": [
+        "tests/typed-om.test.ts",
+        "scripts/check-css-authoring-target.ts",
+        "scripts/test-wasm-backend.ts"
+      ],
+      "profileIds": [],
+      "probeIds": []
+    },
+    {
+      "root": "api.CSSNumericValue",
+      "evidence": [
+        "tests/typed-om.test.ts",
+        "scripts/check-css-authoring-target.ts",
+        "scripts/test-wasm-backend.ts"
+      ],
+      "profileIds": [],
+      "probeIds": []
+    },
+    {
       "root": "api.CSSPageRule",
       "evidence": [
         "tests/declaration-rules.test.ts",
+        "scripts/test-wasm-backend.ts"
+      ],
+      "profileIds": [],
+      "probeIds": []
+    },
+    {
+      "root": "api.CSSPerspective",
+      "evidence": [
+        "tests/typed-om.test.ts",
+        "scripts/check-css-authoring-target.ts",
         "scripts/test-wasm-backend.ts"
       ],
       "profileIds": [],
@@ -196,6 +337,16 @@
       "probeIds": []
     },
     {
+      "root": "api.CSSRotate",
+      "evidence": [
+        "tests/typed-om.test.ts",
+        "scripts/check-css-authoring-target.ts",
+        "scripts/test-wasm-backend.ts"
+      ],
+      "profileIds": [],
+      "probeIds": []
+    },
+    {
       "root": "api.CSSRule",
       "evidence": [
         "tests/rule-webidl.test.ts",
@@ -216,9 +367,49 @@
       "probeIds": []
     },
     {
+      "root": "api.CSSScale",
+      "evidence": [
+        "tests/typed-om.test.ts",
+        "scripts/check-css-authoring-target.ts",
+        "scripts/test-wasm-backend.ts"
+      ],
+      "profileIds": [],
+      "probeIds": []
+    },
+    {
       "root": "api.CSSScopeRule",
       "evidence": [
         "tests/grouping-rules.test.ts",
+        "scripts/test-wasm-backend.ts"
+      ],
+      "profileIds": [],
+      "probeIds": []
+    },
+    {
+      "root": "api.CSSSkew",
+      "evidence": [
+        "tests/typed-om.test.ts",
+        "scripts/check-css-authoring-target.ts",
+        "scripts/test-wasm-backend.ts"
+      ],
+      "profileIds": [],
+      "probeIds": []
+    },
+    {
+      "root": "api.CSSSkewX",
+      "evidence": [
+        "tests/typed-om.test.ts",
+        "scripts/check-css-authoring-target.ts",
+        "scripts/test-wasm-backend.ts"
+      ],
+      "profileIds": [],
+      "probeIds": []
+    },
+    {
+      "root": "api.CSSSkewY",
+      "evidence": [
+        "tests/typed-om.test.ts",
+        "scripts/check-css-authoring-target.ts",
         "scripts/test-wasm-backend.ts"
       ],
       "profileIds": [],
@@ -249,6 +440,8 @@
       "evidence": [
         "tests/selector-text.test.ts",
         "tests/grouping-rules.test.ts",
+        "tests/typed-om.test.ts",
+        "scripts/check-css-authoring-target.ts",
         "scripts/test-wasm-backend.ts"
       ],
       "profileIds": [],
@@ -266,9 +459,79 @@
       "probeIds": []
     },
     {
+      "root": "api.CSSStyleValue",
+      "evidence": [
+        "tests/typed-om.test.ts",
+        "scripts/check-css-authoring-target.ts",
+        "scripts/test-wasm-backend.ts"
+      ],
+      "profileIds": [],
+      "probeIds": []
+    },
+    {
       "root": "api.CSSSupportsRule",
       "evidence": [
         "tests/grouping-rules.test.ts",
+        "scripts/test-wasm-backend.ts"
+      ],
+      "profileIds": [],
+      "probeIds": []
+    },
+    {
+      "root": "api.CSSTransformComponent",
+      "evidence": [
+        "tests/typed-om.test.ts",
+        "scripts/check-css-authoring-target.ts",
+        "scripts/test-wasm-backend.ts"
+      ],
+      "profileIds": [],
+      "probeIds": []
+    },
+    {
+      "root": "api.CSSTransformValue",
+      "evidence": [
+        "tests/typed-om.test.ts",
+        "scripts/check-css-authoring-target.ts",
+        "scripts/test-wasm-backend.ts"
+      ],
+      "profileIds": [],
+      "probeIds": []
+    },
+    {
+      "root": "api.CSSTranslate",
+      "evidence": [
+        "tests/typed-om.test.ts",
+        "scripts/check-css-authoring-target.ts",
+        "scripts/test-wasm-backend.ts"
+      ],
+      "profileIds": [],
+      "probeIds": []
+    },
+    {
+      "root": "api.CSSUnitValue",
+      "evidence": [
+        "tests/typed-om.test.ts",
+        "scripts/check-css-authoring-target.ts",
+        "scripts/test-wasm-backend.ts"
+      ],
+      "profileIds": [],
+      "probeIds": []
+    },
+    {
+      "root": "api.CSSUnparsedValue",
+      "evidence": [
+        "tests/typed-om.test.ts",
+        "scripts/check-css-authoring-target.ts",
+        "scripts/test-wasm-backend.ts"
+      ],
+      "profileIds": [],
+      "probeIds": []
+    },
+    {
+      "root": "api.CSSVariableReferenceValue",
+      "evidence": [
+        "tests/typed-om.test.ts",
+        "scripts/check-css-authoring-target.ts",
         "scripts/test-wasm-backend.ts"
       ],
       "profileIds": [],
@@ -279,6 +542,26 @@
       "evidence": [
         "tests/grouping-rules.test.ts",
         "tests/webidl-conversion.test.ts",
+        "scripts/test-wasm-backend.ts"
+      ],
+      "profileIds": [],
+      "probeIds": []
+    },
+    {
+      "root": "api.StylePropertyMap",
+      "evidence": [
+        "tests/typed-om.test.ts",
+        "scripts/check-css-authoring-target.ts",
+        "scripts/test-wasm-backend.ts"
+      ],
+      "profileIds": [],
+      "probeIds": []
+    },
+    {
+      "root": "api.StylePropertyMapReadOnly",
+      "evidence": [
+        "tests/typed-om.test.ts",
+        "scripts/check-css-authoring-target.ts",
         "scripts/test-wasm-backend.ts"
       ],
       "profileIds": [],
@@ -6716,7 +6999,9 @@
         "type.random.product",
         "type.random.shorthand",
         "type.random.rgb",
-        "type.random.relative-color"
+        "type.random.relative-color",
+        "type.random.color-mix",
+        "type.random.relative-color-mix"
       ]
     },
     {
@@ -12433,68 +12718,68 @@
       "branches": [
         {
           "key": "api.CSSImageValue",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSImageValue"
         },
         {
           "key": "api.CSSKeywordValue",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSKeywordValue"
         },
         {
           "key": "api.CSSKeywordValue.CSSKeywordValue",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSKeywordValue"
         },
         {
           "key": "api.CSSKeywordValue.value",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSKeywordValue"
         },
         {
           "key": "api.CSSMathClamp",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSMathClamp"
         },
         {
           "key": "api.CSSMathClamp.CSSMathClamp",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSMathClamp"
         },
         {
           "key": "api.CSSMathClamp.lower",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSMathClamp"
         },
         {
           "key": "api.CSSMathClamp.upper",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSMathClamp"
         },
         {
           "key": "api.CSSMathClamp.value",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSMathClamp"
         },
         {
           "key": "api.CSSMathInvert",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSMathInvert"
         },
         {
           "key": "api.CSSMathInvert.CSSMathInvert",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSMathInvert"
         },
         {
           "key": "api.CSSMathInvert.value",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSMathInvert"
         },
         {
           "key": "api.CSSMathMax",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSMathMax"
         },
         {
           "key": "api.CSSMathMax.CSSMathMax",
@@ -12502,13 +12787,13 @@
         },
         {
           "key": "api.CSSMathMax.values",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSMathMax"
         },
         {
           "key": "api.CSSMathMin",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSMathMin"
         },
         {
           "key": "api.CSSMathMin.CSSMathMin",
@@ -12516,28 +12801,28 @@
         },
         {
           "key": "api.CSSMathMin.values",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSMathMin"
         },
         {
           "key": "api.CSSMathNegate",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSMathNegate"
         },
         {
           "key": "api.CSSMathNegate.CSSMathNegate",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSMathNegate"
         },
         {
           "key": "api.CSSMathNegate.value",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSMathNegate"
         },
         {
           "key": "api.CSSMathProduct",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSMathProduct"
         },
         {
           "key": "api.CSSMathProduct.CSSMathProduct",
@@ -12545,13 +12830,13 @@
         },
         {
           "key": "api.CSSMathProduct.values",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSMathProduct"
         },
         {
           "key": "api.CSSMathSum",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSMathSum"
         },
         {
           "key": "api.CSSMathSum.CSSMathSum",
@@ -12559,533 +12844,533 @@
         },
         {
           "key": "api.CSSMathSum.values",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSMathSum"
         },
         {
           "key": "api.CSSMathValue",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSMathValue"
         },
         {
           "key": "api.CSSMathValue.operator",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSMathValue"
         },
         {
           "key": "api.CSSMatrixComponent",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSMatrixComponent"
         },
         {
           "key": "api.CSSMatrixComponent.CSSMatrixComponent",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSMatrixComponent"
         },
         {
           "key": "api.CSSMatrixComponent.matrix",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSMatrixComponent"
         },
         {
           "key": "api.CSSNumericArray",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSNumericArray"
         },
         {
           "key": "api.CSSNumericArray.@@iterator",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSNumericArray"
         },
         {
           "key": "api.CSSNumericArray.entries",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSNumericArray"
         },
         {
           "key": "api.CSSNumericArray.forEach",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSNumericArray"
         },
         {
           "key": "api.CSSNumericArray.keys",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSNumericArray"
         },
         {
           "key": "api.CSSNumericArray.length",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSNumericArray"
         },
         {
           "key": "api.CSSNumericArray.values",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSNumericArray"
         },
         {
           "key": "api.CSSNumericValue",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSNumericValue"
         },
         {
           "key": "api.CSSNumericValue.add",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSNumericValue"
         },
         {
           "key": "api.CSSNumericValue.div",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSNumericValue"
         },
         {
           "key": "api.CSSNumericValue.equals",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSNumericValue"
         },
         {
           "key": "api.CSSNumericValue.max",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSNumericValue"
         },
         {
           "key": "api.CSSNumericValue.min",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSNumericValue"
         },
         {
           "key": "api.CSSNumericValue.mul",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSNumericValue"
         },
         {
           "key": "api.CSSNumericValue.parse_static",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSNumericValue"
         },
         {
           "key": "api.CSSNumericValue.sub",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSNumericValue"
         },
         {
           "key": "api.CSSNumericValue.to",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSNumericValue"
         },
         {
           "key": "api.CSSNumericValue.toSum",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSNumericValue"
         },
         {
           "key": "api.CSSNumericValue.type",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSNumericValue"
         },
         {
           "key": "api.CSSPerspective",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSPerspective"
         },
         {
           "key": "api.CSSPerspective.CSSPerspective",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSPerspective"
         },
         {
           "key": "api.CSSPerspective.length",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSPerspective"
         },
         {
           "key": "api.CSSRotate",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSRotate"
         },
         {
           "key": "api.CSSRotate.CSSRotate",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSRotate"
         },
         {
           "key": "api.CSSRotate.angle",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSRotate"
         },
         {
           "key": "api.CSSRotate.x",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSRotate"
         },
         {
           "key": "api.CSSRotate.y",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSRotate"
         },
         {
           "key": "api.CSSRotate.z",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSRotate"
         },
         {
           "key": "api.CSSScale",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSScale"
         },
         {
           "key": "api.CSSScale.CSSScale",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSScale"
         },
         {
           "key": "api.CSSScale.x",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSScale"
         },
         {
           "key": "api.CSSScale.y",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSScale"
         },
         {
           "key": "api.CSSScale.z",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSScale"
         },
         {
           "key": "api.CSSSkew",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSSkew"
         },
         {
           "key": "api.CSSSkew.CSSSkew",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSSkew"
         },
         {
           "key": "api.CSSSkew.ax",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSSkew"
         },
         {
           "key": "api.CSSSkew.ay",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSSkew"
         },
         {
           "key": "api.CSSSkewX",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSSkewX"
         },
         {
           "key": "api.CSSSkewX.CSSSkewX",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSSkewX"
         },
         {
           "key": "api.CSSSkewX.ax",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSSkewX"
         },
         {
           "key": "api.CSSSkewY",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSSkewY"
         },
         {
           "key": "api.CSSSkewY.CSSSkewY",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSSkewY"
         },
         {
           "key": "api.CSSSkewY.ay",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSSkewY"
         },
         {
           "key": "api.CSSStyleRule.styleMap",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSStyleRule"
         },
         {
           "key": "api.CSSStyleValue",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSStyleValue"
         },
         {
           "key": "api.CSSStyleValue.parseAll_static",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSStyleValue"
         },
         {
           "key": "api.CSSStyleValue.parse_static",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSStyleValue"
         },
         {
           "key": "api.CSSStyleValue.toString",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSStyleValue"
         },
         {
           "key": "api.CSSTransformComponent",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSTransformComponent"
         },
         {
           "key": "api.CSSTransformComponent.is2D",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSTransformComponent"
         },
         {
           "key": "api.CSSTransformComponent.toMatrix",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSTransformComponent"
         },
         {
           "key": "api.CSSTransformComponent.toString",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSTransformComponent"
         },
         {
           "key": "api.CSSTransformValue",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSTransformValue"
         },
         {
           "key": "api.CSSTransformValue.@@iterator",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSTransformValue"
         },
         {
           "key": "api.CSSTransformValue.CSSTransformValue",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSTransformValue"
         },
         {
           "key": "api.CSSTransformValue.entries",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSTransformValue"
         },
         {
           "key": "api.CSSTransformValue.forEach",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSTransformValue"
         },
         {
           "key": "api.CSSTransformValue.is2D",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSTransformValue"
         },
         {
           "key": "api.CSSTransformValue.keys",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSTransformValue"
         },
         {
           "key": "api.CSSTransformValue.length",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSTransformValue"
         },
         {
           "key": "api.CSSTransformValue.toMatrix",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSTransformValue"
         },
         {
           "key": "api.CSSTransformValue.values",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSTransformValue"
         },
         {
           "key": "api.CSSTranslate",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSTranslate"
         },
         {
           "key": "api.CSSTranslate.CSSTranslate",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSTranslate"
         },
         {
           "key": "api.CSSTranslate.x",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSTranslate"
         },
         {
           "key": "api.CSSTranslate.y",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSTranslate"
         },
         {
           "key": "api.CSSTranslate.z",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSTranslate"
         },
         {
           "key": "api.CSSUnitValue",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSUnitValue"
         },
         {
           "key": "api.CSSUnitValue.CSSUnitValue",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSUnitValue"
         },
         {
           "key": "api.CSSUnitValue.unit",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSUnitValue"
         },
         {
           "key": "api.CSSUnitValue.value",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSUnitValue"
         },
         {
           "key": "api.CSSUnparsedValue",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSUnparsedValue"
         },
         {
           "key": "api.CSSUnparsedValue.@@iterator",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSUnparsedValue"
         },
         {
           "key": "api.CSSUnparsedValue.CSSUnparsedValue",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSUnparsedValue"
         },
         {
           "key": "api.CSSUnparsedValue.entries",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSUnparsedValue"
         },
         {
           "key": "api.CSSUnparsedValue.forEach",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSUnparsedValue"
         },
         {
           "key": "api.CSSUnparsedValue.keys",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSUnparsedValue"
         },
         {
           "key": "api.CSSUnparsedValue.length",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSUnparsedValue"
         },
         {
           "key": "api.CSSUnparsedValue.values",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSUnparsedValue"
         },
         {
           "key": "api.CSSVariableReferenceValue",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSVariableReferenceValue"
         },
         {
           "key": "api.CSSVariableReferenceValue.CSSVariableReferenceValue",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSVariableReferenceValue"
         },
         {
           "key": "api.CSSVariableReferenceValue.fallback",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSVariableReferenceValue"
         },
         {
           "key": "api.CSSVariableReferenceValue.variable",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSSVariableReferenceValue"
         },
         {
           "key": "api.Element.computedStyleMap",
           "disposition": "dom-or-evaluation",
-          "reason": "Element attachment and computed styles are browser APIs."
+          "reason": "DOM association, document registry, browser collection, rendering, or animation execution; accompanying CSS syntax is audited separately."
         },
         {
           "key": "api.HTMLElement.attributeStyleMap",
           "disposition": "dom-or-evaluation",
-          "reason": "Element attachment and computed styles are browser APIs."
+          "reason": "DOM association, document registry, browser collection, rendering, or animation execution; accompanying CSS syntax is audited separately."
         },
         {
           "key": "api.StylePropertyMap",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.StylePropertyMap"
         },
         {
           "key": "api.StylePropertyMap.append",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.StylePropertyMap"
         },
         {
           "key": "api.StylePropertyMap.clear",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.StylePropertyMap"
         },
         {
           "key": "api.StylePropertyMap.delete",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.StylePropertyMap"
         },
         {
           "key": "api.StylePropertyMap.set",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.StylePropertyMap"
         },
         {
           "key": "api.StylePropertyMapReadOnly",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.StylePropertyMapReadOnly"
         },
         {
           "key": "api.StylePropertyMapReadOnly.@@iterator",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.StylePropertyMapReadOnly"
         },
         {
           "key": "api.StylePropertyMapReadOnly.entries",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.StylePropertyMapReadOnly"
         },
         {
           "key": "api.StylePropertyMapReadOnly.forEach",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.StylePropertyMapReadOnly"
         },
         {
           "key": "api.StylePropertyMapReadOnly.get",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.StylePropertyMapReadOnly"
         },
         {
           "key": "api.StylePropertyMapReadOnly.getAll",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.StylePropertyMapReadOnly"
         },
         {
           "key": "api.StylePropertyMapReadOnly.has",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.StylePropertyMapReadOnly"
         },
         {
           "key": "api.StylePropertyMapReadOnly.keys",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.StylePropertyMapReadOnly"
         },
         {
           "key": "api.StylePropertyMapReadOnly.size",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.StylePropertyMapReadOnly"
         },
         {
           "key": "api.StylePropertyMapReadOnly.values",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.StylePropertyMapReadOnly"
         }
       ]
     },
@@ -21525,318 +21810,318 @@
       "branches": [
         {
           "key": "api.CSS.Hz_static",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSS"
         },
         {
           "key": "api.CSS.Q_static",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSS"
         },
         {
           "key": "api.CSS.cap_static",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSS"
         },
         {
           "key": "api.CSS.ch_static",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSS"
         },
         {
           "key": "api.CSS.cm_static",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSS"
         },
         {
           "key": "api.CSS.cqb_static",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSS"
         },
         {
           "key": "api.CSS.cqh_static",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSS"
         },
         {
           "key": "api.CSS.cqi_static",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSS"
         },
         {
           "key": "api.CSS.cqmax_static",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSS"
         },
         {
           "key": "api.CSS.cqmin_static",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSS"
         },
         {
           "key": "api.CSS.cqw_static",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSS"
         },
         {
           "key": "api.CSS.deg_static",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSS"
         },
         {
           "key": "api.CSS.dpcm_static",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSS"
         },
         {
           "key": "api.CSS.dpi_static",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSS"
         },
         {
           "key": "api.CSS.dppx_static",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSS"
         },
         {
           "key": "api.CSS.dvb_static",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSS"
         },
         {
           "key": "api.CSS.dvh_static",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSS"
         },
         {
           "key": "api.CSS.dvi_static",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSS"
         },
         {
           "key": "api.CSS.dvmax_static",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSS"
         },
         {
           "key": "api.CSS.dvmin_static",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSS"
         },
         {
           "key": "api.CSS.dvw_static",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSS"
         },
         {
           "key": "api.CSS.em_static",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSS"
         },
         {
           "key": "api.CSS.ex_static",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSS"
         },
         {
           "key": "api.CSS.fr_static",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSS"
         },
         {
           "key": "api.CSS.grad_static",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSS"
         },
         {
           "key": "api.CSS.ic_static",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSS"
         },
         {
           "key": "api.CSS.in_static",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSS"
         },
         {
           "key": "api.CSS.kHz_static",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSS"
         },
         {
           "key": "api.CSS.lh_static",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSS"
         },
         {
           "key": "api.CSS.lvb_static",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSS"
         },
         {
           "key": "api.CSS.lvh_static",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSS"
         },
         {
           "key": "api.CSS.lvi_static",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSS"
         },
         {
           "key": "api.CSS.lvmax_static",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSS"
         },
         {
           "key": "api.CSS.lvmin_static",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSS"
         },
         {
           "key": "api.CSS.lvw_static",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSS"
         },
         {
           "key": "api.CSS.mm_static",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSS"
         },
         {
           "key": "api.CSS.ms_static",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSS"
         },
         {
           "key": "api.CSS.number_static",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSS"
         },
         {
           "key": "api.CSS.pc_static",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSS"
         },
         {
           "key": "api.CSS.percent_static",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSS"
         },
         {
           "key": "api.CSS.pt_static",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSS"
         },
         {
           "key": "api.CSS.px_static",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSS"
         },
         {
           "key": "api.CSS.rad_static",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSS"
         },
         {
           "key": "api.CSS.rcap_static",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSS"
         },
         {
           "key": "api.CSS.rch_static",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSS"
         },
         {
           "key": "api.CSS.rem_static",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSS"
         },
         {
           "key": "api.CSS.rex_static",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSS"
         },
         {
           "key": "api.CSS.ric_static",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSS"
         },
         {
           "key": "api.CSS.rlh_static",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSS"
         },
         {
           "key": "api.CSS.s_static",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSS"
         },
         {
           "key": "api.CSS.svb_static",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSS"
         },
         {
           "key": "api.CSS.svh_static",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSS"
         },
         {
           "key": "api.CSS.svi_static",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSS"
         },
         {
           "key": "api.CSS.svmax_static",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSS"
         },
         {
           "key": "api.CSS.svmin_static",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSS"
         },
         {
           "key": "api.CSS.svw_static",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSS"
         },
         {
           "key": "api.CSS.turn_static",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSS"
         },
         {
           "key": "api.CSS.vb_static",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSS"
         },
         {
           "key": "api.CSS.vh_static",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSS"
         },
         {
           "key": "api.CSS.vi_static",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSS"
         },
         {
           "key": "api.CSS.vmax_static",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSS"
         },
         {
           "key": "api.CSS.vmin_static",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSS"
         },
         {
           "key": "api.CSS.vw_static",
-          "disposition": "missing-authoring",
-          "reason": "Declared property maps and standalone typed values require a public Typed OM authoring API."
+          "disposition": "authoring-surface",
+          "surface": "api.CSS"
         }
       ]
     },

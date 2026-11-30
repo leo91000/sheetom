@@ -264,3 +264,24 @@ test("random accepts typed operands and preserves explicit fixed and named keys"
   reparsed.replaceSync(sheet.serializeStrict());
   assertAuthoringRoundTrip(api, sheet, reparsed);
 });
+
+test("color-mix preserves random percentage weights instead of sampling them", () => {
+  const sheet = new api.CSSStyleSheet();
+  sheet.replaceSync(".random { color: color-mix(in srgb, random(--weight, 20%, 80%) red, green 30%) !important; }");
+  const rule = sheet.cssRules[0];
+  assert.ok(rule instanceof api.CSSStyleRule);
+  const expected = "color-mix(in srgb, red random(--weight, 20%, 80%), green 30%)";
+  assert.equal(rule.style.color, expected);
+  for (const invalid of [
+    "color-mix(in srgb, red random(--weight, 20, 80), blue)",
+    "color-mix(in srgb, red random(--weight, 20%, 80px), blue)",
+  ]) {
+    assert.equal(api.CSS.supports("color", invalid), false);
+    rule.style.setProperty("color", invalid);
+    assert.equal(rule.style.color, expected);
+    assert.equal(rule.style.getPropertyPriority("color"), "important");
+  }
+  const reparsed = new api.CSSStyleSheet();
+  reparsed.replaceSync(sheet.serializeStrict());
+  assertAuthoringRoundTrip(api, sheet, reparsed);
+});

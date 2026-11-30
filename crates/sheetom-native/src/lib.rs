@@ -86,6 +86,11 @@ impl NativeDeclarationState {
     }
 
     #[napi]
+    pub fn authored_property_value(&self, name: String) -> Option<String> {
+        self.state.authored_property_value(&name).map(str::to_owned)
+    }
+
+    #[napi]
     pub fn get_property_priority(&self, name: String) -> String {
         self.state.get_property_priority(&name).to_owned()
     }
@@ -611,4 +616,16 @@ pub fn scan_top_level_rules_json(
     let rules = scan_top_level_rules_with_limits(&source, limits)
         .map_err(|error| napi::Error::from_reason(error.to_string()))?;
     serde_json::to_string(&rules).map_err(|error| napi::Error::from_reason(error.to_string()))
+}
+
+#[napi]
+pub fn typed_value_tokens(source: String) -> napi::Result<String> {
+    sheetom_core::typed_value_tokens(&source)
+        .map_err(|error| napi::Error::from_reason(error.to_string()))
+}
+
+#[napi]
+pub fn serialize_typed_fragments(fragments: String) -> napi::Result<String> {
+    sheetom_core::serialize_typed_fragments(&fragments)
+        .map_err(|error| napi::Error::from_reason(error.to_string()))
 }

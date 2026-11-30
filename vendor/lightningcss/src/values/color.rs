@@ -205,6 +205,48 @@ impl<'de> ContrastColor {
   }
 }
 
+#[derive(Debug, Clone, PartialEq)]
+#[cfg_attr(feature = "into_owned", derive(static_self::IntoOwned))]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize), serde(untagged))]
+#[cfg_attr(feature = "jsonschema", derive(schemars::JsonSchema))]
+enum ColorMixWeight {
+  Literal(f32),
+  Calculation(Box<Calc<Percentage>>),
+}
+
+impl ColorMixWeight {
+  fn parse<'i, 't>(input: &mut Parser<'i, 't>) -> Result<Self, ParseError<'i, ParserError<'i>>> {
+    if let Ok(value) = input.try_parse(|input| input.expect_percentage()) {
+      return Ok(Self::Literal(value));
+    }
+    let value = Calc::<Percentage>::parse(input)?;
+    if value.resolves_to_dimension() && value.contains_unresolved_sign() {
+      Ok(Self::Calculation(Box::new(value)))
+    } else {
+      Err(input.new_custom_error(ParserError::InvalidValue))
+    }
+  }
+}
+
+fn mix_weights(first: &Option<ColorMixWeight>, second: &Option<ColorMixWeight>) -> Option<(f32, f32)> {
+  match (first, second) {
+    (None, None) => Some((0.5, 0.5)),
+    (Some(ColorMixWeight::Literal(first)), None) => Some((*first, 1.0 - first)),
+    (None, Some(ColorMixWeight::Literal(second))) => Some((1.0 - second, *second)),
+    (Some(ColorMixWeight::Literal(first)), Some(ColorMixWeight::Literal(second))) => Some((*first, *second)),
+    _ => None,
+  }
+}
+
+impl ToCss for ColorMixWeight {
+  fn to_css<W: std::fmt::Write>(&self, dest: &mut Printer<W>) -> Result<(), PrinterError> {
+    match self {
+      Self::Literal(percentage) => Percentage(*percentage).to_css(dest),
+      Self::Calculation(calc) => calc.to_css(dest),
+    }
+  }
+}
+
 /// A `color-mix()` function whose colors depend on computed-value context.
 #[derive(Debug, Clone, PartialEq)]
 #[cfg_attr(feature = "into_owned", derive(static_self::IntoOwned))]
@@ -212,9 +254,9 @@ pub struct ColorMix {
   color_space: ColorSpaceName,
   hue_interpolation_method: HueInterpolationMethod,
   first: CssColor,
-  first_percentage: Option<f32>,
+  first_percentage: Option<ColorMixWeight>,
   second: CssColor,
-  second_percentage: Option<f32>,
+  second_percentage: Option<ColorMixWeight>,
 }
 
 // For AST serialization.
@@ -227,9 +269,9 @@ enum ColorMixSchema {
     color_space: ColorSpaceName,
     hue_interpolation_method: HueInterpolationMethod,
     first: CssColor,
-    first_percentage: Option<f32>,
+    first_percentage: Option<ColorMixWeight>,
     second: CssColor,
-    second_percentage: Option<f32>,
+    second_percentage: Option<ColorMixWeight>,
   },
 }
 
@@ -244,9 +286,9 @@ impl<'de> ColorMixSchema {
         color_space: value.color_space,
         hue_interpolation_method: value.hue_interpolation_method,
         first: value.first.clone(),
-        first_percentage: value.first_percentage,
+        first_percentage: value.first_percentage.clone(),
         second: value.second.clone(),
-        second_percentage: value.second_percentage,
+        second_percentage: value.second_percentage.clone(),
       },
       serializer,
     )
@@ -823,15 +865,15 @@ impl ToCss for ColorMix {
     }
     dest.delim(',', false)?;
     self.first.to_css(dest)?;
-    if let Some(percentage) = self.first_percentage {
+    if let Some(percentage) = &self.first_percentage {
       dest.write_char(' ')?;
-      Percentage(percentage).to_css(dest)?;
+      percentage.to_css(dest)?;
     }
     dest.delim(',', false)?;
     self.second.to_css(dest)?;
-    if let Some(percentage) = self.second_percentage {
+    if let Some(percentage) = &self.second_percentage {
       dest.write_char(' ')?;
-      Percentage(percentage).to_css(dest)?;
+      percentage.to_css(dest)?;
     }
     dest.write_char(')')
   }
@@ -3574,62 +3616,62 @@ fn parse_color_mix<'i, 't>(input: &mut Parser<'i, 't>) -> Result<CssColor, Parse
   let hue_method = hue_method.unwrap_or(HueInterpolationMethod::Shorter);
   input.expect_comma()?;
 
-  let first_percent = input.try_parse(|input| input.expect_percentage());
+  let first_percent = input.try_parse(ColorMixWeight::parse);
   let first_color = CssColor::parse(input)?;
   let first_percent = first_percent
-    .or_else(|_| input.try_parse(|input| input.expect_percentage()))
+    .or_else(|_| input.try_parse(ColorMixWeight::parse))
     .ok();
   input.expect_comma()?;
 
-  let second_percent = input.try_parse(|input| input.expect_percentage());
+  let second_percent = input.try_parse(ColorMixWeight::parse);
   let second_color = CssColor::parse(input)?;
   let second_percent = second_percent
-    .or_else(|_| input.try_parse(|input| input.expect_percentage()))
+    .or_else(|_| input.try_parse(ColorMixWeight::parse))
     .ok();
 
-  // https://drafts.csswg.org/css-color-5/#color-mix-percent-norm
-  let (p1, p2) = if first_percent.is_none() && second_percent.is_none() {
-    (0.5, 0.5)
-  } else {
-    let p2 = second_percent.unwrap_or_else(|| 1.0 - first_percent.unwrap());
-    let p1 = first_percent.unwrap_or_else(|| 1.0 - second_percent.unwrap());
-    (p1, p2)
+  let mix = ColorMix {
+    color_space: method,
+    hue_interpolation_method: hue_method,
+    first: first_color,
+    first_percentage: first_percent,
+    second: second_color,
+    second_percentage: second_percent,
   };
+
+  // https://drafts.csswg.org/css-color-5/#color-mix-percent-norm
+  let Some((p1, p2)) = mix_weights(&mix.first_percentage, &mix.second_percentage) else {
+    return Ok(CssColor::ColorMix(Box::new(mix)));
+  };
+  let first_color = &mix.first;
+  let second_color = &mix.second;
 
   if (p1 + p2) == 0.0 {
     return Err(input.new_custom_error(ParserError::InvalidValue));
   }
 
   let resolved = match method {
-    ColorSpaceName::SRGB => first_color.interpolate::<SRGB>(p1, &second_color, p2, hue_method),
-    ColorSpaceName::SRGBLinear => first_color.interpolate::<SRGBLinear>(p1, &second_color, p2, hue_method),
-    ColorSpaceName::DisplayP3 => first_color.interpolate::<P3>(p1, &second_color, p2, hue_method),
-    ColorSpaceName::DisplayP3Linear => first_color.interpolate::<P3Linear>(p1, &second_color, p2, hue_method),
-    ColorSpaceName::A98RGB => first_color.interpolate::<A98>(p1, &second_color, p2, hue_method),
-    ColorSpaceName::ProPhotoRGB => first_color.interpolate::<ProPhoto>(p1, &second_color, p2, hue_method),
-    ColorSpaceName::Rec2020 => first_color.interpolate::<Rec2020>(p1, &second_color, p2, hue_method),
-    ColorSpaceName::Hsl => first_color.interpolate::<HSL>(p1, &second_color, p2, hue_method),
-    ColorSpaceName::Hwb => first_color.interpolate::<HWB>(p1, &second_color, p2, hue_method),
-    ColorSpaceName::LAB => first_color.interpolate::<LAB>(p1, &second_color, p2, hue_method),
-    ColorSpaceName::LCH => first_color.interpolate::<LCH>(p1, &second_color, p2, hue_method),
-    ColorSpaceName::OKLAB => first_color.interpolate::<OKLAB>(p1, &second_color, p2, hue_method),
-    ColorSpaceName::OKLCH => first_color.interpolate::<OKLCH>(p1, &second_color, p2, hue_method),
+    ColorSpaceName::SRGB => first_color.interpolate::<SRGB>(p1, second_color, p2, hue_method),
+    ColorSpaceName::SRGBLinear => first_color.interpolate::<SRGBLinear>(p1, second_color, p2, hue_method),
+    ColorSpaceName::DisplayP3 => first_color.interpolate::<P3>(p1, second_color, p2, hue_method),
+    ColorSpaceName::DisplayP3Linear => first_color.interpolate::<P3Linear>(p1, second_color, p2, hue_method),
+    ColorSpaceName::A98RGB => first_color.interpolate::<A98>(p1, second_color, p2, hue_method),
+    ColorSpaceName::ProPhotoRGB => first_color.interpolate::<ProPhoto>(p1, second_color, p2, hue_method),
+    ColorSpaceName::Rec2020 => first_color.interpolate::<Rec2020>(p1, second_color, p2, hue_method),
+    ColorSpaceName::Hsl => first_color.interpolate::<HSL>(p1, second_color, p2, hue_method),
+    ColorSpaceName::Hwb => first_color.interpolate::<HWB>(p1, second_color, p2, hue_method),
+    ColorSpaceName::LAB => first_color.interpolate::<LAB>(p1, second_color, p2, hue_method),
+    ColorSpaceName::LCH => first_color.interpolate::<LCH>(p1, second_color, p2, hue_method),
+    ColorSpaceName::OKLAB => first_color.interpolate::<OKLAB>(p1, second_color, p2, hue_method),
+    ColorSpaceName::OKLCH => first_color.interpolate::<OKLCH>(p1, second_color, p2, hue_method),
     ColorSpaceName::XYZ | ColorSpaceName::XYZd65 => {
-      first_color.interpolate::<XYZd65>(p1, &second_color, p2, hue_method)
+      first_color.interpolate::<XYZd65>(p1, second_color, p2, hue_method)
     }
-    ColorSpaceName::XYZd50 => first_color.interpolate::<XYZd50>(p1, &second_color, p2, hue_method),
+    ColorSpaceName::XYZd50 => first_color.interpolate::<XYZd50>(p1, second_color, p2, hue_method),
   };
 
   match resolved {
     Ok(color) => Ok(color),
-    Err(()) => Ok(CssColor::ColorMix(Box::new(ColorMix {
-      color_space: method,
-      hue_interpolation_method: hue_method,
-      first: first_color,
-      first_percentage: first_percent,
-      second: second_color,
-      second_percentage: second_percent,
-    }))),
+    Err(()) => Ok(CssColor::ColorMix(Box::new(mix))),
   }
 }
 

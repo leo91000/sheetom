@@ -14,6 +14,7 @@ export default defineConfig({
   target: "es2022",
   alias: {
     "./default-engine-binding.js": activeBinding,
+    "../default-engine-binding.js": activeBinding,
   },
   deps: {
     neverBundle: [/facade_factory\.js$/, /sheetom_wasm_factory\.js$/],

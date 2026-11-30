@@ -5101,6 +5101,26 @@
       "invalidValue": "rgb(from red random(--Channel, r, 20%) g b)",
       "initialDeclaration": "outline-style: auto;",
       "oracle": "consumer-chromium"
+    },
+    {
+      "id": "type.random.color-mix",
+      "root": "css.types.random",
+      "kind": "declaration",
+      "property": "color",
+      "value": "color-mix(in srgb, random(--weight, 20%, 80%) red, green 30%)",
+      "invalidValue": "color-mix(in srgb, red random(--weight, 20, 80), blue)",
+      "initialDeclaration": "outline-style: auto;",
+      "oracle": "consumer-chromium"
+    },
+    {
+      "id": "type.random.relative-color-mix",
+      "root": "css.types.random",
+      "kind": "declaration",
+      "property": "color",
+      "value": "rgb(from color-mix(in srgb, red random(--weight, 20%, 80%), blue) r g b)",
+      "invalidValue": "rgb(from color-mix(in srgb, red random(--weight, 20%, 80px), blue) r g b)",
+      "initialDeclaration": "outline-style: auto;",
+      "oracle": "consumer-chromium"
     }
   ]
 }
