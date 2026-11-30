@@ -207,3 +207,60 @@ test("round uses a default step for numbers and rounds negative ties upward", ()
   reparsed.replaceSync(sheet.serializeStrict());
   assertAuthoringRoundTrip(api, sheet, reparsed);
 });
+
+test("random keeps declaration-relative sharing through shorthand expansion and reparse", () => {
+  const sheet = new api.CSSStyleSheet();
+  sheet.replaceSync(".random { margin: random(auto, 1px, 10px) random(1px, 10px) !important; }");
+  const rule = sheet.cssRules[0];
+  assert.ok(rule instanceof api.CSSStyleRule);
+  const { style } = rule;
+  const vertical = "random(element-scoped ua-margin-1, 1px, 10px)";
+  const horizontal = "random(element-scoped ua-margin-2, 1px, 10px)";
+  assert.equal(style.margin, `${vertical} ${horizontal}`);
+  assert.equal(style.marginTop, vertical);
+  assert.equal(style.marginBottom, vertical);
+  assert.equal(style.marginLeft, horizontal);
+  assert.equal(style.marginRight, horizontal);
+  assert.equal(style.getPropertyPriority("margin"), "important");
+  const original = style.cssText;
+  for (const invalid of [
+    "random(auto element-scoped, 1px, 10px)",
+    "random(--a --b, 1px, 10px)",
+    "random(fixed calc(10%), 1px, 10px)",
+    "random(1px, 10px, 2)",
+    "random(1px, 10px, 2px, 5px)",
+  ]) {
+    assert.equal(api.CSS.supports("margin", invalid), false);
+    style.setProperty("margin", invalid);
+    assert.equal(style.cssText, original);
+  }
+  style.setProperty("margin-bottom", "random(1px, 10px)", "important");
+  assert.equal(style.marginBottom, "random(element-scoped ua-margin-bottom-1, 1px, 10px)");
+  assert.equal(style.marginTop, vertical);
+  const reparsed = new api.CSSStyleSheet();
+  reparsed.replaceSync(sheet.serializeStrict());
+  assertAuthoringRoundTrip(api, sheet, reparsed);
+});
+
+test("random accepts typed operands and preserves explicit fixed and named keys", () => {
+  const sheet = new api.CSSStyleSheet();
+  sheet.replaceSync(".random {}");
+  const rule = sheet.cssRules[0];
+  assert.ok(rule instanceof api.CSSStyleRule);
+  for (const [property, value, expected] of [
+    ["width", "random(element-scoped --Range, 1em, 10%, 2px)", "random(--Range element-scoped, 1em, 10%, 2px)"],
+    ["opacity", "random(fixed calc(1 / 2), .2, .8)", "random(fixed calc(0.5), 0.2, 0.8)"],
+    ["animation-duration", "random(--Duration, 200ms, 1s)", "random(--Duration, 0.2s, 1s)"],
+    ["rotate", "random(--Angle, 15deg, 30deg)", "random(--Angle, 15deg, 30deg)"],
+    ["height", "calc(random(1, 10) * 1px)", "calc(1px * random(element-scoped ua-height-1, 1, 10))"],
+    ["padding", "r\\61 ndom(1px, 10px)", "random(element-scoped ua-padding-1, 1px, 10px)"],
+  ] as const) {
+    assert.equal(api.CSS.supports(property, value), true, `${property}: ${value}`);
+    rule.style.setProperty(property, value, "important");
+    assert.equal(rule.style.getPropertyValue(property), expected);
+    assert.equal(rule.style.getPropertyPriority(property), "important");
+  }
+  const reparsed = new api.CSSStyleSheet();
+  reparsed.replaceSync(sheet.serializeStrict());
+  assertAuthoringRoundTrip(api, sheet, reparsed);
+});

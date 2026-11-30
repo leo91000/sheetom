@@ -58,6 +58,86 @@ pub enum MathFunction<V> {
   SiblingIndex,
   /// A dimension-independent interpolation progress calculation.
   Progress(Progress),
+  /// A random numeric value whose selection is deferred until evaluation.
+  Random(RandomKey, Vec<Calc<V>>),
+}
+
+/// A validated sharing key, stored in canonical CSS independently of the numeric arguments.
+#[derive(Debug, Clone, PartialEq)]
+#[cfg_attr(feature = "visitor", derive(Visit))]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "jsonschema", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "into_owned", derive(static_self::IntoOwned))]
+pub struct RandomKey(String);
+
+impl RandomKey {
+  #[cfg_attr(target_arch = "wasm32", inline(never))]
+  pub(super) fn parse<'i, 't>(input: &mut Parser<'i, 't>) -> Result<Self, ParseError<'i, ParserError<'i>>> {
+    if input.try_parse(|input| input.expect_ident_matching("auto")).is_ok() {
+      input.expect_comma()?;
+      return Ok(Self::auto());
+    }
+    if input.try_parse(|input| input.expect_ident_matching("fixed")).is_ok() {
+      let css = if let Ok(value) = input.try_parse(Parser::expect_number) {
+        if !(0.0..=1.0).contains(&value) {
+          return Err(input.new_custom_error(ParserError::InvalidValue));
+        }
+        value.to_string()
+      } else {
+        let value = Calc::<CSSNumber>::parse(input)?;
+        if !value.resolves_to_number() {
+          return Err(input.new_custom_error(ParserError::InvalidValue));
+        }
+        let value = if let Calc::Number(_) = value {
+          Calc::Function(Box::new(MathFunction::Calc(value)))
+        } else {
+          value
+        };
+        value.to_css_string(Default::default()).map_err(|_| input.new_custom_error(ParserError::InvalidValue))?
+      };
+      input.expect_comma()?;
+      return Ok(Self(format!("fixed {css}")));
+    }
+    let mut name = None;
+    let mut property = None;
+    let mut element_scoped = false;
+    loop {
+      let identifier = input.expect_ident_cloned()?;
+      if identifier.starts_with("--") && name.is_none() {
+        name = Some(identifier);
+      } else if identifier.eq_ignore_ascii_case("element-scoped") && !element_scoped {
+        element_scoped = true;
+      } else if property.is_none() && identifier.starts_with("ua-") {
+        property = Some(identifier);
+      } else {
+        return Err(input.new_custom_error(ParserError::InvalidValue));
+      }
+      if input.try_parse(|input| input.expect_comma()).is_ok() {
+        break;
+      }
+    }
+    let mut css = String::new();
+    for part in [name.as_deref(), element_scoped.then_some("element-scoped"), property.as_deref()].into_iter().flatten() {
+      if !css.is_empty() {
+        css.push(' ');
+      }
+      serialize_identifier(part, &mut css).expect("writing to a String never fails");
+    }
+    Ok(Self(css))
+  }
+
+  pub(super) fn auto() -> Self {
+    Self(String::new())
+  }
+
+  #[cfg_attr(target_arch = "wasm32", inline(never))]
+  pub(super) fn write<W: std::fmt::Write>(&self, dest: &mut Printer<W>) -> Result<(), PrinterError> {
+    if !self.0.is_empty() {
+      dest.write_str(&self.0)?;
+      dest.delim(',', false)?;
+    }
+    Ok(())
+  }
 }
 
 /// Typed progress arguments are independent of the enclosing property's dimension.
@@ -191,7 +271,10 @@ impl Progress {
 impl<V: IsCompatible> IsCompatible for MathFunction<V> {
   fn is_compatible(&self, browsers: Browsers) -> bool {
     match self {
-      MathFunction::SiblingCount | MathFunction::SiblingIndex | MathFunction::Progress(_) => false,
+      MathFunction::SiblingCount
+      | MathFunction::SiblingIndex
+      | MathFunction::Progress(_)
+      | MathFunction::Random(..) => false,
       MathFunction::Calc(v) => Feature::CalcFunction.is_compatible(browsers) && v.is_compatible(browsers),
       MathFunction::Min(v) => {
         Feature::MinFunction.is_compatible(browsers) && v.iter().all(|v| v.is_compatible(browsers))
@@ -324,11 +407,14 @@ enum MathSerializeKind {
   SiblingCount,
   SiblingIndex,
   Progress,
+  Random(usize),
 }
 
 trait MathSerializeOps<W: std::fmt::Write> {
   fn kind(&self) -> MathSerializeKind;
+  fn random_key(&self) -> &RandomKey;
   fn write_argument(&self, index: usize, dest: &mut Printer<W>) -> Result<(), PrinterError>;
+  fn argument_needs_parentheses(&self, index: usize) -> bool;
 }
 
 impl<V, W> MathSerializeOps<W> for MathFunction<V>
@@ -341,6 +427,7 @@ where
       MathFunction::SiblingCount => MathSerializeKind::SiblingCount,
       MathFunction::SiblingIndex => MathSerializeKind::SiblingIndex,
       MathFunction::Progress(_) => MathSerializeKind::Progress,
+      MathFunction::Random(_, args) => MathSerializeKind::Random(args.len()),
       MathFunction::Calc(_) => MathSerializeKind::Calc,
       MathFunction::Min(values) => MathSerializeKind::Min(values.len()),
       MathFunction::Max(values) => MathSerializeKind::Max(values.len()),
@@ -357,6 +444,20 @@ where
     }
   }
 
+  fn random_key(&self) -> &RandomKey {
+    match self {
+      MathFunction::Random(key, _) => key,
+      _ => unreachable!(),
+    }
+  }
+
+  fn argument_needs_parentheses(&self, index: usize) -> bool {
+    match self {
+      MathFunction::Random(_, values) => matches!(values[index], Calc::Sum(..) | Calc::Product(..) | Calc::ProductExpression(..) | Calc::QuotientExpression(..)),
+      _ => false,
+    }
+  }
+
   fn write_argument(&self, index: usize, dest: &mut Printer<W>) -> Result<(), PrinterError> {
     let value = match self {
       MathFunction::SiblingCount | MathFunction::SiblingIndex => unreachable!(),
@@ -365,7 +466,8 @@ where
         0 => value,
         _ => unreachable!(),
       },
-      MathFunction::Min(values) | MathFunction::Max(values) | MathFunction::Hypot(values) => &values[index],
+      MathFunction::Min(values) | MathFunction::Max(values) | MathFunction::Hypot(values)
+      | MathFunction::Random(_, values) => &values[index],
       MathFunction::Clamp(min, center, max) => match index {
         0 => min,
         1 => center,
@@ -393,7 +495,14 @@ fn serialize_math_arguments<W: std::fmt::Write>(
     if index > 0 {
       dest.delim(',', false)?;
     }
+    let group = function.argument_needs_parentheses(index);
+    if group {
+      dest.write_char('(')?;
+    }
     function.write_argument(index, dest)?;
+    if group {
+      dest.write_char(')')?;
+    }
   }
   Ok(())
 }
@@ -469,6 +578,12 @@ fn serialize_math_function<W: std::fmt::Write>(
       serialize_math_arguments(function, 3, dest)?;
       dest.write_char(')')
     }
+    MathSerializeKind::Random(count) => {
+      dest.write_str("random(")?;
+      function.random_key().write(dest)?;
+      serialize_math_arguments(function, count, dest)?;
+      dest.write_char(')')
+    }
     MathSerializeKind::Sign => {
       dest.write_str("sign(")?;
       function.write_argument(0, dest)?;
@@ -513,6 +628,7 @@ enum CalcParserFunction {
   SiblingCount,
   SiblingIndex,
   Progress(Progress),
+  Random(RandomKey, Vec<CalcParserNode>),
 }
 
 #[derive(Clone, Copy)]
@@ -658,9 +774,10 @@ impl<V> MathFunction<V> {
   fn resolved_type(&self) -> Option<CalcResolvedType> {
     match self {
       MathFunction::Calc(value) | MathFunction::Abs(value) => value.resolved_type(),
-      MathFunction::Min(values) | MathFunction::Max(values) | MathFunction::Hypot(values) => {
-        common_resolved_type(values)
-      }
+      MathFunction::Min(values)
+      | MathFunction::Max(values)
+      | MathFunction::Hypot(values)
+      | MathFunction::Random(_, values) => common_resolved_type(values),
       MathFunction::Clamp(min, center, max) => common_resolved_type([min, center, max]),
       MathFunction::Round(_, value, step)
       | MathFunction::Rem(value, step)
@@ -679,7 +796,8 @@ impl<V> MathFunction<V> {
       MathFunction::Sign(_)
       | MathFunction::SiblingCount
       | MathFunction::SiblingIndex
-      | MathFunction::Progress(_) => true,
+      | MathFunction::Progress(_)
+      | MathFunction::Random(..) => true,
       MathFunction::Calc(value) | MathFunction::Abs(value) => value.contains_unresolved_sign(),
       MathFunction::Min(values) | MathFunction::Max(values) | MathFunction::Hypot(values) => {
         values.iter().any(Calc::contains_unresolved_sign)
@@ -816,6 +934,9 @@ impl<
       CalcParserFunction::SiblingCount => MathFunction::SiblingCount,
       CalcParserFunction::SiblingIndex => MathFunction::SiblingIndex,
       CalcParserFunction::Progress(value) => MathFunction::Progress(value),
+      CalcParserFunction::Random(key, args) => {
+        MathFunction::Random(key, args.into_iter().map(|arg| self.take(arg)).collect())
+      }
       CalcParserFunction::Sign(value) => MathFunction::Sign(self.take(value)),
       CalcParserFunction::Hypot(values) => {
         MathFunction::Hypot(values.into_iter().map(|value| self.take(value)).collect())
@@ -1373,6 +1494,18 @@ fn parse_calc_function<'i, 't>(
         _ => ops.function(CalcParserFunction::Progress(value)),
       })
     }),
+    "random" => input.parse_nested_block(|input| {
+      let key = input.try_parse(RandomKey::parse).unwrap_or_else(|_| RandomKey::auto());
+      let args = input.parse_comma_separated(|input| ops.parse_sum(input, preserve_math_functions))?;
+      if !(2..=3).contains(&args.len()) {
+        return Err(input.new_custom_error(ParserError::InvalidValue));
+      }
+      let dimension = ops.resolved_type(args[0]);
+      if dimension.is_none() || args.iter().any(|arg| ops.resolved_type(*arg) != dimension) {
+        return Err(input.new_custom_error(ParserError::InvalidValue));
+      }
+      Ok(ops.function(CalcParserFunction::Random(key, args)))
+    }),
     "sign" => input.parse_nested_block(|input| {
       let start = input.state();
       let value = match ops.parse_sum(input, preserve_math_functions) {
@@ -1755,6 +1888,32 @@ impl<V: TrySign> TrySign for MathFunction<V> {
 mod tests {
   use super::*;
   use crate::stylesheet::PrinterOptions;
+
+  #[test]
+  fn parses_random_as_a_contextual_typed_calculation() {
+    for source in [
+      "random(1px, 10px)",
+      "random(element-scoped --Range, 1em, 10px, 2px)",
+      "random(fixed calc(1 / 2), 1px, 10px)",
+    ] {
+      let value = Calc::<Length>::parse_string(source).unwrap();
+      assert!(value.resolves_to_dimension(), "{source}");
+      let css = value.to_css_string(PrinterOptions::default()).unwrap();
+      assert_eq!(Calc::<Length>::parse_string(&css).unwrap(), value);
+    }
+    for source in [
+      "random(1px, 10px, 2)",
+      "random(1px, 10px, 2px, 5px)",
+      "random(fixed -0.5, 1px, 10px)",
+      "random(fixed 10%, 1px, 10px)",
+      "random(auto --Range, 1px, 10px)",
+      "random(--a --b, 1px, 10px)",
+    ] {
+      assert!(Calc::<Length>::parse_string(source).is_err(), "{source}");
+    }
+    assert!(Calc::<Length>::parse_string("random(0.1, 0.7)").unwrap().resolves_to_number());
+    assert!(Calc::<Length>::parse_string("calc(random(1, 10) * 1px)").unwrap().resolves_to_dimension());
+  }
 
   #[test]
   fn preserves_tree_counting_math_across_dimensions() {

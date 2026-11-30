@@ -225,7 +225,7 @@ fn calc_size_contains_size<D>(value: &Calc<CalcSizeLengthPercentage<D>>) -> bool
       MathFunction::Calc(value) | MathFunction::Abs(value) | MathFunction::Sign(value) => {
         calc_size_contains_size(value)
       }
-      MathFunction::Min(values) | MathFunction::Max(values) | MathFunction::Hypot(values) => {
+      MathFunction::Min(values) | MathFunction::Max(values) | MathFunction::Hypot(values) | MathFunction::Random(_, values) => {
         values.iter().any(calc_size_contains_size)
       }
       MathFunction::Clamp(min, center, max) => {

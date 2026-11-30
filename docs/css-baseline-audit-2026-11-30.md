@@ -49,3 +49,27 @@ and WASM Webref runs each passed 11,858 cases across 667 properties. npm
 verified registry signatures and attestations for all three installed packages.
 The dated inventory and coverage map were regenerated and checked against the
 official archive.
+
+## Typed random value implementation
+
+The dated authoring map now links all five eligible `random()` branches to
+executable probes. The new code preserves a typed function in length, number,
+percentage, integer, time, angle, and color channel contexts. Both backends
+preserve explicit keys, implicit sharing through shorthand expansion, range
+steps, declaration priority, and rejected-write atomicity. The default key
+uses a stable lexical index, including after serialization. The current probes
+do not cover every property grammar. For example, `color-mix()` weights still
+require their own contextual calculation representation.
+
+Chromium 159.0.8154.6 is the positive oracle from the project's locked
+Playwright dependency. The earlier Chromium oracles retain their existing
+probe assignments. Firefox 153 remains the oracle for media selectors.
+Local candidate builds pass 38 shared contracts and depth 256, 1024, and
+4,000 on each backend. The browser gate passes 728 authored-state probes,
+12,602 support queries, and 264 escape checks per backend. The Webref
+ratchet passes 11,858 cases per backend with zero divergence. The optimized
+WASM assembly measures 4,578,818 raw bytes and 1,347,192 gzip bytes.
+
+The 189 standalone and declared Typed OM records remain open in the coverage
+map. [ADR 0196](adr/0196-preserve-random-sharing-in-authored-calculations.md)
+records the random value and oracle decisions.

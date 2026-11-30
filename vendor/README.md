@@ -57,3 +57,9 @@ requires compatible argument types in stepped math. Authoring CSSOM opts in
 to general-enclosed media functions, including a function following the
 `@import` supports condition. The standalone compiler keeps its strict
 default.
+
+The November 30 update preserves typed `random()` calculations and validates
+their sharing keys, endpoints, and optional step. Standalone and relative
+color channels reuse the typed color expression parser for dynamic arguments.
+SheetOM resolves automatic sharing keys at the declaration boundary before
+expanding shorthands.

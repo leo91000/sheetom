@@ -1959,6 +1959,12 @@ fn parse_value_for_source_uncached(
     };
     let value = legacy_break_value.unwrap_or(value);
 
+    // Resolve property-relative random keys before any shorthand expands, so
+    // the stored longhands share exactly the same keys as the original declaration.
+    let random_value = crate::semantic_value::resolve_random_keys(name, value, limits)
+        .map_err(map_engine_error)?;
+    let value = random_value.as_deref().unwrap_or(value);
+
     let legacy_webkit_radius;
     let value = if source_name == "-webkit-border-radius"
         && !value.contains('/')

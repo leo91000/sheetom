@@ -59,10 +59,6 @@ for (const feature of target.features) {
       }
       continue;
     }
-    if (feature.id === "random-function") {
-      dispositions.push({ key: branch.key, disposition: "missing-authoring", reason: "The typed calculation parser does not retain random() arguments and sharing keys." });
-      continue;
-    }
     // Inheritance is evaluation; the accompanying ::backdrop syntax has its own probe.
     if (branch.key === "css.selectors.backdrop.inherit_from_originating_element") {
       dispositions.push({ key: branch.key, disposition: "dom-or-evaluation", reason: "Computed inheritance from the originating element; ::backdrop selector authoring is audited separately." });

@@ -6,29 +6,30 @@ use crate::{
   printer::Printer,
   targets::Features,
   traits::{Parse, ToCss},
-  values::{angle::Angle, calc::RoundingStrategy},
+  values::{angle::Angle, calc::{RandomKey, RoundingStrategy}},
 };
 use cssparser::{Parser, Token};
+use std::cell::Cell;
 
 use crate::error::PrinterError;
 
 const MAX_RELATIVE_COLOR_NESTING_DEPTH: usize = 500;
 
-/// A relative color whose origin or channel expressions must be resolved at computed-value time.
+/// A color whose origin or channel expressions must be resolved at computed-value time.
 #[derive(Debug, Clone, PartialEq)]
 #[cfg_attr(feature = "into_owned", derive(static_self::IntoOwned))]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 #[cfg_attr(feature = "jsonschema", derive(schemars::JsonSchema))]
 pub struct RelativeColor {
   function: RelativeColorFunction,
-  origin: RelativeColorOrigin,
+  origin: Option<RelativeColorOrigin>,
   components: Option<[RelativeColorComponent; 3]>,
   alpha: Option<RelativeColorComponent>,
 }
 
 impl RelativeColor {
   pub(super) fn origin_features(&self) -> Features {
-    self.origin.features()
+    self.origin.as_ref().map_or_else(Features::empty, RelativeColorOrigin::features)
   }
 }
 
@@ -169,6 +170,10 @@ enum RelativeColorConstant {
 )]
 #[cfg_attr(feature = "jsonschema", derive(schemars::JsonSchema))]
 enum RelativeMathFunction {
+  Random {
+    key: RandomKey,
+    values: Vec<RelativeColorExpression>,
+  },
   Progress {
     value: RelativeColorExpression,
     start: RelativeColorExpression,
@@ -258,14 +263,15 @@ enum NumericType {
 }
 
 #[derive(Clone, Copy)]
-struct RelativeColorParseContext {
+struct RelativeColorParseContext<'a> {
   function: RelativeColorFunction,
   depth: usize,
+  absolute_random: Option<&'a Cell<bool>>,
 }
 
-impl RelativeColorParseContext {
+impl RelativeColorParseContext<'_> {
   fn new(function: RelativeColorFunction) -> Self {
-    Self { function, depth: 0 }
+    Self { function, depth: 0, absolute_random: None }
   }
 
   fn descend<'i, 't>(
@@ -278,6 +284,7 @@ impl RelativeColorParseContext {
     Ok(Self {
       function: self.function,
       depth: self.depth + 1,
+      absolute_random: self.absolute_random,
     })
   }
 }
@@ -695,10 +702,65 @@ pub(super) fn parse_relative_color<'i, 't>(
     input.expect_exhausted()?;
     Ok(RelativeColor {
       function,
-      origin,
+      origin: Some(origin),
       components,
       alpha,
     })
+  })
+}
+
+// The normal parser simplifies static color channels. Use the expression parser
+// only when it encounters a random value that must remain in authored state.
+pub(super) fn parse_absolute_color_with_random<'i, 't>(
+  name: &str,
+  input: &mut Parser<'i, 't>,
+) -> Result<RelativeColor, cssparser::ParseError<'i, ParserError<'i>>> {
+  let Some(mut function) = RelativeColorFunction::from_name(name) else {
+    return Err(input.new_custom_error(ParserError::InvalidValue));
+  };
+  if function == RelativeColorFunction::Alpha {
+    return Err(input.new_custom_error(ParserError::InvalidValue));
+  }
+  let found_random = Cell::new(false);
+  input.parse_nested_block(|input| {
+    if matches!(function, RelativeColorFunction::Color(_)) {
+      function = RelativeColorFunction::Color(RelativeColorSpace::parse(input)?);
+    }
+    let context = RelativeColorParseContext { function, depth: 0, absolute_random: Some(&found_random) };
+    let first = parse_component(input, context, 0)?;
+    let legacy = matches!(function, RelativeColorFunction::RGB | RelativeColorFunction::HSL)
+      && input.try_parse(|input| input.expect_comma()).is_ok();
+    let second = parse_component(input, context, 1)?;
+    if legacy {
+      input.expect_comma()?;
+    }
+    let third = parse_component(input, context, 2)?;
+    let components = [first, second, third];
+    let alpha = if (legacy && input.try_parse(|input| input.expect_comma()).is_ok())
+      || (!legacy && input.try_parse(|input| input.expect_delim('/')).is_ok())
+    {
+      Some(parse_alpha_component(input, context)?)
+    } else {
+      None
+    };
+    if legacy {
+      let types = components.each_ref().map(|component| match component {
+        RelativeColorComponent::Value(value) => value.numeric_type(),
+        RelativeColorComponent::None => None,
+      });
+      if types.contains(&None)
+        || matches!(alpha, Some(RelativeColorComponent::None))
+        || (function == RelativeColorFunction::RGB && types.iter().any(|ty| *ty != types[0]))
+        || (function == RelativeColorFunction::HSL && types[1..] != [Some(NumericType::Percentage); 2])
+      {
+        return Err(input.new_custom_error(ParserError::InvalidValue));
+      }
+    }
+    input.expect_exhausted()?;
+    if !found_random.get() {
+      return Err(input.new_custom_error(ParserError::InvalidValue));
+    }
+    Ok(RelativeColor { function, origin: None, components: Some(components), alpha })
   })
 }
 
@@ -721,7 +783,7 @@ pub(super) fn has_relative_color_prefix<'i, 't>(name: &str, input: &mut Parser<'
 
 fn parse_component<'i, 't>(
   input: &mut Parser<'i, 't>,
-  context: RelativeColorParseContext,
+  context: RelativeColorParseContext<'_>,
   index: usize,
 ) -> Result<RelativeColorComponent, cssparser::ParseError<'i, ParserError<'i>>> {
   if input.try_parse(|input| input.expect_ident_matching("none")).is_ok() {
@@ -739,7 +801,7 @@ fn parse_component<'i, 't>(
 
 fn parse_alpha_component<'i, 't>(
   input: &mut Parser<'i, 't>,
-  context: RelativeColorParseContext,
+  context: RelativeColorParseContext<'_>,
 ) -> Result<RelativeColorComponent, cssparser::ParseError<'i, ParserError<'i>>> {
   if input.try_parse(|input| input.expect_ident_matching("none")).is_ok() {
     return Ok(RelativeColorComponent::None);
@@ -756,7 +818,7 @@ fn parse_alpha_component<'i, 't>(
 
 fn parse_expression_value<'i, 't>(
   input: &mut Parser<'i, 't>,
-  context: RelativeColorParseContext,
+  context: RelativeColorParseContext<'_>,
   allow_constants: bool,
 ) -> Result<RelativeColorExpression, cssparser::ParseError<'i, ParserError<'i>>> {
   let location = input.current_source_location();
@@ -776,7 +838,7 @@ fn parse_expression_value<'i, 't>(
       let Some(channel) = RelativeColorChannel::parse(&identifier) else {
         return Err(location.new_unexpected_token_error(Token::Ident(identifier)));
       };
-      if !context.function.allows_channel(channel) {
+      if context.absolute_random.is_some() || !context.function.allows_channel(channel) {
         return Err(input.new_custom_error(ParserError::InvalidValue));
       }
       Ok(RelativeColorExpression::Channel(channel))
@@ -799,7 +861,7 @@ fn parse_expression_value<'i, 't>(
 
 fn parse_sum<'i, 't>(
   input: &mut Parser<'i, 't>,
-  context: RelativeColorParseContext,
+  context: RelativeColorParseContext<'_>,
 ) -> Result<RelativeColorExpression, cssparser::ParseError<'i, ParserError<'i>>> {
   let mut expression = parse_product(input, context)?;
   loop {
@@ -851,7 +913,7 @@ fn consume_whitespace<'i, 't>(input: &mut Parser<'i, 't>) -> bool {
 
 fn parse_product<'i, 't>(
   input: &mut Parser<'i, 't>,
-  context: RelativeColorParseContext,
+  context: RelativeColorParseContext<'_>,
 ) -> Result<RelativeColorExpression, cssparser::ParseError<'i, ParserError<'i>>> {
   let mut expression = parse_expression_value(input, context, true)?;
   loop {
@@ -938,7 +1000,7 @@ fn canonical_divide(left: RelativeColorExpression, right: RelativeColorExpressio
 fn parse_math_function<'i, 't>(
   name: &str,
   input: &mut Parser<'i, 't>,
-  context: RelativeColorParseContext,
+  context: RelativeColorParseContext<'_>,
 ) -> Result<RelativeColorExpression, cssparser::ParseError<'i, ParserError<'i>>> {
   let math = input.parse_nested_block(|input| {
     let math = if name.eq_ignore_ascii_case("calc") {
@@ -961,6 +1023,16 @@ fn parse_math_function<'i, 't>(
       let max = parse_sum(input, context)?;
       require_same_types(input, [&min, &center, &max])?;
       RelativeMathFunction::Clamp { min, center, max }
+    } else if name.eq_ignore_ascii_case("random") {
+      let key = input.try_parse(RandomKey::parse).unwrap_or_else(|_| RandomKey::auto());
+      let values = parse_same_type_list(input, context)?;
+      if !(2..=3).contains(&values.len()) {
+        return Err(input.new_custom_error(ParserError::InvalidValue));
+      }
+      if let Some(found) = context.absolute_random {
+        found.set(true);
+      }
+      RelativeMathFunction::Random { key, values }
     } else if name.eq_ignore_ascii_case("progress") {
       let value = parse_sum(input, context)?;
       input.expect_comma()?;
@@ -1040,7 +1112,7 @@ fn parse_math_function<'i, 't>(
 
 fn parse_same_type_list<'i, 't>(
   input: &mut Parser<'i, 't>,
-  context: RelativeColorParseContext,
+  context: RelativeColorParseContext<'_>,
 ) -> Result<Vec<RelativeColorExpression>, cssparser::ParseError<'i, ParserError<'i>>> {
   let values = input.parse_comma_separated(|input| parse_sum(input, context))?;
   require_same_types(input, values.iter())?;
@@ -1049,7 +1121,7 @@ fn parse_same_type_list<'i, 't>(
 
 fn parse_same_type_pair<'i, 't>(
   input: &mut Parser<'i, 't>,
-  context: RelativeColorParseContext,
+  context: RelativeColorParseContext<'_>,
 ) -> Result<(RelativeColorExpression, RelativeColorExpression), cssparser::ParseError<'i, ParserError<'i>>> {
   let left = parse_sum(input, context)?;
   input.expect_comma()?;
@@ -1077,7 +1149,7 @@ fn require_same_types<'a, 'i, 't>(
 
 fn parse_round<'i, 't>(
   input: &mut Parser<'i, 't>,
-  context: RelativeColorParseContext,
+  context: RelativeColorParseContext<'_>,
 ) -> Result<RelativeMathFunction, cssparser::ParseError<'i, ParserError<'i>>> {
   let strategy = input
     .try_parse(
@@ -1117,7 +1189,7 @@ fn parse_round<'i, 't>(
 
 fn parse_trigonometric<'i, 't, F>(
   input: &mut Parser<'i, 't>,
-  context: RelativeColorParseContext,
+  context: RelativeColorParseContext<'_>,
   constructor: F,
 ) -> Result<RelativeMathFunction, cssparser::ParseError<'i, ParserError<'i>>>
 where
@@ -1132,7 +1204,7 @@ where
 
 fn parse_inverse_trigonometric<'i, 't, F>(
   input: &mut Parser<'i, 't>,
-  context: RelativeColorParseContext,
+  context: RelativeColorParseContext<'_>,
   constructor: F,
 ) -> Result<RelativeMathFunction, cssparser::ParseError<'i, ParserError<'i>>>
 where
@@ -1144,7 +1216,7 @@ where
 
 fn parse_number_argument<'i, 't>(
   input: &mut Parser<'i, 't>,
-  context: RelativeColorParseContext,
+  context: RelativeColorParseContext<'_>,
 ) -> Result<RelativeColorExpression, cssparser::ParseError<'i, ParserError<'i>>> {
   let value = parse_sum(input, context)?;
   if value.numeric_type() != Some(NumericType::Number) {
@@ -1177,7 +1249,7 @@ impl RelativeMathFunction {
       Self::Calc { value } | Self::Abs { value } | Self::Sqrt { value } | Self::Exp { value } => {
         value.numeric_type()
       }
-      Self::Min { values } | Self::Max { values } | Self::Hypot { values } => same_expression_type(values),
+      Self::Min { values } | Self::Max { values } | Self::Hypot { values } | Self::Random { values, .. } => same_expression_type(values),
       Self::Clamp { min, center, max } => same_expression_type([min, center, max]),
       Self::Progress { value, start, end } => {
         same_expression_type([value, start, end]).map(|_| NumericType::Number)
@@ -1499,10 +1571,13 @@ impl ToCss for RelativeColor {
     W: std::fmt::Write,
   {
     dest.write_str(self.function.name())?;
-    dest.write_str("(from ")?;
-    self.origin.to_css(dest)?;
-    if self.function != RelativeColorFunction::Alpha {
-      dest.write_char(' ')?;
+    dest.write_char('(')?;
+    if let Some(origin) = &self.origin {
+      dest.write_str("from ")?;
+      origin.to_css(dest)?;
+      if self.function != RelativeColorFunction::Alpha {
+        dest.write_char(' ')?;
+      }
     }
     if let RelativeColorFunction::Color(space) = self.function {
       dest.write_str(space.name())?;
@@ -1625,6 +1700,17 @@ impl ToCss for RelativeMathFunction {
     W: std::fmt::Write,
   {
     match self {
+      Self::Random { key, values } => {
+        dest.write_str("random(")?;
+        key.write(dest)?;
+        for (index, value) in values.iter().enumerate() {
+          if index > 0 {
+            dest.delim(',', false)?;
+          }
+          value.to_css(dest)?;
+        }
+        dest.write_char(')')
+      }
       Self::Progress { value, start, end } => {
         dest.write_str("progress(")?;
         value.to_css(dest)?;

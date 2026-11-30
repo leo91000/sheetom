@@ -4951,6 +4951,156 @@
       "kind": "import",
       "value": "@import url(\"data:text/css,\");",
       "invalidValue": "@import url(\"data:text/css,\") supports();"
+    },
+    {
+      "id": "type.random.omitted-key",
+      "root": "css.types.random",
+      "kind": "declaration",
+      "property": "width",
+      "value": "random(1px, 10px)",
+      "invalidValue": "random(1px, 10px, 2)",
+      "initialDeclaration": "outline-style: auto;",
+      "oracle": "consumer-chromium"
+    },
+    {
+      "id": "type.random.auto",
+      "root": "css.types.random",
+      "kind": "declaration",
+      "property": "font-size",
+      "value": "random(auto, 2px, 1em, 3%)",
+      "invalidValue": "random(auto element-scoped, 2px, 1em)",
+      "initialDeclaration": "outline-style: auto;",
+      "oracle": "consumer-chromium"
+    },
+    {
+      "id": "type.random.dashed-ident",
+      "root": "css.types.random",
+      "kind": "declaration",
+      "property": "width",
+      "value": "random(--Range, 1px, 10px, 2px)",
+      "invalidValue": "random(--Range --duplicate, 1px, 10px)",
+      "initialDeclaration": "outline-style: auto;",
+      "oracle": "consumer-chromium"
+    },
+    {
+      "id": "type.random.element-scoped",
+      "root": "css.types.random",
+      "kind": "declaration",
+      "property": "width",
+      "value": "random(element-scoped --Range, 1em, 10%)",
+      "invalidValue": "random(element-scoped element-scoped, 1em, 10%)",
+      "initialDeclaration": "outline-style: auto;",
+      "oracle": "consumer-chromium"
+    },
+    {
+      "id": "type.random.element-scoped-only",
+      "root": "css.types.random",
+      "kind": "declaration",
+      "property": "width",
+      "value": "random(element-scoped, 1px, 10px)",
+      "invalidValue": "random(element-scoped, 1s, 10px)",
+      "initialDeclaration": "outline-style: auto;",
+      "oracle": "consumer-chromium"
+    },
+    {
+      "id": "type.random.fixed",
+      "root": "css.types.random",
+      "kind": "declaration",
+      "property": "width",
+      "value": "random(fixed 0.25, 1px, 10px)",
+      "invalidValue": "random(fixed 1.1, 1px, 10px)",
+      "initialDeclaration": "outline-style: auto;",
+      "oracle": "consumer-chromium"
+    },
+    {
+      "id": "type.random.fixed-calc",
+      "root": "css.types.random",
+      "kind": "declaration",
+      "property": "width",
+      "value": "random(fixed calc(1 / 2), 1px, 10px)",
+      "invalidValue": "random(fixed calc(50%), 1px, 10px)",
+      "initialDeclaration": "outline-style: auto;",
+      "oracle": "consumer-chromium"
+    },
+    {
+      "id": "type.random.number",
+      "root": "css.types.random",
+      "kind": "declaration",
+      "property": "opacity",
+      "value": "random(.1, .7)",
+      "invalidValue": "random(.1, 70%)",
+      "initialDeclaration": "outline-style: auto;",
+      "oracle": "consumer-chromium"
+    },
+    {
+      "id": "type.random.integer",
+      "root": "css.types.random",
+      "kind": "declaration",
+      "property": "z-index",
+      "value": "random(1, 10)",
+      "invalidValue": "random(1px, 10px)",
+      "initialDeclaration": "outline-style: auto;",
+      "oracle": "consumer-chromium"
+    },
+    {
+      "id": "type.random.time",
+      "root": "css.types.random",
+      "kind": "declaration",
+      "property": "animation-duration",
+      "value": "random(1s, 100ms)",
+      "invalidValue": "random(1s, 1px)",
+      "initialDeclaration": "outline-style: auto;",
+      "oracle": "consumer-chromium"
+    },
+    {
+      "id": "type.random.angle",
+      "root": "css.types.random",
+      "kind": "declaration",
+      "property": "rotate",
+      "value": "random(--angle, 15deg, 30deg)",
+      "invalidValue": "random(--angle, 15deg, 1px)",
+      "initialDeclaration": "outline-style: auto;",
+      "oracle": "consumer-chromium"
+    },
+    {
+      "id": "type.random.product",
+      "root": "css.types.random",
+      "kind": "declaration",
+      "property": "width",
+      "value": "calc(random(1, 10) * 1px)",
+      "invalidValue": "calc(random(1px, 10px) * 1px)",
+      "initialDeclaration": "outline-style: auto;",
+      "oracle": "consumer-chromium"
+    },
+    {
+      "id": "type.random.shorthand",
+      "root": "css.types.random",
+      "kind": "declaration",
+      "property": "margin",
+      "value": "random(1px, 10px) random(1px, 10px)",
+      "invalidValue": "random(1px, 10px) random(1px, 10px, 2)",
+      "initialDeclaration": "outline-style: auto;",
+      "oracle": "consumer-chromium"
+    },
+    {
+      "id": "type.random.rgb",
+      "root": "css.types.random",
+      "kind": "declaration",
+      "property": "color",
+      "value": "rgb(random(--Channel, 1, 200) 2 3 / random(--Alpha, 10%, 50%))",
+      "invalidValue": "rgb(random(--Channel, 1, 20%) 2 3)",
+      "initialDeclaration": "outline-style: auto;",
+      "oracle": "consumer-chromium"
+    },
+    {
+      "id": "type.random.relative-color",
+      "root": "css.types.random",
+      "kind": "declaration",
+      "property": "color",
+      "value": "rgb(from red random(--Channel, r, 200) g b)",
+      "invalidValue": "rgb(from red random(--Channel, r, 20%) g b)",
+      "initialDeclaration": "outline-style: auto;",
+      "oracle": "consumer-chromium"
     }
   ]
 }

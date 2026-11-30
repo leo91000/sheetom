@@ -4,9 +4,9 @@
   "evidenceGranularity": "Authoring surfaces: properties link to executable grammar profiles; selector/type/rule roots link to operation probes; APIs link to operation suites. BCD rendering subkeys do not imply evaluation support or a standalone test per compatibility key.",
   "summary": {
     "families": 338,
-    "authoringSurfaces": 617,
-    "authoringKeyRecords": 2905,
-    "missingAuthoringKeyRecords": 194,
+    "authoringSurfaces": 618,
+    "authoringKeyRecords": 2910,
+    "missingAuthoringKeyRecords": 189,
     "domOrEvaluationKeyRecords": 1138,
     "deferredKeyRecords": 484
   },
@@ -6693,6 +6693,30 @@
         "type.progress.frequency",
         "type.progress.resolution",
         "type.progress.relative-color"
+      ]
+    },
+    {
+      "root": "css.types.random",
+      "evidence": [
+        "scripts/check-css-authoring-target.ts"
+      ],
+      "profileIds": [],
+      "probeIds": [
+        "type.random.omitted-key",
+        "type.random.auto",
+        "type.random.dashed-ident",
+        "type.random.element-scoped",
+        "type.random.element-scoped-only",
+        "type.random.fixed",
+        "type.random.fixed-calc",
+        "type.random.number",
+        "type.random.integer",
+        "type.random.time",
+        "type.random.angle",
+        "type.random.product",
+        "type.random.shorthand",
+        "type.random.rgb",
+        "type.random.relative-color"
       ]
     },
     {
@@ -22985,28 +23009,28 @@
       "branches": [
         {
           "key": "css.types.random",
-          "disposition": "missing-authoring",
-          "reason": "The typed calculation parser does not retain random() arguments and sharing keys."
+          "disposition": "authoring-surface",
+          "surface": "css.types.random"
         },
         {
           "key": "css.types.random.auto",
-          "disposition": "missing-authoring",
-          "reason": "The typed calculation parser does not retain random() arguments and sharing keys."
+          "disposition": "authoring-surface",
+          "surface": "css.types.random"
         },
         {
           "key": "css.types.random.dashed-ident",
-          "disposition": "missing-authoring",
-          "reason": "The typed calculation parser does not retain random() arguments and sharing keys."
+          "disposition": "authoring-surface",
+          "surface": "css.types.random"
         },
         {
           "key": "css.types.random.element-scoped",
-          "disposition": "missing-authoring",
-          "reason": "The typed calculation parser does not retain random() arguments and sharing keys."
+          "disposition": "authoring-surface",
+          "surface": "css.types.random"
         },
         {
           "key": "css.types.random.fixed",
-          "disposition": "missing-authoring",
-          "reason": "The typed calculation parser does not retain random() arguments and sharing keys."
+          "disposition": "authoring-surface",
+          "surface": "css.types.random"
         },
         {
           "key": "css.types.random.property-index-scoped",
