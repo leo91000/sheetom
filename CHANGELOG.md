@@ -1,5 +1,15 @@
 # sheetom
 
+## 0.6.0
+
+### Minor Changes
+
+- 3f6b9af: Add CSS Typed OM authoring on native and WebAssembly, including CSS numeric factories, numeric and transform values, unparsed tokens, and live `CSSStyleRule.styleMap` declaration editing.
+
+### Patch Changes
+
+- 3f6b9af: Preserve compatible `random()` percentage weights in authored `color-mix()` expressions, including when the mix is the origin of a relative color.
+
 ## 0.5.0
 
 ### Minor Changes
