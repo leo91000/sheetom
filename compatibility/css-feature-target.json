@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "cutoff": "2026-11-23",
+  "cutoff": "2026-11-30",
   "source": {
     "package": "web-features",
-    "version": "3.47.0",
-    "revision": "a006a32ce337e249433fe5bb04d39c71f4c3fbe5",
-    "url": "https://registry.npmjs.org/web-features/-/web-features-3.47.0.tgz",
-    "dataSha256": "8ee1119d41ebb7b1cd89cc6cd55fc10ec530c196fcc12c5bcf2049a138a0ed83"
+    "version": "3.48.0",
+    "revision": "b8cb4bc7b06b6aa59811435bfdf72f9f19b6ddae",
+    "url": "https://registry.npmjs.org/web-features/-/web-features-3.48.0.tgz",
+    "dataSha256": "ccfca2877781df5caf625bff530195ff64f34d67ed52c3ec122da68d501590b3"
   },
   "experimental": {
     "features": [
@@ -17,10 +17,10 @@
     "mixinDraftSha256": "4967c197dfd1b86cb321b835ebcdb2577974bc80d7097294294cd75a8249a76c"
   },
   "summary": {
-    "featureFamilies": 334,
-    "uniqueCompatibilityKeys": 4511,
-    "eligibleKeyRecords": 4031,
-    "deferredKeyRecords": 480
+    "featureFamilies": 338,
+    "uniqueCompatibilityKeys": 4721,
+    "eligibleKeyRecords": 4237,
+    "deferredKeyRecords": 484
   },
   "features": [
     {
@@ -8072,6 +8072,940 @@
           "key": "api.CSS.supports_static.optional_parens",
           "baseline": "high",
           "baselineLowDate": "2020-01-15",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        }
+      ]
+    },
+    {
+      "id": "css-typed-om",
+      "name": "CSS typed object model",
+      "baselineLowDate": "2026-11-24",
+      "specifications": [
+        "https://drafts.css-houdini.org/css-typed-om-1/"
+      ],
+      "branches": [
+        {
+          "key": "api.CSSImageValue",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSKeywordValue",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSKeywordValue.CSSKeywordValue",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSKeywordValue.value",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSMathClamp",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSMathClamp.CSSMathClamp",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSMathClamp.lower",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSMathClamp.upper",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSMathClamp.value",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSMathInvert",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSMathInvert.CSSMathInvert",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSMathInvert.value",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSMathMax",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSMathMax.CSSMathMax",
+          "baseline": false,
+          "baselineLowDate": null,
+          "eligible": false,
+          "eligibility": "not-baseline"
+        },
+        {
+          "key": "api.CSSMathMax.values",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSMathMin",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSMathMin.CSSMathMin",
+          "baseline": false,
+          "baselineLowDate": null,
+          "eligible": false,
+          "eligibility": "not-baseline"
+        },
+        {
+          "key": "api.CSSMathMin.values",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSMathNegate",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSMathNegate.CSSMathNegate",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSMathNegate.value",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSMathProduct",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSMathProduct.CSSMathProduct",
+          "baseline": false,
+          "baselineLowDate": null,
+          "eligible": false,
+          "eligibility": "not-baseline"
+        },
+        {
+          "key": "api.CSSMathProduct.values",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSMathSum",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSMathSum.CSSMathSum",
+          "baseline": false,
+          "baselineLowDate": null,
+          "eligible": false,
+          "eligibility": "not-baseline"
+        },
+        {
+          "key": "api.CSSMathSum.values",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSMathValue",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSMathValue.operator",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSMatrixComponent",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSMatrixComponent.CSSMatrixComponent",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSMatrixComponent.matrix",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSNumericArray",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSNumericArray.@@iterator",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSNumericArray.entries",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSNumericArray.forEach",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSNumericArray.keys",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSNumericArray.length",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSNumericArray.values",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSNumericValue",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSNumericValue.add",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSNumericValue.div",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSNumericValue.equals",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSNumericValue.max",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSNumericValue.min",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSNumericValue.mul",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSNumericValue.parse_static",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSNumericValue.sub",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSNumericValue.to",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSNumericValue.toSum",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSNumericValue.type",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSPerspective",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSPerspective.CSSPerspective",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSPerspective.length",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSRotate",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSRotate.CSSRotate",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSRotate.angle",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSRotate.x",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSRotate.y",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSRotate.z",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSScale",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSScale.CSSScale",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSScale.x",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSScale.y",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSScale.z",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSSkew",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSSkew.CSSSkew",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSSkew.ax",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSSkew.ay",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSSkewX",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSSkewX.CSSSkewX",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSSkewX.ax",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSSkewY",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSSkewY.CSSSkewY",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSSkewY.ay",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSStyleRule.styleMap",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSStyleValue",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSStyleValue.parseAll_static",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSStyleValue.parse_static",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSStyleValue.toString",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSTransformComponent",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSTransformComponent.is2D",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSTransformComponent.toMatrix",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSTransformComponent.toString",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSTransformValue",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSTransformValue.@@iterator",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSTransformValue.CSSTransformValue",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSTransformValue.entries",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSTransformValue.forEach",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSTransformValue.is2D",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSTransformValue.keys",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSTransformValue.length",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSTransformValue.toMatrix",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSTransformValue.values",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSTranslate",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSTranslate.CSSTranslate",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSTranslate.x",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSTranslate.y",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSTranslate.z",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSUnitValue",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSUnitValue.CSSUnitValue",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSUnitValue.unit",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSUnitValue.value",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSUnparsedValue",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSUnparsedValue.@@iterator",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSUnparsedValue.CSSUnparsedValue",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSUnparsedValue.entries",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSUnparsedValue.forEach",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSUnparsedValue.keys",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSUnparsedValue.length",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSUnparsedValue.values",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSVariableReferenceValue",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSVariableReferenceValue.CSSVariableReferenceValue",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSVariableReferenceValue.fallback",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSVariableReferenceValue.variable",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.Element.computedStyleMap",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.HTMLElement.attributeStyleMap",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.StylePropertyMap",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.StylePropertyMap.append",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.StylePropertyMap.clear",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.StylePropertyMap.delete",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.StylePropertyMap.set",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.StylePropertyMapReadOnly",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.StylePropertyMapReadOnly.@@iterator",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.StylePropertyMapReadOnly.entries",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.StylePropertyMapReadOnly.forEach",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.StylePropertyMapReadOnly.get",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.StylePropertyMapReadOnly.getAll",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.StylePropertyMapReadOnly.has",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.StylePropertyMapReadOnly.keys",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.StylePropertyMapReadOnly.size",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.StylePropertyMapReadOnly.values",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
           "eligible": true,
           "eligibility": "within-cutoff"
         }
@@ -18491,10 +19425,10 @@
         },
         {
           "key": "api.MathMLElement.attributeStyleMap",
-          "baseline": false,
-          "baselineLowDate": null,
-          "eligible": false,
-          "eligibility": "not-baseline"
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
         },
         {
           "key": "api.MathMLElement.blur",
@@ -19223,6 +20157,66 @@
           "baselineLowDate": null,
           "eligible": false,
           "eligibility": "not-baseline"
+        }
+      ]
+    },
+    {
+      "id": "media-pseudos",
+      "name": "Media element pseudo-classes",
+      "baselineLowDate": "2026-11-19",
+      "specifications": [
+        "https://drafts.csswg.org/selectors-4/#resource-pseudos",
+        "https://html.spec.whatwg.org/multipage/semantics-other.html#pseudo-classes"
+      ],
+      "branches": [
+        {
+          "key": "css.selectors.buffering",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-19",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "css.selectors.muted",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-19",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "css.selectors.paused",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-19",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "css.selectors.playing",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-19",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "css.selectors.seeking",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-19",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "css.selectors.stalled",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-19",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "css.selectors.volume-locked",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-19",
+          "eligible": true,
+          "eligibility": "within-cutoff"
         }
       ]
     },
@@ -20512,6 +21506,457 @@
           "key": "css.selectors.only-of-type",
           "baseline": "high",
           "baselineLowDate": "2015-07-29",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        }
+      ]
+    },
+    {
+      "id": "numeric-factory-functions",
+      "name": "Numeric factory functions",
+      "baselineLowDate": "2026-11-24",
+      "specifications": [
+        "https://drafts.css-houdini.org/css-typed-om-1/#numeric-factory"
+      ],
+      "branches": [
+        {
+          "key": "api.CSS.Hz_static",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSS.Q_static",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSS.cap_static",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSS.ch_static",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSS.cm_static",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSS.cqb_static",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSS.cqh_static",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSS.cqi_static",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSS.cqmax_static",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSS.cqmin_static",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSS.cqw_static",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSS.deg_static",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSS.dpcm_static",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSS.dpi_static",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSS.dppx_static",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSS.dvb_static",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSS.dvh_static",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSS.dvi_static",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSS.dvmax_static",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSS.dvmin_static",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSS.dvw_static",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSS.em_static",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSS.ex_static",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSS.fr_static",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSS.grad_static",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSS.ic_static",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSS.in_static",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSS.kHz_static",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSS.lh_static",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSS.lvb_static",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSS.lvh_static",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSS.lvi_static",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSS.lvmax_static",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSS.lvmin_static",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSS.lvw_static",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSS.mm_static",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSS.ms_static",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSS.number_static",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSS.pc_static",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSS.percent_static",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSS.pt_static",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSS.px_static",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSS.rad_static",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSS.rcap_static",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSS.rch_static",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSS.rem_static",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSS.rex_static",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSS.ric_static",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSS.rlh_static",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSS.s_static",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSS.svb_static",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSS.svh_static",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSS.svi_static",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSS.svmax_static",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSS.svmin_static",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSS.svw_static",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSS.turn_static",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSS.vb_static",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSS.vh_static",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSS.vi_static",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSS.vmax_static",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSS.vmin_static",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSS.vw_static",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
           "eligible": true,
           "eligibility": "within-cutoff"
         }
@@ -22288,6 +23733,65 @@
           "baselineLowDate": "2015-09-30",
           "eligible": true,
           "eligibility": "within-cutoff"
+        }
+      ]
+    },
+    {
+      "id": "random-function",
+      "name": "random()",
+      "baselineLowDate": null,
+      "specifications": [
+        "https://drafts.csswg.org/css-values-5/#random"
+      ],
+      "branches": [
+        {
+          "key": "css.types.random",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "css.types.random.auto",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "css.types.random.dashed-ident",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "css.types.random.element-scoped",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "css.types.random.fixed",
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "css.types.random.property-index-scoped",
+          "baseline": false,
+          "baselineLowDate": null,
+          "eligible": false,
+          "eligibility": "not-baseline"
+        },
+        {
+          "key": "css.types.random.property-scoped",
+          "baseline": false,
+          "baselineLowDate": null,
+          "eligible": false,
+          "eligibility": "not-baseline"
         }
       ]
     },
@@ -24730,10 +26234,10 @@
         },
         {
           "key": "api.SVGElement.attributeStyleMap",
-          "baseline": false,
-          "baselineLowDate": null,
-          "eligible": false,
-          "eligibility": "not-baseline"
+          "baseline": "low",
+          "baselineLowDate": "2026-11-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
         },
         {
           "key": "api.SVGElement.blur",
@@ -34893,6 +36397,13 @@
           "key": "css.properties.writing-mode.vertical-rl",
           "baseline": "high",
           "baselineLowDate": "2017-03-27",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "css.properties.writing-mode.vertical_oriented_table_cells",
+          "baseline": "low",
+          "baselineLowDate": "2025-12-12",
           "eligible": true,
           "eligibility": "within-cutoff"
         },

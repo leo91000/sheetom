@@ -47,6 +47,22 @@ for (const feature of target.features) {
       dispositions.push({ key: branch.key, disposition: "dom-or-evaluation", reason: "Whether a query container establishes layout containment is a layout effect of existing container-type values." });
       continue;
     }
+    if (branch.key === "css.properties.writing-mode.vertical_oriented_table_cells") {
+      dispositions.push({ key: branch.key, disposition: "dom-or-evaluation", reason: "Vertical orientation of table cells is a layout effect of the existing writing-mode grammar." });
+      continue;
+    }
+    if (["css-typed-om", "numeric-factory-functions"].includes(feature.id)) {
+      if (/^api\.(Element\.computedStyleMap|HTMLElement\.attributeStyleMap)$/u.test(branch.key)) {
+        dispositions.push({ key: branch.key, disposition: "dom-or-evaluation", reason: "Element attachment and computed styles are browser APIs." });
+      } else {
+        dispositions.push({ key: branch.key, disposition: "missing-authoring", reason: "Declared property maps and standalone typed values require a public Typed OM authoring API." });
+      }
+      continue;
+    }
+    if (feature.id === "random-function") {
+      dispositions.push({ key: branch.key, disposition: "missing-authoring", reason: "The typed calculation parser does not retain random() arguments and sharing keys." });
+      continue;
+    }
     // Inheritance is evaluation; the accompanying ::backdrop syntax has its own probe.
     if (branch.key === "css.selectors.backdrop.inherit_from_originating_element") {
       dispositions.push({ key: branch.key, disposition: "dom-or-evaluation", reason: "Computed inheritance from the originating element; ::backdrop selector authoring is audited separately." });
@@ -84,7 +100,7 @@ for (const feature of target.features) {
   features.push({ id: feature.id, branches: dispositions });
 }
 for (const surface of surfaces.values()) for (const file of surface.evidence) await access(new URL(`../${file}`, import.meta.url));
-const summary = { families: features.length, authoringSurfaces: surfaces.size, authoringKeyRecords: features.flatMap(f => f.branches).filter(b => b.disposition === "authoring-surface").length, domOrEvaluationKeyRecords: features.flatMap(f => f.branches).filter(b => b.disposition === "dom-or-evaluation").length, deferredKeyRecords: target.summary.deferredKeyRecords };
+const summary = { families: features.length, authoringSurfaces: surfaces.size, authoringKeyRecords: features.flatMap(f => f.branches).filter(b => b.disposition === "authoring-surface").length, missingAuthoringKeyRecords: features.flatMap(f => f.branches).filter(b => b.disposition === "missing-authoring").length, domOrEvaluationKeyRecords: features.flatMap(f => f.branches).filter(b => b.disposition === "dom-or-evaluation").length, deferredKeyRecords: target.summary.deferredKeyRecords };
 const output = { schemaVersion: 1, cutoff: target.cutoff, evidenceGranularity: "Authoring surfaces: properties link to executable grammar profiles; selector/type/rule roots link to operation probes; APIs link to operation suites. BCD rendering subkeys do not imply evaluation support or a standalone test per compatibility key.", summary, surfaces: [...surfaces.values()].sort((a, b) => a.root.localeCompare(b.root, "en")), features };
 const url = new URL("../compatibility/css-authoring-coverage.json", import.meta.url);
 const serialized = `${JSON.stringify(output, null, 2)}\n`;

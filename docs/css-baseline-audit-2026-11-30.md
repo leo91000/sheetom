@@ -1,0 +1,51 @@
+# CSS Baseline audit for 30 November 2026
+
+The cutoff is **2026-11-30**. The official npm registry returned
+**web-features 3.48.0**, at revision
+`b8cb4bc7b06b6aa59811435bfdf72f9f19b6ddae`. The archive matches registry
+integrity `sha512-DGylVu/cuMJuumL5O4q7dwzid9aV8Hhtth/JXuc7WU5jZAwPpBRnhcypfIqNzwDgsoCNaTkrLdmT89eveubOUQ==`.
+The extracted `data.json` has SHA-256
+`ccfca2877781df5caf625bff530195ff64f34d67ed52c3ec122da68d501590b3`.
+The audit started from SheetOM main `46655f2599092ff4da706755f268bed5ba88fe84`.
+[WebDX source revision](https://github.com/web-platform-dx/web-features/commit/b8cb4bc7b06b6aa59811435bfdf72f9f19b6ddae) ·
+[npm archive](https://registry.npmjs.org/web-features/-/web-features-3.48.0.tgz) ·
+[Browser Compatibility Data 8.1.11](https://github.com/mdn/browser-compat-data/tree/v8.1.11)
+
+## Inventory
+
+Compared with the [23 November audit](css-baseline-audit-2026-11-23.md), the
+snapshot adds 206 eligible Newly Available records across four newly eligible
+families and three previously eligible families. No eligible branch was
+withdrawn or promoted to Widely Available. Retained eligible families keep
+their specification links. The snapshot includes 338 families, 4,721 unique
+keys, 4,237 eligible records, and 484 deferred records. The coverage map
+assigns 2,905 eligible records to 617 authoring surfaces, 1,138 to DOM or
+evaluation, and records 194 authoring gaps.
+
+| Family | Newly eligible branches | Disposition at the audited commit |
+| --- | --- | --- |
+| Media state pseudo-classes | All seven records for `:buffering`, `:muted`, `:paused`, `:playing`, `:seeking`, `:stalled`, and `:volume-locked` | Existing native and WASM support queries, selector mutation, invalid-write atomicity, and serialization pass with Firefox 153 as the oracle. Media state and selector matching are evaluation. [Selectors Level 4](https://drafts.csswg.org/selectors-4/#resource-pseudos). |
+| Random numeric values | The `random()` root and its `auto`, `<dashed-ident>`, `element-scoped`, and `fixed` keys | Five authoring gaps. Both published backends reject a valid scoped declaration and preserve the previous value. Chromium 159 accepts it and exposes the sharing key, endpoints, and authored priority. Random sampling and element lookup are evaluation. [CSS Values and Units Level 5](https://drafts.csswg.org/css-values-5/#random). |
+| CSS Typed OM | 128 records | 126 declared/standalone authoring gaps cover `CSSStyleRule.styleMap`, property-map operations, value parsing and serialization, typed numeric and math objects, transform values and components, image values, keywords, and unparsed values. Published native and WASM lack `styleMap` and `CSSStyleValue`; Chromium 159 and WebKit 27.2 expose them. `Element.computedStyleMap()` and `HTMLElement.attributeStyleMap` require browser evaluation or DOM attachment. [CSS Typed OM Level 1](https://drafts.css-houdini.org/css-typed-om-1/). |
+| CSS numeric factories | 63 named `CSS` factory methods | Standalone authoring API gaps. Both SheetOM backends lack `CSS.px`. Chromium 159 provides it and produces a typed, mutable `CSSUnitValue`. [Numeric factory functions](https://drafts.css-houdini.org/css-typed-om-1/#numeric-factory). |
+| MathML and SVG | `MathMLElement.attributeStyleMap` and `SVGElement.attributeStyleMap` | DOM attachment. [MathML Core](https://w3c.github.io/mathml-core/) · [SVG 2](https://w3c.github.io/svgwg/svg2-draft/). |
+| Writing mode | `css.properties.writing-mode.vertical_oriented_table_cells` | Table cell orientation is layout. The existing `writing-mode` grammar is exercised by the Webref property profile. [CSS Writing Modes Level 4](https://drafts.csswg.org/css-writing-modes-4/#block-flow). |
+
+The `random()` family is partially Baseline. Its two property-scope keywords
+remain ineligible. Four CSS math constructor records are undated and ineligible.
+WebDX also adds the undated `flow-start-flow-end` family and changes undated
+records for mixins, overflow overlay, and scroll-axis-lock. None qualifies at
+this cutoff. The pinned custom function and mixin experiments remain separate
+from Baseline eligibility. The previously recorded September authoring gaps
+remain closed by their existing regression contracts.
+
+## Executed evidence
+
+Fresh npm installs of `sheetom@0.4.4` and `@sheetom/wasm@0.4.4` passed the
+maintained installed-package runner. Both backends passed 36 modern authoring
+contracts and depths 256, 1024, and 4,000. Browser comparison passed 713 authoring
+probes, 12,587 support checks, and 264 escape checks per backend. The native
+and WASM Webref runs each passed 11,858 cases across 667 properties. npm
+verified registry signatures and attestations for all three installed packages.
+The dated inventory and coverage map were regenerated and checked against the
+official archive.
