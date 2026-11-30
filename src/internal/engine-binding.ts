@@ -33,6 +33,7 @@ export interface EngineDeclarationStateHandle {
   readonly length: number;
   readonly cssText: string;
   item(index: number): string;
+  authoredPropertyValue(name: string): string | null;
   getPropertyValue(name: string): string;
   getPropertyPriority(name: string): string;
   setProperty(
@@ -60,6 +61,8 @@ export interface EngineBindingIdentityProvider {
 
 /** Transport-neutral private contract implemented by native and WebAssembly engines. */
 export interface EngineBinding extends EngineBindingIdentityProvider {
+  typedValueTokens(source: string): string;
+  serializeTypedFragments(fragments: string): string;
   supportsCss(source: string, value?: string): boolean;
   normalizeMedia(source: string, ...budget: EngineBudgetArguments): string;
   normalizeSelector(source: string, namespaces: string, ...budget: EngineBudgetArguments): string;

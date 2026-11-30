@@ -3,6 +3,8 @@ import type {
   SheetOMMutationDiagnosticCode,
 } from "./diagnostics.js";
 import type { CSSStyleDeclarationNamedProperties } from "./generated/css-style-declaration-properties.js";
+import { createStylePropertyMap, type StylePropertyMap } from "./internal/typed-om/property-map.js";
+import { numericFactories } from "./internal/typed-om/numeric-value.js";
 import type { EngineDeclarationMutation } from "./internal/engine-binding.js";
 import { NativeDeclarationBlock } from "./internal/native-declaration-block.js";
 import { scanTopLevelRules } from "./internal/css-rule-scanner.js";
@@ -56,8 +58,26 @@ export {
   type SheetOMSerializationErrorCode,
 } from "./serialization-error.js";
 
+export { CSSImageValue, StylePropertyMap, StylePropertyMapReadOnly } from "./internal/typed-om/property-map.js";
+export {
+  CSSMatrixComponent, CSSPerspective, CSSRotate, CSSScale, CSSSkew, CSSSkewX, CSSSkewY,
+  CSSTransformComponent, CSSTransformValue, CSSTranslate, type CSSMatrix,
+} from "./internal/typed-om/transform-value.js";
+export { CSSKeywordValue } from "./internal/typed-om/keyword-value.js";
+export {
+  CSSUnparsedValue, CSSVariableReferenceValue, type CSSUnparsedSegment,
+} from "./internal/typed-om/unparsed-value.js";
+export { CSSStyleValue } from "./internal/typed-om/style-value.js";
+export {
+  CSSNumericValue, CSSUnitValue, CSSNumericArray, CSSMathValue,
+  CSSMathSum, CSSMathProduct, CSSMathMin, CSSMathMax, CSSMathNegate, CSSMathInvert, CSSMathClamp,
+  type CSSNumberish, type CSSMathOperator,
+} from "./internal/typed-om/numeric-value.js";
+export type { CSSNumericBaseType, CSSNumericType } from "./internal/typed-om/numeric-type.js";
+
 /** CSS authoring utilities, without installing or replacing the global CSS namespace. */
 export const CSS = {
+  ...numericFactories,
   /** Serialize a DOMString as a CSS identifier, including lone UTF-16 surrogates. */
   escape(value: string): string {
     requireArguments(arguments.length, 1, "CSS", "escape");
@@ -1233,6 +1253,8 @@ export class CSSViewTransitionRule extends CSSRule {
 
 /** A live declaration block with indexed, named, and method-based access. */
 export interface CSSStyleDeclaration extends CSSStyleDeclarationNamedProperties {}
+const typedDeclarationBlocks = new WeakMap<CSSStyleDeclaration, NativeDeclarationBlock>();
+
 export class CSSStyleDeclaration {
   readonly [index: number]: string | undefined;
 
@@ -1297,7 +1319,7 @@ export class CSSStyleDeclaration {
       initialCssText,
     );
 
-    return new Proxy(this, {
+    const proxy = new Proxy(this, {
       get(target, property) {
         if (typeof property === "string" && arrayIndexPattern.test(property)) {
           return target.item(Number(property)) || undefined;
@@ -1319,6 +1341,8 @@ export class CSSStyleDeclaration {
         return Reflect.set(target, property, value, target);
       },
     });
+    typedDeclarationBlocks.set(proxy, this.#block);
+    return proxy;
   }
 
   get cssText(): string {
@@ -1995,6 +2019,7 @@ export class CSSFontFeatureValuesRule extends CSSRule {
 /** A live style rule with declarations and nested rules. */
 export class CSSStyleRule extends CSSGroupingRule {
   readonly style: CSSStyleDeclaration;
+  #styleMap: StylePropertyMap | undefined;
   #selectorText: string;
 
   #namespaces(): string {
@@ -2015,6 +2040,12 @@ export class CSSStyleRule extends CSSGroupingRule {
       ) ?? `${selectorText}`;
     this.style = constructWebIDL<CSSStyleDeclaration>(CSSStyleDeclaration, [this, initialCssText]);
     lockOwnProperties(this, "style");
+  }
+
+  /** The same live typed declaration map on every access. */
+  get styleMap(): StylePropertyMap {
+    return this.#styleMap ??= createStylePropertyMap(this.style, name =>
+      typedDeclarationBlocks.get(this.style)!.authoredPropertyValue(name));
   }
 
   get selectorText(): string {
@@ -2045,6 +2076,8 @@ export class CSSStyleRule extends CSSGroupingRule {
   set cssText(_value: string) {}
 
 }
+
+Object.defineProperty(CSSStyleRule.prototype, "styleMap", { enumerable: true });
 
 function parseKeyframeRule(
   ruleText: string,

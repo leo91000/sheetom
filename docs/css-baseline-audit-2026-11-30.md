@@ -73,3 +73,37 @@ WASM assembly measures 4,578,818 raw bytes and 1,347,192 gzip bytes.
 The 189 standalone and declared Typed OM records remain open in the coverage
 map. [ADR 0196](adr/0196-preserve-random-sharing-in-authored-calculations.md)
 records the random value and oracle decisions.
+
+## CSS Typed OM authoring implementation
+
+The declared `styleMap` shares the existing rule's declaration state. The
+public Typed OM values support numeric factories, compatible unit conversion
+and calculations, keyword values, token sequences with variable fallbacks,
+images, and transform components. Authored percentages and relative lengths
+are retained. Matrix conversion uses context-free numeric units.
+
+The Chromium 159.0.8154.6 comparison covers all 63 factory methods, numeric
+types and errors, stylesheet-backed map writes and iteration, variable token
+boundaries, Unicode, and transform state and matrix conversion. Both native
+and WASM pass 45 shared authoring contracts, the 728 existing declaration and
+selector probes, 12,602 support checks, and 264 escape checks. The typed token
+bridge and installed WASM engine remain within the existing byte budgets.
+The coverage map now assigns 3,099 eligible records to 646 authoring surfaces.
+The 1,138 DOM and evaluation records and the 484 deferred records retain
+their dispositions. [ADR 0197](adr/0197-reify-typed-om-from-owned-css-syntax.md)
+records the reification and host decisions.
+
+## Dynamic color-mix weights
+
+The follow-up preserves percentage-valued `random()` weights in
+`color-mix()`, including mixes used as relative color origins. A leading
+weight is serialized after its color. A numeric or length-valued weight
+is rejected without changing the authored declaration. The Chromium
+comparison and shared runtime contract exercise both authoring contexts
+and semantic reparse.
+
+On the 0.5.0 implementation base, the combined candidate passes 46 shared
+contracts on each backend. The browser runner passes 730 declaration and
+selector probes and 12,604 support queries per backend, along with the
+Typed OM comparison. Its WASM binary measures 4,585,626 raw bytes and
+1,349,952 gzip bytes.

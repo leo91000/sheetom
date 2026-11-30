@@ -1068,7 +1068,9 @@ fn is_generic_font_family(value: &str) -> bool {
 }
 
 fn serialize_color(value: &str, safe_value: &str) -> String {
-    if is_relative_color_function(value) {
+    if is_relative_color_function(value)
+        || (safe_value.starts_with("color-mix(") && safe_value.contains("random("))
+    {
         return safe_value.to_owned();
     }
     if let Some(color) = serialize_rgb_color(value) {

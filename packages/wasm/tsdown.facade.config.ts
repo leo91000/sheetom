@@ -14,5 +14,6 @@ export default defineConfig({
   target: "es2022",
   alias: {
     "./default-engine-binding.js": activeBinding,
+    "../default-engine-binding.js": activeBinding,
   },
 });

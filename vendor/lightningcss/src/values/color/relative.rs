@@ -1,5 +1,5 @@
 use super::{
-  ColorSpace, ColorSpaceName, ComponentParser, CssColor, FloatColor, HueInterpolationMethod, LABColor, ParserError,
+  mix_weights, ColorMixWeight, ColorSpace, ColorSpaceName, ComponentParser, CssColor, FloatColor, HueInterpolationMethod, LABColor, ParserError,
   PredefinedColor, RGB,
 };
 use crate::{
@@ -57,9 +57,9 @@ struct RelativeColorMix {
   color_space: ColorSpaceName,
   hue_interpolation_method: HueInterpolationMethod,
   first: RelativeColorOrigin,
-  first_percentage: Option<f32>,
+  first_percentage: Option<ColorMixWeight>,
   second: RelativeColorOrigin,
-  second_percentage: Option<f32>,
+  second_percentage: Option<ColorMixWeight>,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -590,19 +590,17 @@ impl RelativeColorMix {
         (ColorSpaceName::OKLAB, HueInterpolationMethod::Shorter)
       };
 
-    let leading_first_percentage = input.try_parse(|input| input.expect_percentage()).ok();
+    let leading_first_percentage = input.try_parse(ColorMixWeight::parse).ok();
     let first = RelativeColorOrigin::parse(input)?;
-    let first_percentage = leading_first_percentage.or_else(|| input.try_parse(|input| input.expect_percentage()).ok());
+    let first_percentage = leading_first_percentage.or_else(|| input.try_parse(ColorMixWeight::parse).ok());
     input.expect_comma()?;
 
-    let leading_second_percentage = input.try_parse(|input| input.expect_percentage()).ok();
+    let leading_second_percentage = input.try_parse(ColorMixWeight::parse).ok();
     let second = RelativeColorOrigin::parse(input)?;
     let second_percentage =
-      leading_second_percentage.or_else(|| input.try_parse(|input| input.expect_percentage()).ok());
+      leading_second_percentage.or_else(|| input.try_parse(ColorMixWeight::parse).ok());
 
-    let first_weight = first_percentage.unwrap_or_else(|| 1.0 - second_percentage.unwrap_or(0.5));
-    let second_weight = second_percentage.unwrap_or_else(|| 1.0 - first_percentage.unwrap_or(0.5));
-    if first_weight + second_weight == 0.0 {
+    if mix_weights(&first_percentage, &second_percentage).is_some_and(|(first, second)| first + second == 0.0) {
       return Err(input.new_custom_error(ParserError::InvalidValue));
     }
 
@@ -1341,15 +1339,21 @@ impl ToCss for RelativeColorMix {
       dest.delim(',', false)?;
     }
     self.first.to_css(dest)?;
-    if let Some(percentage) = self.first_percentage {
+    if let Some(percentage) = &self.first_percentage {
       dest.write_char(' ')?;
-      write_cssom_percentage(percentage, dest)?;
+      match percentage {
+        ColorMixWeight::Literal(value) => write_cssom_percentage(*value, dest)?,
+        ColorMixWeight::Calculation(calc) => calc.to_css(dest)?,
+      }
     }
     dest.delim(',', false)?;
     self.second.to_css(dest)?;
-    if let Some(percentage) = self.second_percentage {
+    if let Some(percentage) = &self.second_percentage {
       dest.write_char(' ')?;
-      write_cssom_percentage(percentage, dest)?;
+      match percentage {
+        ColorMixWeight::Literal(value) => write_cssom_percentage(*value, dest)?,
+        ColorMixWeight::Calculation(calc) => calc.to_css(dest)?,
+      }
     }
     dest.write_char(')')
   }

@@ -94,6 +94,10 @@ export class NativeDeclarationBlock {
     return this.#state.getPropertyValue(name);
   }
 
+  authoredPropertyValue(name: string): string | null {
+    return this.#state.authoredPropertyValue(name);
+  }
+
   getPropertyPriority(name: string): string {
     return this.#state.getPropertyPriority(name);
   }

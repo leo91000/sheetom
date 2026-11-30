@@ -6,6 +6,7 @@ export declare class NativeDeclarationState {
   get length(): number
   item(index: number): string
   getPropertyValue(name: string): string
+  authoredPropertyValue(name: string): string | null
   getPropertyPriority(name: string): string
   setProperty(name: string, value: string, priority: string, reservedNestingDepth?: number | undefined | null): string
   applyMutations(kinds: unknown[], properties: unknown[], values: unknown[], priorities: unknown[], reservedNestingDepth?: number | undefined | null): Array<string>
@@ -68,4 +69,8 @@ export declare function serializeFontFamilyValue(value: string): string
 
 export declare function serializeIdentifierValue(value: string): string
 
+export declare function serializeTypedFragments(fragments: string): string
+
 export declare function supportsCss(source: string, value?: string | undefined | null): boolean
+
+export declare function typedValueTokens(source: string): string

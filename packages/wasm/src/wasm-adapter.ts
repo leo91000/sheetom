@@ -12,6 +12,7 @@ interface GeneratedDeclarationState {
   readonly length: number;
   readonly cssText: string;
   item(index: number): string;
+  authoredPropertyValue(name: string): string | undefined;
   getPropertyValue(name: string): string;
   getPropertyPriority(name: string): string;
   setProperty(
@@ -37,6 +38,8 @@ interface GeneratedDeclarationState {
 interface WasmGlueModule {
   engineAbiIdentity(): string;
   normalizeMedia(source: string, ...budget: BudgetArguments): string;
+  typedValueTokens(source: string): string;
+  serializeTypedFragments(fragments: string): string;
   normalizeSelector(source: string, namespaces: string, ...budget: BudgetArguments): string;
   normalizeSupports(source: string, ...budget: BudgetArguments): string;
   supportsCss(source: string, value?: string): boolean;
@@ -127,6 +130,8 @@ export async function initializeWasmEngineBinding(
   });
 
   const binding: EngineBinding = {
+    typedValueTokens: sourceValue => guard(() => glue.typedValueTokens(sourceValue)),
+    serializeTypedFragments: fragments => guard(() => glue.serializeTypedFragments(fragments)),
     engineAbiIdentity: () => guard(() => glue.engineAbiIdentity()),
     normalizeMedia: (sourceValue, ...budget) => guard(
       () => glue.normalizeMedia(sourceValue, ...budget),
@@ -191,6 +196,7 @@ function declarationStateHandle(
       return guard(() => state.cssText);
     },
     item: index => guard(() => state.item(index)),
+    authoredPropertyValue: name => guard(() => state.authoredPropertyValue(name) ?? null),
     getPropertyValue: name => guard(() => state.getPropertyValue(name)),
     getPropertyPriority: name => guard(() => state.getPropertyPriority(name)),
     setProperty: (name, value, priority, reservedNestingDepth) => guard(

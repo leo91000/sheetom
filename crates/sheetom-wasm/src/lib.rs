@@ -75,6 +75,11 @@ impl WasmDeclarationState {
         self.state.get_property_value(&name)
     }
 
+    #[wasm_bindgen(js_name = authoredPropertyValue)]
+    pub fn authored_property_value(&self, name: String) -> Option<String> {
+        self.state.authored_property_value(&name).map(str::to_owned)
+    }
+
     #[wasm_bindgen(js_name = getPropertyPriority)]
     pub fn get_property_priority(&self, name: String) -> String {
         self.state.get_property_priority(&name).to_owned()
@@ -566,4 +571,14 @@ fn required_array_string(array: &Array, index: u32, name: &str) -> Result<String
             "SHEETOM_DECLARATION_MUTATION: operation {name} must be a string"
         ))
     })
+}
+
+#[wasm_bindgen(js_name = typedValueTokens)]
+pub fn typed_value_tokens(source: String) -> Result<String, JsValue> {
+    sheetom_core::typed_value_tokens(&source).map_err(engine_error)
+}
+
+#[wasm_bindgen(js_name = serializeTypedFragments)]
+pub fn serialize_typed_fragments(fragments: String) -> Result<String, JsValue> {
+    sheetom_core::serialize_typed_fragments(&fragments).map_err(engine_error)
 }
