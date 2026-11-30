@@ -133,6 +133,98 @@ impl SemanticDeclaration {
     }
 }
 
+pub(crate) fn resolve_random_keys(
+    property_name: &str,
+    source: &str,
+    limits: ResourceLimits,
+) -> Result<Option<String>, EngineError> {
+    use crate::recovered_value::{RecoveredComponentKind, RecoveredToken, RecoveredTokenKind};
+
+    if !source.contains('(')
+        || (!source
+            .as_bytes()
+            .windows(6)
+            .any(|name| name.eq_ignore_ascii_case(b"random"))
+            && !source.contains('\\'))
+    {
+        return Ok(None);
+    }
+
+    let recovered = recover_component_values_with_limits(source, limits)?;
+    let mut pending = recovered.values().iter().rev().collect::<Vec<_>>();
+    let mut output = String::new();
+    let mut previous = 0;
+    let mut index = 0;
+    while let Some(component) = pending.pop() {
+        let children = match &component.kind {
+            RecoveredComponentKind::Function {
+                name,
+                opening,
+                values,
+                ..
+            } => {
+                if name.eq_ignore_ascii_case("random") {
+                    index += 1;
+                    let mut significant = values.iter().filter(|child| {
+                        !matches!(
+                            &child.kind,
+                            RecoveredComponentKind::Token(RecoveredToken {
+                                kind: RecoveredTokenKind::Whitespace | RecoveredTokenKind::Comment,
+                                ..
+                            })
+                        )
+                    });
+                    let mut range = Some(opening.end..opening.end);
+                    let mut comma = ", ";
+                    if let Some(child) = significant.next() {
+                        if let RecoveredComponentKind::Token(RecoveredToken {
+                            kind: RecoveredTokenKind::Ident(ident),
+                            ..
+                        }) = &child.kind
+                        {
+                            if ident.eq_ignore_ascii_case("auto") {
+                                range = significant.next().and_then(|next| {
+                                    matches!(
+                                        &next.kind,
+                                        RecoveredComponentKind::Token(RecoveredToken {
+                                            kind: RecoveredTokenKind::Comma,
+                                            ..
+                                        })
+                                    )
+                                    .then(|| child.span.range())
+                                });
+                                comma = "";
+                            } else if ident.starts_with("--")
+                                || ident.starts_with("ua-")
+                                || ident.eq_ignore_ascii_case("fixed")
+                                || ident.eq_ignore_ascii_case("element-scoped")
+                            {
+                                range = None;
+                            }
+                        }
+                    }
+                    if let Some(range) = range {
+                        use std::fmt::Write as _;
+                        output.push_str(&source[previous..range.start]);
+                        write!(output, "element-scoped ua-{property_name}-{index}{comma}")
+                            .expect("writing to a String never fails");
+                        previous = range.end;
+                    }
+                }
+                values
+            }
+            RecoveredComponentKind::SimpleBlock { values, .. } => values,
+            RecoveredComponentKind::Token(_) => continue,
+        };
+        pending.extend(children.iter().rev());
+    }
+    if output.is_empty() {
+        return Ok(None);
+    }
+    output.push_str(&source[previous..]);
+    Ok(Some(output))
+}
+
 pub fn parse_semantic_property(
     name: &str,
     source: &str,

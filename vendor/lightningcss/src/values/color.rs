@@ -1213,9 +1213,22 @@ fn parse_color_function<'i, 't>(
     return relative::parse_relative_color(&function, input).map(|relative| CssColor::Relative(Box::new(relative)));
   }
 
+  let result = input.try_parse(|input| parse_static_color_function(location, &function, input));
+  result.or_else(|error| {
+    relative::parse_absolute_color_with_random(&function, input)
+      .map(|color| CssColor::Relative(Box::new(color)))
+      .map_err(|_| error)
+  })
+}
+
+fn parse_static_color_function<'i, 't>(
+  location: SourceLocation,
+  function: &CowRcStr<'i>,
+  input: &mut Parser<'i, 't>,
+) -> Result<CssColor, ParseError<'i, ParserError<'i>>> {
   let mut parser = ComponentParser::new(true);
 
-  match_ignore_ascii_case! {&*function,
+  match_ignore_ascii_case! {function,
     "lab" => {
       parse_lab::<LAB, _>(input, &mut parser, 100.0, 125.0, |l, a, b, alpha| {
         LABColor::LAB(LAB { l, a, b, alpha })

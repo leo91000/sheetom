@@ -527,6 +527,7 @@ fn is_leading_math_function(source: &str) -> bool {
         _ => return false,
     };
     [
+        "random",
         "sibling-count",
         "sibling-index",
         "progress",
