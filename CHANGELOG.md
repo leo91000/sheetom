@@ -1,5 +1,11 @@
 # sheetom
 
+## 0.5.0
+
+### Minor Changes
+
+- d826a49: Support authored CSS `random()` values in numeric declarations and color channels. Preserve sharing keys, range bounds, and optional steps through stylesheet parsing, declaration mutation, and serialization on native and WebAssembly.
+
 ## 0.4.4
 
 ### Patch Changes

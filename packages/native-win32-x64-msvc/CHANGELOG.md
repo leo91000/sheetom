@@ -1,5 +1,9 @@
 # @sheetom/native-win32-x64-msvc
 
+## 0.5.0
+
+No changes in this release.
+
 ## 0.4.4
 
 No changes in this release.
