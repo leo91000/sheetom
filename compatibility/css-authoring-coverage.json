@@ -852,7 +852,7 @@
         "scripts/check-css-authoring-target.ts"
       ],
       "profileIds": [
-        "webref-profile.44693ee1e7bd1a99"
+        "webref-profile.ab169dae096da61f"
       ],
       "probeIds": [
         "baseline-october-12.align-items.baseline",
@@ -877,7 +877,7 @@
         "scripts/check-css-authoring-target.ts"
       ],
       "profileIds": [
-        "webref-profile.2a2c754f3ebde0ca"
+        "webref-profile.7b000f76f41f8e15"
       ],
       "probeIds": [
         "baseline-october-12.align-self.baseline",
@@ -3131,7 +3131,7 @@
         "scripts/check-webref-property-branches.ts"
       ],
       "profileIds": [
-        "webref-profile.18e177109f5fa24d"
+        "webref-profile.a2e9e56cd258ff86"
       ],
       "probeIds": []
     },
@@ -3237,7 +3237,7 @@
         "scripts/check-css-authoring-target.ts"
       ],
       "profileIds": [
-        "webref-profile.e9496720d108bb60"
+        "webref-profile.1b7571b78f77ff41"
       ],
       "probeIds": [
         "baseline-october-27.justify-items.center",
@@ -3259,7 +3259,7 @@
         "scripts/check-css-authoring-target.ts"
       ],
       "profileIds": [
-        "webref-profile.9007d0209e7c8366"
+        "webref-profile.24bddb27905001d4"
       ],
       "probeIds": [
         "baseline-october-27.justify-self.center",
@@ -4137,7 +4137,7 @@
         "scripts/check-css-authoring-target.ts"
       ],
       "profileIds": [
-        "webref-profile.a9265d7dda8404bf"
+        "webref-profile.251fad5632ae6a4b"
       ],
       "probeIds": [
         "baseline-october-27.place-items.center-start",
@@ -4160,7 +4160,7 @@
         "scripts/check-css-authoring-target.ts"
       ],
       "profileIds": [
-        "webref-profile.7985918b8df82d91"
+        "webref-profile.0fa9c81e9d0cf764"
       ],
       "probeIds": [
         "baseline-october-27.place-self.center-start",
@@ -4202,7 +4202,7 @@
         "scripts/check-webref-property-branches.ts"
       ],
       "profileIds": [
-        "webref-profile.6705c50932f4b9bc"
+        "webref-profile.f26f7dc966464bde"
       ],
       "probeIds": []
     },
@@ -4228,7 +4228,7 @@
         "scripts/check-webref-property-branches.ts"
       ],
       "profileIds": [
-        "webref-profile.8293e69aab73fcc5"
+        "webref-profile.0174e3c0d712df61"
       ],
       "probeIds": []
     },
