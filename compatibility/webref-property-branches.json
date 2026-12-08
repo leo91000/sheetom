@@ -4,8 +4,8 @@
   "baseline": {
     "browser": "chromium",
     "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.7922.34 Safari/537.36",
-    "webrefVersion": "8.8.0",
-    "webrefCssSha256": "cf198a6fe97c168c30226c9c55732e013d8b39997b7df764f50d6af4c3038cb7",
+    "webrefVersion": "8.8.1",
+    "webrefCssSha256": "5f468e93040d0250f5d546cd8a8e35fe4ea2a2d55c2b185a310f7032b612879e",
     "propertyManifestSha256": "6622a8e9731e13437f56221fac0def5e5c0fe75ceb190e7b5194ffb1e64983c1",
     "semanticTerminalsSha256": "8870f9090560422c21ea2cd287bd651ab242679cb6c31a21d6f58fc76386721b",
     "generator": "webref-value-definition-sampler@1"
@@ -38454,710 +38454,6 @@
       ]
     },
     {
-      "id": "webref-profile.a2e9e56cd258ff86",
-      "syntax": "<'top'>{1,4} | <'top'>{1, 4} / <'inset-back'> <'inset-front'>?",
-      "href": "https://drafts.csswg.org/css-position-3/#propdef-inset",
-      "representativeProperty": "inset",
-      "properties": [
-        "inset"
-      ],
-      "samples": [
-        {
-          "id": "webref-sample.04d20004a0c1955d",
-          "input": "auto / anchor(--sheetom-ident self-end, 1px) auto",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:1/combination:39"
-          ]
-        },
-        {
-          "id": "webref-sample.05b448e7dad32436",
-          "input": "auto / auto anchor(--sheetom-ident left, 1px)",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:1/combination:56"
-          ]
-        },
-        {
-          "id": "webref-sample.0764eee0f13c8c8f",
-          "input": "auto auto auto auto",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:0/count:4"
-          ]
-        },
-        {
-          "id": "webref-sample.07a5af214c538823",
-          "input": "auto / anchor(--sheetom-ident center, 1px) auto",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:1/combination:43"
-          ]
-        },
-        {
-          "id": "webref-sample.0b6261994b95d709",
-          "input": "anchor(--sheetom-ident self-end, 1px)",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:0/count:1/value:14"
-          ]
-        },
-        {
-          "id": "webref-sample.0b7fbdc7d0b807aa",
-          "input": "auto / auto 1px",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:1/combination:49"
-          ]
-        },
-        {
-          "id": "webref-sample.0c0536eb8a2f1f9f",
-          "input": "auto / anchor(--sheetom-ident self-start, 1px) auto",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:1/combination:38"
-          ]
-        },
-        {
-          "id": "webref-sample.0ceba35ede74c91a",
-          "input": "auto / auto anchor(--sheetom-ident center, 1px)",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:1/combination:66"
-          ]
-        },
-        {
-          "id": "webref-sample.0f8b4b1cd399182e",
-          "input": "auto auto / auto auto",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:1/combination:24"
-          ]
-        },
-        {
-          "id": "webref-sample.124e77539657596c",
-          "input": "anchor(inside, 1px --sheetom-ident)",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:0/count:1/value:22"
-          ]
-        },
-        {
-          "id": "webref-sample.1544e85a4ea32ccb",
-          "input": "auto / 10% auto",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:1/combination:27"
-          ]
-        },
-        {
-          "id": "webref-sample.15f0507e647ad05e",
-          "input": "anchor(--sheetom-ident inside, calc(1px + 5%)) / auto auto",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:1/combination:20"
-          ]
-        },
-        {
-          "id": "webref-sample.16624be78f423e2f",
-          "input": "anchor-size(width)",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:0/count:1/value:23"
-          ]
-        },
-        {
-          "id": "webref-sample.1951ea409912a4b2",
-          "input": "auto / auto calc(1px + 5%)",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:1/combination:51"
-          ]
-        },
-        {
-          "id": "webref-sample.1b342c851c40c1a2",
-          "input": "anchor(--sheetom-ident right, 1px)",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:0/count:1/value:9"
-          ]
-        },
-        {
-          "id": "webref-sample.1f106343e1c02e79",
-          "input": "anchor(--sheetom-ident inside, 1px)",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:0/count:1/value:4"
-          ]
-        },
-        {
-          "id": "webref-sample.1f52b62d3ee3695f",
-          "input": "auto / anchor(--sheetom-ident start, 1px) auto",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:1/combination:36"
-          ]
-        },
-        {
-          "id": "webref-sample.1f8bb3d3dca46568",
-          "input": "auto / auto anchor(--sheetom-ident bottom, 1px)",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:1/combination:58"
-          ]
-        },
-        {
-          "id": "webref-sample.24b7d5319cc8fb9a",
-          "input": "anchor(--sheetom-ident inside, )",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:0/count:1/value:21"
-          ]
-        },
-        {
-          "id": "webref-sample.2670495341188aff",
-          "input": "auto / anchor(--sheetom-ident outside, 1px) auto",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:1/combination:31"
-          ]
-        },
-        {
-          "id": "webref-sample.2d15c070f763985d",
-          "input": "auto / auto anchor(--sheetom-ident end, 1px)",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:1/combination:60"
-          ]
-        },
-        {
-          "id": "webref-sample.2d49cbab4fcdc699",
-          "input": "anchor(--sheetom-ident -10%, 1px)",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:0/count:1/value:17"
-          ]
-        },
-        {
-          "id": "webref-sample.31c4e7e16e667268",
-          "input": "anchor(--sheetom-ident inside, 10%)",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:0/count:1/value:19"
-          ]
-        },
-        {
-          "id": "webref-sample.334b8e6fac81d295",
-          "input": "auto / auto anchor(--sheetom-ident 10%, 1px)",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:1/combination:63"
-          ]
-        },
-        {
-          "id": "webref-sample.34b20fb87a2c3200",
-          "input": "auto / auto anchor(--sheetom-ident self-start, 1px)",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:1/combination:61"
-          ]
-        },
-        {
-          "id": "webref-sample.34cbdd338db82eae",
-          "input": "anchor(--sheetom-ident center, 1px) / auto auto",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:1/combination:18"
-          ]
-        },
-        {
-          "id": "webref-sample.34e3208cb7ce39db",
-          "input": "auto / auto anchor(--sheetom-ident inside, calc(1px + 5%))",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:1/combination:68"
-          ]
-        },
-        {
-          "id": "webref-sample.37c1d5c94c02f481",
-          "input": "anchor(--sheetom-ident inside, ) / auto auto",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:1/combination:21"
-          ]
-        },
-        {
-          "id": "webref-sample.38ebf343cff8dcfb",
-          "input": "anchor(--sheetom-ident end, 1px)",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:0/count:1/value:12"
-          ]
-        },
-        {
-          "id": "webref-sample.49da8c7f73655c73",
-          "input": "anchor-size(width) / auto auto",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:1/combination:23"
-          ]
-        },
-        {
-          "id": "webref-sample.4ca4117b06e01069",
-          "input": "auto / anchor(--sheetom-ident 10%, 1px) auto",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:1/combination:40"
-          ]
-        },
-        {
-          "id": "webref-sample.4ee593ad234c5cf8",
-          "input": "auto / anchor(--sheetom-ident end, 1px) auto",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:1/combination:37"
-          ]
-        },
-        {
-          "id": "webref-sample.4f519e3b023c40a5",
-          "input": "anchor(--sheetom-ident self-end, 1px) / auto auto",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:1/combination:14"
-          ]
-        },
-        {
-          "id": "webref-sample.515242831d8e4950",
-          "input": "anchor(--sheetom-ident top, 1px)",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:0/count:1/value:7"
-          ]
-        },
-        {
-          "id": "webref-sample.5648a44971970d66",
-          "input": "auto / 1px auto",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:1/combination:26"
-          ]
-        },
-        {
-          "id": "webref-sample.586c2d7a28eb3598",
-          "input": "auto / auto anchor(--sheetom-ident self-end, 1px)",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:1/combination:62"
-          ]
-        },
-        {
-          "id": "webref-sample.587c017db697a22c",
-          "input": "auto / anchor(--sheetom-ident left, 1px) auto",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:1/combination:33"
-          ]
-        },
-        {
-          "id": "webref-sample.5d6f5dca43874b63",
-          "input": "auto / anchor(--sheetom-ident 0%, 1px) auto",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:1/combination:41"
-          ]
-        },
-        {
-          "id": "webref-sample.6854fbd330ab0e80",
-          "input": "1px",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:0/count:1/value:1"
-          ]
-        },
-        {
-          "id": "webref-sample.6aef3b9358a3deb6",
-          "input": "anchor(inside, 1px) / auto auto",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:1/combination:5"
-          ]
-        },
-        {
-          "id": "webref-sample.6fc04f14d7f60c8e",
-          "input": "auto / auto anchor(--sheetom-ident start, 1px)",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:1/combination:59"
-          ]
-        },
-        {
-          "id": "webref-sample.750fe593ab43ad38",
-          "input": "anchor(inside, 1px)",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:0/count:1/value:5"
-          ]
-        },
-        {
-          "id": "webref-sample.768c87f0d9759871",
-          "input": "anchor(--sheetom-ident right, 1px) / auto auto",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:1/combination:9"
-          ]
-        },
-        {
-          "id": "webref-sample.77e4737a25f280f6",
-          "input": "anchor(--sheetom-ident self-start, 1px)",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:0/count:1/value:13"
-          ]
-        },
-        {
-          "id": "webref-sample.7c2adc28fea17294",
-          "input": "anchor(--sheetom-ident inside, 10%) / auto auto",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:1/combination:19"
-          ]
-        },
-        {
-          "id": "webref-sample.8084a2a0e85ddda2",
-          "input": "auto / auto anchor(--sheetom-ident inside, )",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:1/combination:69"
-          ]
-        },
-        {
-          "id": "webref-sample.8379664ff00ad1f6",
-          "input": "auto / auto anchor(--sheetom-ident 0%, 1px)",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:1/combination:64"
-          ]
-        },
-        {
-          "id": "webref-sample.84db66249fc9de0f",
-          "input": "anchor(--sheetom-ident -10%, 1px) / auto auto",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:1/combination:17"
-          ]
-        },
-        {
-          "id": "webref-sample.85b9f42e98c02ce7",
-          "input": "auto / auto anchor(inside, 1px --sheetom-ident)",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:1/combination:70"
-          ]
-        },
-        {
-          "id": "webref-sample.85c41074f616f722",
-          "input": "anchor(--sheetom-ident 0%, 1px)",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:0/count:1/value:16"
-          ]
-        },
-        {
-          "id": "webref-sample.85da0df6afdcbfdc",
-          "input": "anchor(--sheetom-ident left, 1px) / auto auto",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:1/combination:8"
-          ]
-        },
-        {
-          "id": "webref-sample.8613029e91ada02d",
-          "input": "auto / anchor(--sheetom-ident inside, 1px) auto",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:1/combination:29"
-          ]
-        },
-        {
-          "id": "webref-sample.886c817459c9409d",
-          "input": "anchor(--sheetom-ident end, 1px) / auto auto",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:1/combination:12"
-          ]
-        },
-        {
-          "id": "webref-sample.89f8e9fc3b67f7c7",
-          "input": "auto / anchor(--sheetom-ident inside, calc(1px + 5%)) auto",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:1/combination:45"
-          ]
-        },
-        {
-          "id": "webref-sample.8a19e8b7ba1193f8",
-          "input": "auto / auto anchor(--sheetom-ident inside, 1px)",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:1/combination:52"
-          ]
-        },
-        {
-          "id": "webref-sample.8a68ee8c7fc0204b",
-          "input": "10%",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:0/count:1/value:2"
-          ]
-        },
-        {
-          "id": "webref-sample.8b59704b11d0b232",
-          "input": "anchor(--sheetom-ident top, 1px) / auto auto",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:1/combination:7"
-          ]
-        },
-        {
-          "id": "webref-sample.92dc8c298f8a8254",
-          "input": "auto / anchor-size(width) auto",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:1/combination:48"
-          ]
-        },
-        {
-          "id": "webref-sample.943f0926a4f6a480",
-          "input": "auto / calc(1px + 5%) auto",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:1/combination:28"
-          ]
-        },
-        {
-          "id": "webref-sample.974fb588eb6ef42f",
-          "input": "auto / auto anchor(--sheetom-ident outside, 1px)",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:1/combination:54"
-          ]
-        },
-        {
-          "id": "webref-sample.98009f1cf2ab9005",
-          "input": "auto / anchor(inside, 1px) auto",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:1/combination:30"
-          ]
-        },
-        {
-          "id": "webref-sample.999cba961da3bd60",
-          "input": "anchor(inside, 1px --sheetom-ident) / auto auto",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:1/combination:22"
-          ]
-        },
-        {
-          "id": "webref-sample.9a48887439b21e33",
-          "input": "auto / auto anchor-size(width)",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:1/combination:71"
-          ]
-        },
-        {
-          "id": "webref-sample.9c3c92f5687f7fc6",
-          "input": "auto",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:0/count:1/value:0"
-          ]
-        },
-        {
-          "id": "webref-sample.9fb7ace37840cc2b",
-          "input": "calc(1px + 5%)",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:0/count:1/value:3"
-          ]
-        },
-        {
-          "id": "webref-sample.a4f6c4f04940267d",
-          "input": "anchor(--sheetom-ident inside, calc(1px + 5%))",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:0/count:1/value:20"
-          ]
-        },
-        {
-          "id": "webref-sample.a61d81e69bd08c21",
-          "input": "auto / anchor(--sheetom-ident right, 1px) auto",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:1/combination:34"
-          ]
-        },
-        {
-          "id": "webref-sample.a6e1912c3b31fd8c",
-          "input": "auto / auto anchor(--sheetom-ident right, 1px)",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:1/combination:57"
-          ]
-        },
-        {
-          "id": "webref-sample.aa23162b230265af",
-          "input": "auto auto",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:0/count:2"
-          ]
-        },
-        {
-          "id": "webref-sample.b05c9be8bd135f7c",
-          "input": "anchor(--sheetom-ident 10%, 1px)",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:0/count:1/value:15"
-          ]
-        },
-        {
-          "id": "webref-sample.b06db32196c24f19",
-          "input": "anchor(--sheetom-ident 10%, 1px) / auto auto",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:1/combination:15"
-          ]
-        },
-        {
-          "id": "webref-sample.b2506d7af51c3a76",
-          "input": "anchor(--sheetom-ident bottom, 1px)",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:0/count:1/value:10"
-          ]
-        },
-        {
-          "id": "webref-sample.b337e7fa1f92d7d6",
-          "input": "anchor(--sheetom-ident inside, 1px) / auto auto",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:1/combination:4"
-          ]
-        },
-        {
-          "id": "webref-sample.b573fbcf8acb8704",
-          "input": "1px / auto auto",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:1/combination:1"
-          ]
-        },
-        {
-          "id": "webref-sample.b80808a5eab072ea",
-          "input": "auto / auto",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:1/combination:72"
-          ]
-        },
-        {
-          "id": "webref-sample.ba786ca928d21663",
-          "input": "anchor(--sheetom-ident outside, 1px)",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:0/count:1/value:6"
-          ]
-        },
-        {
-          "id": "webref-sample.baf48717cdc507d6",
-          "input": "anchor(--sheetom-ident center, 1px)",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:0/count:1/value:18"
-          ]
-        },
-        {
-          "id": "webref-sample.bcb40318921cf88d",
-          "input": "10% / auto auto",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:1/combination:2"
-          ]
-        },
-        {
-          "id": "webref-sample.bdca5a35da199795",
-          "input": "calc(1px + 5%) / auto auto",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:1/combination:3"
-          ]
-        },
-        {
-          "id": "webref-sample.c12c8be5b000c061",
-          "input": "auto / anchor(--sheetom-ident inside, ) auto",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:1/combination:46"
-          ]
-        },
-        {
-          "id": "webref-sample.c232ac6361308f43",
-          "input": "auto / auto anchor(--sheetom-ident -10%, 1px)",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:1/combination:65"
-          ]
-        },
-        {
-          "id": "webref-sample.c23e4dcc337b3cef",
-          "input": "anchor(--sheetom-ident self-start, 1px) / auto auto",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:1/combination:13"
-          ]
-        },
-        {
-          "id": "webref-sample.c52f569b5df49c40",
-          "input": "auto / auto 10%",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:1/combination:50"
-          ]
-        },
-        {
-          "id": "webref-sample.c6cba1df69a65d2e",
-          "input": "auto / anchor(--sheetom-ident inside, 10%) auto",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:1/combination:44"
-          ]
-        },
-        {
-          "id": "webref-sample.cb64eee93a22e190",
-          "input": "auto / auto anchor(--sheetom-ident inside, 10%)",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:1/combination:67"
-          ]
-        },
-        {
-          "id": "webref-sample.cbafc6e351c285fd",
-          "input": "auto / auto anchor(--sheetom-ident top, 1px)",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:1/combination:55"
-          ]
-        },
-        {
-          "id": "webref-sample.cd03860b9156a72f",
-          "input": "anchor(--sheetom-ident start, 1px)",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:0/count:1/value:11"
-          ]
-        },
-        {
-          "id": "webref-sample.cff84253e0b08fed",
-          "input": "auto / anchor(--sheetom-ident bottom, 1px) auto",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:1/combination:35"
-          ]
-        },
-        {
-          "id": "webref-sample.d6b7ea431e9d9353",
-          "input": "auto auto auto auto / auto auto",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:1/combination:25"
-          ]
-        },
-        {
-          "id": "webref-sample.d9601597d3578d97",
-          "input": "anchor(--sheetom-ident outside, 1px) / auto auto",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:1/combination:6"
-          ]
-        },
-        {
-          "id": "webref-sample.dade1063f6e6d464",
-          "input": "anchor(--sheetom-ident bottom, 1px) / auto auto",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:1/combination:10"
-          ]
-        },
-        {
-          "id": "webref-sample.db925c00725e24f9",
-          "input": "auto / auto anchor(inside, 1px)",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:1/combination:53"
-          ]
-        },
-        {
-          "id": "webref-sample.eadaa4b3f401d013",
-          "input": "auto / anchor(inside, 1px --sheetom-ident) auto",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:1/combination:47"
-          ]
-        },
-        {
-          "id": "webref-sample.ec5f99dfdd3af46e",
-          "input": "auto / anchor(--sheetom-ident top, 1px) auto",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:1/combination:32"
-          ]
-        },
-        {
-          "id": "webref-sample.eece9500c248aa77",
-          "input": "anchor(--sheetom-ident start, 1px) / auto auto",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:1/combination:11"
-          ]
-        },
-        {
-          "id": "webref-sample.ef941eb6bb8adba5",
-          "input": "auto / anchor(--sheetom-ident -10%, 1px) auto",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:1/combination:42"
-          ]
-        },
-        {
-          "id": "webref-sample.efff9db4ff115bb9",
-          "input": "anchor(--sheetom-ident left, 1px)",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:0/count:1/value:8"
-          ]
-        },
-        {
-          "id": "webref-sample.fbd8cbe9e994c2d4",
-          "input": "anchor(--sheetom-ident 0%, 1px) / auto auto",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:1/combination:16"
-          ]
-        },
-        {
-          "id": "webref-sample.feec0bb0d00ca652",
-          "input": "auto / auto auto",
-          "branches": [
-            "webref-profile.a2e9e56cd258ff86/term:1/combination:0"
-          ]
-        }
-      ]
-    },
-    {
       "id": "webref-profile.a369ab7f89194091",
       "syntax": "visible | hidden | force-hidden | collapse",
       "href": "https://drafts.csswg.org/css-display-4/#propdef-visibility",
@@ -49587,6 +48883,710 @@
           "input": "auto / 1 span",
           "branches": [
             "webref-profile.b6d909753330bf62/combination:24"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "webref-profile.b6eb51ff53dd665f",
+      "syntax": "<'top'>{1,4} | <'top'>{1,4} / <'inset-back'> <'inset-front'>?",
+      "href": "https://drafts.csswg.org/css-position-3/#propdef-inset",
+      "representativeProperty": "inset",
+      "properties": [
+        "inset"
+      ],
+      "samples": [
+        {
+          "id": "webref-sample.003aab7964724610",
+          "input": "auto / auto anchor(--sheetom-ident outside, 1px)",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:1/combination:54"
+          ]
+        },
+        {
+          "id": "webref-sample.0283129d8d23934e",
+          "input": "auto / 10% auto",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:1/combination:27"
+          ]
+        },
+        {
+          "id": "webref-sample.0380fcc548ddd8f8",
+          "input": "anchor(--sheetom-ident outside, 1px) / auto auto",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:1/combination:6"
+          ]
+        },
+        {
+          "id": "webref-sample.068070c78fa77438",
+          "input": "auto / anchor(inside, 1px) auto",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:1/combination:30"
+          ]
+        },
+        {
+          "id": "webref-sample.072df3a5d87d989a",
+          "input": "auto / anchor(--sheetom-ident end, 1px) auto",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:1/combination:37"
+          ]
+        },
+        {
+          "id": "webref-sample.0b2dc1daacd8c26e",
+          "input": "anchor(inside, 1px --sheetom-ident)",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:0/count:1/value:22"
+          ]
+        },
+        {
+          "id": "webref-sample.0e16d16508981c26",
+          "input": "auto auto auto auto / auto auto",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:1/combination:25"
+          ]
+        },
+        {
+          "id": "webref-sample.10d66f4be46fe764",
+          "input": "anchor(--sheetom-ident -10%, 1px)",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:0/count:1/value:17"
+          ]
+        },
+        {
+          "id": "webref-sample.1220827e703d2823",
+          "input": "auto / anchor(inside, 1px --sheetom-ident) auto",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:1/combination:47"
+          ]
+        },
+        {
+          "id": "webref-sample.12b03e17e0dff49e",
+          "input": "anchor(--sheetom-ident end, 1px)",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:0/count:1/value:12"
+          ]
+        },
+        {
+          "id": "webref-sample.193e8e330826457a",
+          "input": "anchor(--sheetom-ident left, 1px) / auto auto",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:1/combination:8"
+          ]
+        },
+        {
+          "id": "webref-sample.194b8f76ed7aca0d",
+          "input": "auto / anchor(--sheetom-ident outside, 1px) auto",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:1/combination:31"
+          ]
+        },
+        {
+          "id": "webref-sample.1b7f44349ad48364",
+          "input": "auto / anchor(--sheetom-ident self-end, 1px) auto",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:1/combination:39"
+          ]
+        },
+        {
+          "id": "webref-sample.1cfe0dfa4e8201f7",
+          "input": "anchor(--sheetom-ident inside, calc(1px + 5%)) / auto auto",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:1/combination:20"
+          ]
+        },
+        {
+          "id": "webref-sample.1d85e91aecb181ae",
+          "input": "auto / auto anchor(--sheetom-ident self-end, 1px)",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:1/combination:62"
+          ]
+        },
+        {
+          "id": "webref-sample.2c4d9789ede93a2d",
+          "input": "auto / anchor(--sheetom-ident -10%, 1px) auto",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:1/combination:42"
+          ]
+        },
+        {
+          "id": "webref-sample.306ce0f60691e0e4",
+          "input": "auto / auto anchor(--sheetom-ident inside, 1px)",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:1/combination:52"
+          ]
+        },
+        {
+          "id": "webref-sample.3285b3804069a8a6",
+          "input": "anchor(inside, 1px --sheetom-ident) / auto auto",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:1/combination:22"
+          ]
+        },
+        {
+          "id": "webref-sample.34fdb74f2dc6127a",
+          "input": "anchor(--sheetom-ident -10%, 1px) / auto auto",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:1/combination:17"
+          ]
+        },
+        {
+          "id": "webref-sample.352469f8c3b89f46",
+          "input": "auto / auto anchor(--sheetom-ident right, 1px)",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:1/combination:57"
+          ]
+        },
+        {
+          "id": "webref-sample.3545594fbeea0344",
+          "input": "anchor(--sheetom-ident 0%, 1px) / auto auto",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:1/combination:16"
+          ]
+        },
+        {
+          "id": "webref-sample.36a6c216711ec4c5",
+          "input": "anchor(--sheetom-ident bottom, 1px)",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:0/count:1/value:10"
+          ]
+        },
+        {
+          "id": "webref-sample.3b3ceae0022db172",
+          "input": "auto / anchor(--sheetom-ident inside, ) auto",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:1/combination:46"
+          ]
+        },
+        {
+          "id": "webref-sample.3ba27cacbd70327d",
+          "input": "auto / anchor(--sheetom-ident right, 1px) auto",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:1/combination:34"
+          ]
+        },
+        {
+          "id": "webref-sample.3c30213e58d748d8",
+          "input": "auto / auto anchor(--sheetom-ident 10%, 1px)",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:1/combination:63"
+          ]
+        },
+        {
+          "id": "webref-sample.43c9735cdf3a12a4",
+          "input": "anchor(--sheetom-ident inside, 10%) / auto auto",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:1/combination:19"
+          ]
+        },
+        {
+          "id": "webref-sample.4447294856587112",
+          "input": "auto / anchor(--sheetom-ident 0%, 1px) auto",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:1/combination:41"
+          ]
+        },
+        {
+          "id": "webref-sample.44c4578505b57afb",
+          "input": "auto / anchor-size(width) auto",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:1/combination:48"
+          ]
+        },
+        {
+          "id": "webref-sample.45fe05716f9cf3a0",
+          "input": "auto auto auto auto",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:0/count:4"
+          ]
+        },
+        {
+          "id": "webref-sample.45fe7576f7010eec",
+          "input": "auto / anchor(--sheetom-ident inside, 10%) auto",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:1/combination:44"
+          ]
+        },
+        {
+          "id": "webref-sample.495b1e988538c0cc",
+          "input": "auto / calc(1px + 5%) auto",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:1/combination:28"
+          ]
+        },
+        {
+          "id": "webref-sample.4964046a0f77a470",
+          "input": "anchor(--sheetom-ident left, 1px)",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:0/count:1/value:8"
+          ]
+        },
+        {
+          "id": "webref-sample.4aa35f82378cf0f3",
+          "input": "1px / auto auto",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:1/combination:1"
+          ]
+        },
+        {
+          "id": "webref-sample.4f859c102a35043a",
+          "input": "auto auto",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:0/count:2"
+          ]
+        },
+        {
+          "id": "webref-sample.4fbfaa8e520f8097",
+          "input": "auto / 1px auto",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:1/combination:26"
+          ]
+        },
+        {
+          "id": "webref-sample.513e17ed7473c8bf",
+          "input": "auto / auto anchor(--sheetom-ident -10%, 1px)",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:1/combination:65"
+          ]
+        },
+        {
+          "id": "webref-sample.559c57d07bda3033",
+          "input": "anchor(--sheetom-ident right, 1px)",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:0/count:1/value:9"
+          ]
+        },
+        {
+          "id": "webref-sample.5714cc68f6afb5da",
+          "input": "anchor(--sheetom-ident start, 1px) / auto auto",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:1/combination:11"
+          ]
+        },
+        {
+          "id": "webref-sample.592c4d9d332ec136",
+          "input": "anchor(--sheetom-ident inside, )",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:0/count:1/value:21"
+          ]
+        },
+        {
+          "id": "webref-sample.5a00b090ced7ffd4",
+          "input": "auto / auto anchor(--sheetom-ident inside, 10%)",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:1/combination:67"
+          ]
+        },
+        {
+          "id": "webref-sample.5c1d514ee8b18eb7",
+          "input": "anchor(--sheetom-ident self-end, 1px) / auto auto",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:1/combination:14"
+          ]
+        },
+        {
+          "id": "webref-sample.615a137e1d279243",
+          "input": "anchor(--sheetom-ident 0%, 1px)",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:0/count:1/value:16"
+          ]
+        },
+        {
+          "id": "webref-sample.66a4df5294382eed",
+          "input": "auto / anchor(--sheetom-ident left, 1px) auto",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:1/combination:33"
+          ]
+        },
+        {
+          "id": "webref-sample.6b4b2356c7aea0a1",
+          "input": "auto / auto anchor(--sheetom-ident 0%, 1px)",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:1/combination:64"
+          ]
+        },
+        {
+          "id": "webref-sample.70bfd8aa2b857ca7",
+          "input": "auto / auto anchor(inside, 1px)",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:1/combination:53"
+          ]
+        },
+        {
+          "id": "webref-sample.77cab946f55fa90f",
+          "input": "anchor(--sheetom-ident top, 1px)",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:0/count:1/value:7"
+          ]
+        },
+        {
+          "id": "webref-sample.786f46fb75e9bb79",
+          "input": "calc(1px + 5%)",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:0/count:1/value:3"
+          ]
+        },
+        {
+          "id": "webref-sample.7c7667609781060a",
+          "input": "auto",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:0/count:1/value:0"
+          ]
+        },
+        {
+          "id": "webref-sample.7e424e03b27c9125",
+          "input": "auto / anchor(--sheetom-ident inside, 1px) auto",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:1/combination:29"
+          ]
+        },
+        {
+          "id": "webref-sample.862b86d27bfdad18",
+          "input": "auto / auto 10%",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:1/combination:50"
+          ]
+        },
+        {
+          "id": "webref-sample.87ae37ee0e10879b",
+          "input": "auto / auto anchor(--sheetom-ident top, 1px)",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:1/combination:55"
+          ]
+        },
+        {
+          "id": "webref-sample.88510f711290a63f",
+          "input": "auto / auto anchor(--sheetom-ident self-start, 1px)",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:1/combination:61"
+          ]
+        },
+        {
+          "id": "webref-sample.8d1f4ad61a62b70b",
+          "input": "anchor(--sheetom-ident center, 1px) / auto auto",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:1/combination:18"
+          ]
+        },
+        {
+          "id": "webref-sample.8f60bafe3441fbd1",
+          "input": "anchor(--sheetom-ident self-end, 1px)",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:0/count:1/value:14"
+          ]
+        },
+        {
+          "id": "webref-sample.90f367ec5ec59bf4",
+          "input": "anchor(--sheetom-ident self-start, 1px) / auto auto",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:1/combination:13"
+          ]
+        },
+        {
+          "id": "webref-sample.912bee8967ddb74b",
+          "input": "calc(1px + 5%) / auto auto",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:1/combination:3"
+          ]
+        },
+        {
+          "id": "webref-sample.919b70848547b7a1",
+          "input": "auto / auto anchor(--sheetom-ident bottom, 1px)",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:1/combination:58"
+          ]
+        },
+        {
+          "id": "webref-sample.9c3e9ca4f58d346c",
+          "input": "anchor-size(width)",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:0/count:1/value:23"
+          ]
+        },
+        {
+          "id": "webref-sample.9cc14a02a328854f",
+          "input": "auto / auto",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:1/combination:72"
+          ]
+        },
+        {
+          "id": "webref-sample.9cd3b83da4371a00",
+          "input": "auto / auto anchor(--sheetom-ident inside, )",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:1/combination:69"
+          ]
+        },
+        {
+          "id": "webref-sample.9d53f33f5cc79d88",
+          "input": "anchor(--sheetom-ident outside, 1px)",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:0/count:1/value:6"
+          ]
+        },
+        {
+          "id": "webref-sample.9da480194c856953",
+          "input": "anchor(--sheetom-ident inside, 1px)",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:0/count:1/value:4"
+          ]
+        },
+        {
+          "id": "webref-sample.9dcefd0abba63585",
+          "input": "auto / anchor(--sheetom-ident start, 1px) auto",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:1/combination:36"
+          ]
+        },
+        {
+          "id": "webref-sample.9f8853c1af63b31f",
+          "input": "anchor(--sheetom-ident center, 1px)",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:0/count:1/value:18"
+          ]
+        },
+        {
+          "id": "webref-sample.a20a2f5a3014285e",
+          "input": "auto / anchor(--sheetom-ident self-start, 1px) auto",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:1/combination:38"
+          ]
+        },
+        {
+          "id": "webref-sample.a2c46a7b39be5818",
+          "input": "anchor(--sheetom-ident inside, 1px) / auto auto",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:1/combination:4"
+          ]
+        },
+        {
+          "id": "webref-sample.a38f3c49ea8c6067",
+          "input": "1px",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:0/count:1/value:1"
+          ]
+        },
+        {
+          "id": "webref-sample.a4e3669751ba71a2",
+          "input": "anchor-size(width) / auto auto",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:1/combination:23"
+          ]
+        },
+        {
+          "id": "webref-sample.a647d0a1813b665b",
+          "input": "anchor(--sheetom-ident inside, calc(1px + 5%))",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:0/count:1/value:20"
+          ]
+        },
+        {
+          "id": "webref-sample.a67edc027fad2101",
+          "input": "auto / auto anchor(--sheetom-ident end, 1px)",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:1/combination:60"
+          ]
+        },
+        {
+          "id": "webref-sample.a6ac6a8f4c94bb7d",
+          "input": "anchor(inside, 1px) / auto auto",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:1/combination:5"
+          ]
+        },
+        {
+          "id": "webref-sample.b44a78a353fa4ee2",
+          "input": "auto / anchor(--sheetom-ident top, 1px) auto",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:1/combination:32"
+          ]
+        },
+        {
+          "id": "webref-sample.b47ba362405dcd72",
+          "input": "anchor(--sheetom-ident right, 1px) / auto auto",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:1/combination:9"
+          ]
+        },
+        {
+          "id": "webref-sample.bdb7f4db64fccc31",
+          "input": "10%",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:0/count:1/value:2"
+          ]
+        },
+        {
+          "id": "webref-sample.c1cc7b90997653a6",
+          "input": "anchor(--sheetom-ident bottom, 1px) / auto auto",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:1/combination:10"
+          ]
+        },
+        {
+          "id": "webref-sample.c1dd02cd54cbbb07",
+          "input": "auto / anchor(--sheetom-ident bottom, 1px) auto",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:1/combination:35"
+          ]
+        },
+        {
+          "id": "webref-sample.c36b62d32984b021",
+          "input": "auto / auto anchor(--sheetom-ident center, 1px)",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:1/combination:66"
+          ]
+        },
+        {
+          "id": "webref-sample.c5db3f8a56b6b356",
+          "input": "auto / auto calc(1px + 5%)",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:1/combination:51"
+          ]
+        },
+        {
+          "id": "webref-sample.cb696fa5b77e219f",
+          "input": "auto / auto 1px",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:1/combination:49"
+          ]
+        },
+        {
+          "id": "webref-sample.d089c0c4e9b1fc7d",
+          "input": "anchor(inside, 1px)",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:0/count:1/value:5"
+          ]
+        },
+        {
+          "id": "webref-sample.d2859ae9e4158441",
+          "input": "auto / auto anchor(inside, 1px --sheetom-ident)",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:1/combination:70"
+          ]
+        },
+        {
+          "id": "webref-sample.d2d65b95f46fc881",
+          "input": "auto / auto anchor(--sheetom-ident left, 1px)",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:1/combination:56"
+          ]
+        },
+        {
+          "id": "webref-sample.dadb3771754b0278",
+          "input": "anchor(--sheetom-ident self-start, 1px)",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:0/count:1/value:13"
+          ]
+        },
+        {
+          "id": "webref-sample.dd1864abacc9a782",
+          "input": "auto / auto auto",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:1/combination:0"
+          ]
+        },
+        {
+          "id": "webref-sample.dd6e521b354cee54",
+          "input": "auto / anchor(--sheetom-ident 10%, 1px) auto",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:1/combination:40"
+          ]
+        },
+        {
+          "id": "webref-sample.ddef26c08613bbec",
+          "input": "auto auto / auto auto",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:1/combination:24"
+          ]
+        },
+        {
+          "id": "webref-sample.e05bb0003d63ad00",
+          "input": "auto / auto anchor(--sheetom-ident inside, calc(1px + 5%))",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:1/combination:68"
+          ]
+        },
+        {
+          "id": "webref-sample.e1510ce8b8febb53",
+          "input": "anchor(--sheetom-ident 10%, 1px)",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:0/count:1/value:15"
+          ]
+        },
+        {
+          "id": "webref-sample.e505a7dadcc58721",
+          "input": "auto / auto anchor-size(width)",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:1/combination:71"
+          ]
+        },
+        {
+          "id": "webref-sample.e64b120abb68cecd",
+          "input": "anchor(--sheetom-ident start, 1px)",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:0/count:1/value:11"
+          ]
+        },
+        {
+          "id": "webref-sample.e6f2847a793c97d6",
+          "input": "auto / anchor(--sheetom-ident inside, calc(1px + 5%)) auto",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:1/combination:45"
+          ]
+        },
+        {
+          "id": "webref-sample.ed4dc1e530625e18",
+          "input": "anchor(--sheetom-ident top, 1px) / auto auto",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:1/combination:7"
+          ]
+        },
+        {
+          "id": "webref-sample.f32c1bb1443421c1",
+          "input": "auto / auto anchor(--sheetom-ident start, 1px)",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:1/combination:59"
+          ]
+        },
+        {
+          "id": "webref-sample.f392b7c3738b5a04",
+          "input": "10% / auto auto",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:1/combination:2"
+          ]
+        },
+        {
+          "id": "webref-sample.f67fa9d341144dcf",
+          "input": "anchor(--sheetom-ident inside, ) / auto auto",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:1/combination:21"
+          ]
+        },
+        {
+          "id": "webref-sample.f6a49ad8ff26d8ab",
+          "input": "anchor(--sheetom-ident end, 1px) / auto auto",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:1/combination:12"
+          ]
+        },
+        {
+          "id": "webref-sample.f6f763eb55620b67",
+          "input": "anchor(--sheetom-ident inside, 10%)",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:0/count:1/value:19"
+          ]
+        },
+        {
+          "id": "webref-sample.f7c0e997d218098e",
+          "input": "auto / anchor(--sheetom-ident center, 1px) auto",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:1/combination:43"
+          ]
+        },
+        {
+          "id": "webref-sample.fa35592e16450a30",
+          "input": "anchor(--sheetom-ident 10%, 1px) / auto auto",
+          "branches": [
+            "webref-profile.b6eb51ff53dd665f/term:1/combination:15"
           ]
         }
       ]
@@ -68732,34 +68732,6 @@
       ]
     ],
     [
-      "inset",
-      "auto",
-      "auto",
-      "inset: auto;",
-      [
-        [
-          "top",
-          "auto",
-          ""
-        ],
-        [
-          "right",
-          "auto",
-          ""
-        ],
-        [
-          "bottom",
-          "auto",
-          ""
-        ],
-        [
-          "left",
-          "auto",
-          ""
-        ]
-      ]
-    ],
-    [
       "visibility",
       "hidden",
       "hidden",
@@ -69769,6 +69741,34 @@
         [
           "grid-column-end",
           "none",
+          ""
+        ]
+      ]
+    ],
+    [
+      "inset",
+      "auto",
+      "auto",
+      "inset: auto;",
+      [
+        [
+          "top",
+          "auto",
+          ""
+        ],
+        [
+          "right",
+          "auto",
+          ""
+        ],
+        [
+          "bottom",
+          "auto",
+          ""
+        ],
+        [
+          "left",
+          "auto",
           ""
         ]
       ]
@@ -209443,726 +209443,6 @@
       "extra-condensed __sheetom_invalid__"
     ],
     [
-      "webref-profile.a2e9e56cd258ff86",
-      "inset",
-      "webref-sample.0764eee0f13c8c8f",
-      "auto",
-      "inset: auto;",
-      [
-        [
-          "top",
-          "auto",
-          ""
-        ],
-        [
-          "right",
-          "auto",
-          ""
-        ],
-        [
-          "bottom",
-          "auto",
-          ""
-        ],
-        [
-          "left",
-          "auto",
-          ""
-        ]
-      ],
-      "auto auto auto auto __sheetom_invalid__"
-    ],
-    [
-      "webref-profile.a2e9e56cd258ff86",
-      "inset",
-      "webref-sample.0b6261994b95d709",
-      "anchor(--sheetom-ident self-end, 1px)",
-      "inset: anchor(--sheetom-ident self-end, 1px);",
-      [
-        [
-          "top",
-          "anchor(--sheetom-ident self-end, 1px)",
-          ""
-        ],
-        [
-          "right",
-          "anchor(--sheetom-ident self-end, 1px)",
-          ""
-        ],
-        [
-          "bottom",
-          "anchor(--sheetom-ident self-end, 1px)",
-          ""
-        ],
-        [
-          "left",
-          "anchor(--sheetom-ident self-end, 1px)",
-          ""
-        ]
-      ],
-      "anchor(--sheetom-ident self-end, 1px) __sheetom_invalid__"
-    ],
-    [
-      "webref-profile.a2e9e56cd258ff86",
-      "inset",
-      "webref-sample.16624be78f423e2f",
-      "anchor-size(width)",
-      "inset: anchor-size(width);",
-      [
-        [
-          "top",
-          "anchor-size(width)",
-          ""
-        ],
-        [
-          "right",
-          "anchor-size(width)",
-          ""
-        ],
-        [
-          "bottom",
-          "anchor-size(width)",
-          ""
-        ],
-        [
-          "left",
-          "anchor-size(width)",
-          ""
-        ]
-      ],
-      "anchor-size(width) __sheetom_invalid__"
-    ],
-    [
-      "webref-profile.a2e9e56cd258ff86",
-      "inset",
-      "webref-sample.1b342c851c40c1a2",
-      "anchor(--sheetom-ident right, 1px)",
-      "inset: anchor(--sheetom-ident right, 1px);",
-      [
-        [
-          "top",
-          "anchor(--sheetom-ident right, 1px)",
-          ""
-        ],
-        [
-          "right",
-          "anchor(--sheetom-ident right, 1px)",
-          ""
-        ],
-        [
-          "bottom",
-          "anchor(--sheetom-ident right, 1px)",
-          ""
-        ],
-        [
-          "left",
-          "anchor(--sheetom-ident right, 1px)",
-          ""
-        ]
-      ],
-      "anchor(--sheetom-ident right, 1px) __sheetom_invalid__"
-    ],
-    [
-      "webref-profile.a2e9e56cd258ff86",
-      "inset",
-      "webref-sample.1f106343e1c02e79",
-      "anchor(--sheetom-ident inside, 1px)",
-      "inset: anchor(--sheetom-ident inside, 1px);",
-      [
-        [
-          "top",
-          "anchor(--sheetom-ident inside, 1px)",
-          ""
-        ],
-        [
-          "right",
-          "anchor(--sheetom-ident inside, 1px)",
-          ""
-        ],
-        [
-          "bottom",
-          "anchor(--sheetom-ident inside, 1px)",
-          ""
-        ],
-        [
-          "left",
-          "anchor(--sheetom-ident inside, 1px)",
-          ""
-        ]
-      ],
-      "anchor(--sheetom-ident inside, 1px) __sheetom_invalid__"
-    ],
-    [
-      "webref-profile.a2e9e56cd258ff86",
-      "inset",
-      "webref-sample.2d49cbab4fcdc699",
-      "anchor(--sheetom-ident -10%, 1px)",
-      "inset: anchor(--sheetom-ident -10%, 1px);",
-      [
-        [
-          "top",
-          "anchor(--sheetom-ident -10%, 1px)",
-          ""
-        ],
-        [
-          "right",
-          "anchor(--sheetom-ident -10%, 1px)",
-          ""
-        ],
-        [
-          "bottom",
-          "anchor(--sheetom-ident -10%, 1px)",
-          ""
-        ],
-        [
-          "left",
-          "anchor(--sheetom-ident -10%, 1px)",
-          ""
-        ]
-      ],
-      "anchor(--sheetom-ident -10%, 1px) __sheetom_invalid__"
-    ],
-    [
-      "webref-profile.a2e9e56cd258ff86",
-      "inset",
-      "webref-sample.31c4e7e16e667268",
-      "anchor(--sheetom-ident inside, 10%)",
-      "inset: anchor(--sheetom-ident inside, 10%);",
-      [
-        [
-          "top",
-          "anchor(--sheetom-ident inside, 10%)",
-          ""
-        ],
-        [
-          "right",
-          "anchor(--sheetom-ident inside, 10%)",
-          ""
-        ],
-        [
-          "bottom",
-          "anchor(--sheetom-ident inside, 10%)",
-          ""
-        ],
-        [
-          "left",
-          "anchor(--sheetom-ident inside, 10%)",
-          ""
-        ]
-      ],
-      "anchor(--sheetom-ident inside, 10%) __sheetom_invalid__"
-    ],
-    [
-      "webref-profile.a2e9e56cd258ff86",
-      "inset",
-      "webref-sample.38ebf343cff8dcfb",
-      "anchor(--sheetom-ident end, 1px)",
-      "inset: anchor(--sheetom-ident end, 1px);",
-      [
-        [
-          "top",
-          "anchor(--sheetom-ident end, 1px)",
-          ""
-        ],
-        [
-          "right",
-          "anchor(--sheetom-ident end, 1px)",
-          ""
-        ],
-        [
-          "bottom",
-          "anchor(--sheetom-ident end, 1px)",
-          ""
-        ],
-        [
-          "left",
-          "anchor(--sheetom-ident end, 1px)",
-          ""
-        ]
-      ],
-      "anchor(--sheetom-ident end, 1px) __sheetom_invalid__"
-    ],
-    [
-      "webref-profile.a2e9e56cd258ff86",
-      "inset",
-      "webref-sample.515242831d8e4950",
-      "anchor(--sheetom-ident top, 1px)",
-      "inset: anchor(--sheetom-ident top, 1px);",
-      [
-        [
-          "top",
-          "anchor(--sheetom-ident top, 1px)",
-          ""
-        ],
-        [
-          "right",
-          "anchor(--sheetom-ident top, 1px)",
-          ""
-        ],
-        [
-          "bottom",
-          "anchor(--sheetom-ident top, 1px)",
-          ""
-        ],
-        [
-          "left",
-          "anchor(--sheetom-ident top, 1px)",
-          ""
-        ]
-      ],
-      "anchor(--sheetom-ident top, 1px) __sheetom_invalid__"
-    ],
-    [
-      "webref-profile.a2e9e56cd258ff86",
-      "inset",
-      "webref-sample.6854fbd330ab0e80",
-      "1px",
-      "inset: 1px;",
-      [
-        [
-          "top",
-          "1px",
-          ""
-        ],
-        [
-          "right",
-          "1px",
-          ""
-        ],
-        [
-          "bottom",
-          "1px",
-          ""
-        ],
-        [
-          "left",
-          "1px",
-          ""
-        ]
-      ],
-      "1px __sheetom_invalid__"
-    ],
-    [
-      "webref-profile.a2e9e56cd258ff86",
-      "inset",
-      "webref-sample.750fe593ab43ad38",
-      "anchor(inside, 1px)",
-      "inset: anchor(inside, 1px);",
-      [
-        [
-          "top",
-          "anchor(inside, 1px)",
-          ""
-        ],
-        [
-          "right",
-          "anchor(inside, 1px)",
-          ""
-        ],
-        [
-          "bottom",
-          "anchor(inside, 1px)",
-          ""
-        ],
-        [
-          "left",
-          "anchor(inside, 1px)",
-          ""
-        ]
-      ],
-      "anchor(inside, 1px) __sheetom_invalid__"
-    ],
-    [
-      "webref-profile.a2e9e56cd258ff86",
-      "inset",
-      "webref-sample.77e4737a25f280f6",
-      "anchor(--sheetom-ident self-start, 1px)",
-      "inset: anchor(--sheetom-ident self-start, 1px);",
-      [
-        [
-          "top",
-          "anchor(--sheetom-ident self-start, 1px)",
-          ""
-        ],
-        [
-          "right",
-          "anchor(--sheetom-ident self-start, 1px)",
-          ""
-        ],
-        [
-          "bottom",
-          "anchor(--sheetom-ident self-start, 1px)",
-          ""
-        ],
-        [
-          "left",
-          "anchor(--sheetom-ident self-start, 1px)",
-          ""
-        ]
-      ],
-      "anchor(--sheetom-ident self-start, 1px) __sheetom_invalid__"
-    ],
-    [
-      "webref-profile.a2e9e56cd258ff86",
-      "inset",
-      "webref-sample.85c41074f616f722",
-      "anchor(--sheetom-ident 0%, 1px)",
-      "inset: anchor(--sheetom-ident 0%, 1px);",
-      [
-        [
-          "top",
-          "anchor(--sheetom-ident 0%, 1px)",
-          ""
-        ],
-        [
-          "right",
-          "anchor(--sheetom-ident 0%, 1px)",
-          ""
-        ],
-        [
-          "bottom",
-          "anchor(--sheetom-ident 0%, 1px)",
-          ""
-        ],
-        [
-          "left",
-          "anchor(--sheetom-ident 0%, 1px)",
-          ""
-        ]
-      ],
-      "anchor(--sheetom-ident 0%, 1px) __sheetom_invalid__"
-    ],
-    [
-      "webref-profile.a2e9e56cd258ff86",
-      "inset",
-      "webref-sample.8a68ee8c7fc0204b",
-      "10%",
-      "inset: 10%;",
-      [
-        [
-          "top",
-          "10%",
-          ""
-        ],
-        [
-          "right",
-          "10%",
-          ""
-        ],
-        [
-          "bottom",
-          "10%",
-          ""
-        ],
-        [
-          "left",
-          "10%",
-          ""
-        ]
-      ],
-      "10% __sheetom_invalid__"
-    ],
-    [
-      "webref-profile.a2e9e56cd258ff86",
-      "inset",
-      "webref-sample.9c3c92f5687f7fc6",
-      "auto",
-      "inset: auto;",
-      [
-        [
-          "top",
-          "auto",
-          ""
-        ],
-        [
-          "right",
-          "auto",
-          ""
-        ],
-        [
-          "bottom",
-          "auto",
-          ""
-        ],
-        [
-          "left",
-          "auto",
-          ""
-        ]
-      ],
-      "auto __sheetom_invalid__"
-    ],
-    [
-      "webref-profile.a2e9e56cd258ff86",
-      "inset",
-      "webref-sample.9fb7ace37840cc2b",
-      "calc(5% + 1px)",
-      "inset: calc(5% + 1px);",
-      [
-        [
-          "top",
-          "calc(5% + 1px)",
-          ""
-        ],
-        [
-          "right",
-          "calc(5% + 1px)",
-          ""
-        ],
-        [
-          "bottom",
-          "calc(5% + 1px)",
-          ""
-        ],
-        [
-          "left",
-          "calc(5% + 1px)",
-          ""
-        ]
-      ],
-      "calc(1px + 5%) __sheetom_invalid__"
-    ],
-    [
-      "webref-profile.a2e9e56cd258ff86",
-      "inset",
-      "webref-sample.a4f6c4f04940267d",
-      "anchor(--sheetom-ident inside, calc(5% + 1px))",
-      "inset: anchor(--sheetom-ident inside, calc(5% + 1px));",
-      [
-        [
-          "top",
-          "anchor(--sheetom-ident inside, calc(5% + 1px))",
-          ""
-        ],
-        [
-          "right",
-          "anchor(--sheetom-ident inside, calc(5% + 1px))",
-          ""
-        ],
-        [
-          "bottom",
-          "anchor(--sheetom-ident inside, calc(5% + 1px))",
-          ""
-        ],
-        [
-          "left",
-          "anchor(--sheetom-ident inside, calc(5% + 1px))",
-          ""
-        ]
-      ],
-      "anchor(--sheetom-ident inside, calc(1px + 5%)) __sheetom_invalid__"
-    ],
-    [
-      "webref-profile.a2e9e56cd258ff86",
-      "inset",
-      "webref-sample.aa23162b230265af",
-      "auto",
-      "inset: auto;",
-      [
-        [
-          "top",
-          "auto",
-          ""
-        ],
-        [
-          "right",
-          "auto",
-          ""
-        ],
-        [
-          "bottom",
-          "auto",
-          ""
-        ],
-        [
-          "left",
-          "auto",
-          ""
-        ]
-      ],
-      "auto auto __sheetom_invalid__"
-    ],
-    [
-      "webref-profile.a2e9e56cd258ff86",
-      "inset",
-      "webref-sample.b05c9be8bd135f7c",
-      "anchor(--sheetom-ident 10%, 1px)",
-      "inset: anchor(--sheetom-ident 10%, 1px);",
-      [
-        [
-          "top",
-          "anchor(--sheetom-ident 10%, 1px)",
-          ""
-        ],
-        [
-          "right",
-          "anchor(--sheetom-ident 10%, 1px)",
-          ""
-        ],
-        [
-          "bottom",
-          "anchor(--sheetom-ident 10%, 1px)",
-          ""
-        ],
-        [
-          "left",
-          "anchor(--sheetom-ident 10%, 1px)",
-          ""
-        ]
-      ],
-      "anchor(--sheetom-ident 10%, 1px) __sheetom_invalid__"
-    ],
-    [
-      "webref-profile.a2e9e56cd258ff86",
-      "inset",
-      "webref-sample.b2506d7af51c3a76",
-      "anchor(--sheetom-ident bottom, 1px)",
-      "inset: anchor(--sheetom-ident bottom, 1px);",
-      [
-        [
-          "top",
-          "anchor(--sheetom-ident bottom, 1px)",
-          ""
-        ],
-        [
-          "right",
-          "anchor(--sheetom-ident bottom, 1px)",
-          ""
-        ],
-        [
-          "bottom",
-          "anchor(--sheetom-ident bottom, 1px)",
-          ""
-        ],
-        [
-          "left",
-          "anchor(--sheetom-ident bottom, 1px)",
-          ""
-        ]
-      ],
-      "anchor(--sheetom-ident bottom, 1px) __sheetom_invalid__"
-    ],
-    [
-      "webref-profile.a2e9e56cd258ff86",
-      "inset",
-      "webref-sample.ba786ca928d21663",
-      "anchor(--sheetom-ident outside, 1px)",
-      "inset: anchor(--sheetom-ident outside, 1px);",
-      [
-        [
-          "top",
-          "anchor(--sheetom-ident outside, 1px)",
-          ""
-        ],
-        [
-          "right",
-          "anchor(--sheetom-ident outside, 1px)",
-          ""
-        ],
-        [
-          "bottom",
-          "anchor(--sheetom-ident outside, 1px)",
-          ""
-        ],
-        [
-          "left",
-          "anchor(--sheetom-ident outside, 1px)",
-          ""
-        ]
-      ],
-      "anchor(--sheetom-ident outside, 1px) __sheetom_invalid__"
-    ],
-    [
-      "webref-profile.a2e9e56cd258ff86",
-      "inset",
-      "webref-sample.baf48717cdc507d6",
-      "anchor(--sheetom-ident center, 1px)",
-      "inset: anchor(--sheetom-ident center, 1px);",
-      [
-        [
-          "top",
-          "anchor(--sheetom-ident center, 1px)",
-          ""
-        ],
-        [
-          "right",
-          "anchor(--sheetom-ident center, 1px)",
-          ""
-        ],
-        [
-          "bottom",
-          "anchor(--sheetom-ident center, 1px)",
-          ""
-        ],
-        [
-          "left",
-          "anchor(--sheetom-ident center, 1px)",
-          ""
-        ]
-      ],
-      "anchor(--sheetom-ident center, 1px) __sheetom_invalid__"
-    ],
-    [
-      "webref-profile.a2e9e56cd258ff86",
-      "inset",
-      "webref-sample.cd03860b9156a72f",
-      "anchor(--sheetom-ident start, 1px)",
-      "inset: anchor(--sheetom-ident start, 1px);",
-      [
-        [
-          "top",
-          "anchor(--sheetom-ident start, 1px)",
-          ""
-        ],
-        [
-          "right",
-          "anchor(--sheetom-ident start, 1px)",
-          ""
-        ],
-        [
-          "bottom",
-          "anchor(--sheetom-ident start, 1px)",
-          ""
-        ],
-        [
-          "left",
-          "anchor(--sheetom-ident start, 1px)",
-          ""
-        ]
-      ],
-      "anchor(--sheetom-ident start, 1px) __sheetom_invalid__"
-    ],
-    [
-      "webref-profile.a2e9e56cd258ff86",
-      "inset",
-      "webref-sample.efff9db4ff115bb9",
-      "anchor(--sheetom-ident left, 1px)",
-      "inset: anchor(--sheetom-ident left, 1px);",
-      [
-        [
-          "top",
-          "anchor(--sheetom-ident left, 1px)",
-          ""
-        ],
-        [
-          "right",
-          "anchor(--sheetom-ident left, 1px)",
-          ""
-        ],
-        [
-          "bottom",
-          "anchor(--sheetom-ident left, 1px)",
-          ""
-        ],
-        [
-          "left",
-          "anchor(--sheetom-ident left, 1px)",
-          ""
-        ]
-      ],
-      "anchor(--sheetom-ident left, 1px) __sheetom_invalid__"
-    ],
-    [
       "webref-profile.a369ab7f89194091",
       "visibility",
       "webref-sample.1bfb073624c9782e",
@@ -257451,6 +256731,726 @@
         ]
       ],
       "auto / 1 span __sheetom_invalid__"
+    ],
+    [
+      "webref-profile.b6eb51ff53dd665f",
+      "inset",
+      "webref-sample.10d66f4be46fe764",
+      "anchor(--sheetom-ident -10%, 1px)",
+      "inset: anchor(--sheetom-ident -10%, 1px);",
+      [
+        [
+          "top",
+          "anchor(--sheetom-ident -10%, 1px)",
+          ""
+        ],
+        [
+          "right",
+          "anchor(--sheetom-ident -10%, 1px)",
+          ""
+        ],
+        [
+          "bottom",
+          "anchor(--sheetom-ident -10%, 1px)",
+          ""
+        ],
+        [
+          "left",
+          "anchor(--sheetom-ident -10%, 1px)",
+          ""
+        ]
+      ],
+      "anchor(--sheetom-ident -10%, 1px) __sheetom_invalid__"
+    ],
+    [
+      "webref-profile.b6eb51ff53dd665f",
+      "inset",
+      "webref-sample.12b03e17e0dff49e",
+      "anchor(--sheetom-ident end, 1px)",
+      "inset: anchor(--sheetom-ident end, 1px);",
+      [
+        [
+          "top",
+          "anchor(--sheetom-ident end, 1px)",
+          ""
+        ],
+        [
+          "right",
+          "anchor(--sheetom-ident end, 1px)",
+          ""
+        ],
+        [
+          "bottom",
+          "anchor(--sheetom-ident end, 1px)",
+          ""
+        ],
+        [
+          "left",
+          "anchor(--sheetom-ident end, 1px)",
+          ""
+        ]
+      ],
+      "anchor(--sheetom-ident end, 1px) __sheetom_invalid__"
+    ],
+    [
+      "webref-profile.b6eb51ff53dd665f",
+      "inset",
+      "webref-sample.36a6c216711ec4c5",
+      "anchor(--sheetom-ident bottom, 1px)",
+      "inset: anchor(--sheetom-ident bottom, 1px);",
+      [
+        [
+          "top",
+          "anchor(--sheetom-ident bottom, 1px)",
+          ""
+        ],
+        [
+          "right",
+          "anchor(--sheetom-ident bottom, 1px)",
+          ""
+        ],
+        [
+          "bottom",
+          "anchor(--sheetom-ident bottom, 1px)",
+          ""
+        ],
+        [
+          "left",
+          "anchor(--sheetom-ident bottom, 1px)",
+          ""
+        ]
+      ],
+      "anchor(--sheetom-ident bottom, 1px) __sheetom_invalid__"
+    ],
+    [
+      "webref-profile.b6eb51ff53dd665f",
+      "inset",
+      "webref-sample.45fe05716f9cf3a0",
+      "auto",
+      "inset: auto;",
+      [
+        [
+          "top",
+          "auto",
+          ""
+        ],
+        [
+          "right",
+          "auto",
+          ""
+        ],
+        [
+          "bottom",
+          "auto",
+          ""
+        ],
+        [
+          "left",
+          "auto",
+          ""
+        ]
+      ],
+      "auto auto auto auto __sheetom_invalid__"
+    ],
+    [
+      "webref-profile.b6eb51ff53dd665f",
+      "inset",
+      "webref-sample.4964046a0f77a470",
+      "anchor(--sheetom-ident left, 1px)",
+      "inset: anchor(--sheetom-ident left, 1px);",
+      [
+        [
+          "top",
+          "anchor(--sheetom-ident left, 1px)",
+          ""
+        ],
+        [
+          "right",
+          "anchor(--sheetom-ident left, 1px)",
+          ""
+        ],
+        [
+          "bottom",
+          "anchor(--sheetom-ident left, 1px)",
+          ""
+        ],
+        [
+          "left",
+          "anchor(--sheetom-ident left, 1px)",
+          ""
+        ]
+      ],
+      "anchor(--sheetom-ident left, 1px) __sheetom_invalid__"
+    ],
+    [
+      "webref-profile.b6eb51ff53dd665f",
+      "inset",
+      "webref-sample.4f859c102a35043a",
+      "auto",
+      "inset: auto;",
+      [
+        [
+          "top",
+          "auto",
+          ""
+        ],
+        [
+          "right",
+          "auto",
+          ""
+        ],
+        [
+          "bottom",
+          "auto",
+          ""
+        ],
+        [
+          "left",
+          "auto",
+          ""
+        ]
+      ],
+      "auto auto __sheetom_invalid__"
+    ],
+    [
+      "webref-profile.b6eb51ff53dd665f",
+      "inset",
+      "webref-sample.559c57d07bda3033",
+      "anchor(--sheetom-ident right, 1px)",
+      "inset: anchor(--sheetom-ident right, 1px);",
+      [
+        [
+          "top",
+          "anchor(--sheetom-ident right, 1px)",
+          ""
+        ],
+        [
+          "right",
+          "anchor(--sheetom-ident right, 1px)",
+          ""
+        ],
+        [
+          "bottom",
+          "anchor(--sheetom-ident right, 1px)",
+          ""
+        ],
+        [
+          "left",
+          "anchor(--sheetom-ident right, 1px)",
+          ""
+        ]
+      ],
+      "anchor(--sheetom-ident right, 1px) __sheetom_invalid__"
+    ],
+    [
+      "webref-profile.b6eb51ff53dd665f",
+      "inset",
+      "webref-sample.615a137e1d279243",
+      "anchor(--sheetom-ident 0%, 1px)",
+      "inset: anchor(--sheetom-ident 0%, 1px);",
+      [
+        [
+          "top",
+          "anchor(--sheetom-ident 0%, 1px)",
+          ""
+        ],
+        [
+          "right",
+          "anchor(--sheetom-ident 0%, 1px)",
+          ""
+        ],
+        [
+          "bottom",
+          "anchor(--sheetom-ident 0%, 1px)",
+          ""
+        ],
+        [
+          "left",
+          "anchor(--sheetom-ident 0%, 1px)",
+          ""
+        ]
+      ],
+      "anchor(--sheetom-ident 0%, 1px) __sheetom_invalid__"
+    ],
+    [
+      "webref-profile.b6eb51ff53dd665f",
+      "inset",
+      "webref-sample.77cab946f55fa90f",
+      "anchor(--sheetom-ident top, 1px)",
+      "inset: anchor(--sheetom-ident top, 1px);",
+      [
+        [
+          "top",
+          "anchor(--sheetom-ident top, 1px)",
+          ""
+        ],
+        [
+          "right",
+          "anchor(--sheetom-ident top, 1px)",
+          ""
+        ],
+        [
+          "bottom",
+          "anchor(--sheetom-ident top, 1px)",
+          ""
+        ],
+        [
+          "left",
+          "anchor(--sheetom-ident top, 1px)",
+          ""
+        ]
+      ],
+      "anchor(--sheetom-ident top, 1px) __sheetom_invalid__"
+    ],
+    [
+      "webref-profile.b6eb51ff53dd665f",
+      "inset",
+      "webref-sample.786f46fb75e9bb79",
+      "calc(5% + 1px)",
+      "inset: calc(5% + 1px);",
+      [
+        [
+          "top",
+          "calc(5% + 1px)",
+          ""
+        ],
+        [
+          "right",
+          "calc(5% + 1px)",
+          ""
+        ],
+        [
+          "bottom",
+          "calc(5% + 1px)",
+          ""
+        ],
+        [
+          "left",
+          "calc(5% + 1px)",
+          ""
+        ]
+      ],
+      "calc(1px + 5%) __sheetom_invalid__"
+    ],
+    [
+      "webref-profile.b6eb51ff53dd665f",
+      "inset",
+      "webref-sample.7c7667609781060a",
+      "auto",
+      "inset: auto;",
+      [
+        [
+          "top",
+          "auto",
+          ""
+        ],
+        [
+          "right",
+          "auto",
+          ""
+        ],
+        [
+          "bottom",
+          "auto",
+          ""
+        ],
+        [
+          "left",
+          "auto",
+          ""
+        ]
+      ],
+      "auto __sheetom_invalid__"
+    ],
+    [
+      "webref-profile.b6eb51ff53dd665f",
+      "inset",
+      "webref-sample.8f60bafe3441fbd1",
+      "anchor(--sheetom-ident self-end, 1px)",
+      "inset: anchor(--sheetom-ident self-end, 1px);",
+      [
+        [
+          "top",
+          "anchor(--sheetom-ident self-end, 1px)",
+          ""
+        ],
+        [
+          "right",
+          "anchor(--sheetom-ident self-end, 1px)",
+          ""
+        ],
+        [
+          "bottom",
+          "anchor(--sheetom-ident self-end, 1px)",
+          ""
+        ],
+        [
+          "left",
+          "anchor(--sheetom-ident self-end, 1px)",
+          ""
+        ]
+      ],
+      "anchor(--sheetom-ident self-end, 1px) __sheetom_invalid__"
+    ],
+    [
+      "webref-profile.b6eb51ff53dd665f",
+      "inset",
+      "webref-sample.9c3e9ca4f58d346c",
+      "anchor-size(width)",
+      "inset: anchor-size(width);",
+      [
+        [
+          "top",
+          "anchor-size(width)",
+          ""
+        ],
+        [
+          "right",
+          "anchor-size(width)",
+          ""
+        ],
+        [
+          "bottom",
+          "anchor-size(width)",
+          ""
+        ],
+        [
+          "left",
+          "anchor-size(width)",
+          ""
+        ]
+      ],
+      "anchor-size(width) __sheetom_invalid__"
+    ],
+    [
+      "webref-profile.b6eb51ff53dd665f",
+      "inset",
+      "webref-sample.9d53f33f5cc79d88",
+      "anchor(--sheetom-ident outside, 1px)",
+      "inset: anchor(--sheetom-ident outside, 1px);",
+      [
+        [
+          "top",
+          "anchor(--sheetom-ident outside, 1px)",
+          ""
+        ],
+        [
+          "right",
+          "anchor(--sheetom-ident outside, 1px)",
+          ""
+        ],
+        [
+          "bottom",
+          "anchor(--sheetom-ident outside, 1px)",
+          ""
+        ],
+        [
+          "left",
+          "anchor(--sheetom-ident outside, 1px)",
+          ""
+        ]
+      ],
+      "anchor(--sheetom-ident outside, 1px) __sheetom_invalid__"
+    ],
+    [
+      "webref-profile.b6eb51ff53dd665f",
+      "inset",
+      "webref-sample.9da480194c856953",
+      "anchor(--sheetom-ident inside, 1px)",
+      "inset: anchor(--sheetom-ident inside, 1px);",
+      [
+        [
+          "top",
+          "anchor(--sheetom-ident inside, 1px)",
+          ""
+        ],
+        [
+          "right",
+          "anchor(--sheetom-ident inside, 1px)",
+          ""
+        ],
+        [
+          "bottom",
+          "anchor(--sheetom-ident inside, 1px)",
+          ""
+        ],
+        [
+          "left",
+          "anchor(--sheetom-ident inside, 1px)",
+          ""
+        ]
+      ],
+      "anchor(--sheetom-ident inside, 1px) __sheetom_invalid__"
+    ],
+    [
+      "webref-profile.b6eb51ff53dd665f",
+      "inset",
+      "webref-sample.9f8853c1af63b31f",
+      "anchor(--sheetom-ident center, 1px)",
+      "inset: anchor(--sheetom-ident center, 1px);",
+      [
+        [
+          "top",
+          "anchor(--sheetom-ident center, 1px)",
+          ""
+        ],
+        [
+          "right",
+          "anchor(--sheetom-ident center, 1px)",
+          ""
+        ],
+        [
+          "bottom",
+          "anchor(--sheetom-ident center, 1px)",
+          ""
+        ],
+        [
+          "left",
+          "anchor(--sheetom-ident center, 1px)",
+          ""
+        ]
+      ],
+      "anchor(--sheetom-ident center, 1px) __sheetom_invalid__"
+    ],
+    [
+      "webref-profile.b6eb51ff53dd665f",
+      "inset",
+      "webref-sample.a38f3c49ea8c6067",
+      "1px",
+      "inset: 1px;",
+      [
+        [
+          "top",
+          "1px",
+          ""
+        ],
+        [
+          "right",
+          "1px",
+          ""
+        ],
+        [
+          "bottom",
+          "1px",
+          ""
+        ],
+        [
+          "left",
+          "1px",
+          ""
+        ]
+      ],
+      "1px __sheetom_invalid__"
+    ],
+    [
+      "webref-profile.b6eb51ff53dd665f",
+      "inset",
+      "webref-sample.a647d0a1813b665b",
+      "anchor(--sheetom-ident inside, calc(5% + 1px))",
+      "inset: anchor(--sheetom-ident inside, calc(5% + 1px));",
+      [
+        [
+          "top",
+          "anchor(--sheetom-ident inside, calc(5% + 1px))",
+          ""
+        ],
+        [
+          "right",
+          "anchor(--sheetom-ident inside, calc(5% + 1px))",
+          ""
+        ],
+        [
+          "bottom",
+          "anchor(--sheetom-ident inside, calc(5% + 1px))",
+          ""
+        ],
+        [
+          "left",
+          "anchor(--sheetom-ident inside, calc(5% + 1px))",
+          ""
+        ]
+      ],
+      "anchor(--sheetom-ident inside, calc(1px + 5%)) __sheetom_invalid__"
+    ],
+    [
+      "webref-profile.b6eb51ff53dd665f",
+      "inset",
+      "webref-sample.bdb7f4db64fccc31",
+      "10%",
+      "inset: 10%;",
+      [
+        [
+          "top",
+          "10%",
+          ""
+        ],
+        [
+          "right",
+          "10%",
+          ""
+        ],
+        [
+          "bottom",
+          "10%",
+          ""
+        ],
+        [
+          "left",
+          "10%",
+          ""
+        ]
+      ],
+      "10% __sheetom_invalid__"
+    ],
+    [
+      "webref-profile.b6eb51ff53dd665f",
+      "inset",
+      "webref-sample.d089c0c4e9b1fc7d",
+      "anchor(inside, 1px)",
+      "inset: anchor(inside, 1px);",
+      [
+        [
+          "top",
+          "anchor(inside, 1px)",
+          ""
+        ],
+        [
+          "right",
+          "anchor(inside, 1px)",
+          ""
+        ],
+        [
+          "bottom",
+          "anchor(inside, 1px)",
+          ""
+        ],
+        [
+          "left",
+          "anchor(inside, 1px)",
+          ""
+        ]
+      ],
+      "anchor(inside, 1px) __sheetom_invalid__"
+    ],
+    [
+      "webref-profile.b6eb51ff53dd665f",
+      "inset",
+      "webref-sample.dadb3771754b0278",
+      "anchor(--sheetom-ident self-start, 1px)",
+      "inset: anchor(--sheetom-ident self-start, 1px);",
+      [
+        [
+          "top",
+          "anchor(--sheetom-ident self-start, 1px)",
+          ""
+        ],
+        [
+          "right",
+          "anchor(--sheetom-ident self-start, 1px)",
+          ""
+        ],
+        [
+          "bottom",
+          "anchor(--sheetom-ident self-start, 1px)",
+          ""
+        ],
+        [
+          "left",
+          "anchor(--sheetom-ident self-start, 1px)",
+          ""
+        ]
+      ],
+      "anchor(--sheetom-ident self-start, 1px) __sheetom_invalid__"
+    ],
+    [
+      "webref-profile.b6eb51ff53dd665f",
+      "inset",
+      "webref-sample.e1510ce8b8febb53",
+      "anchor(--sheetom-ident 10%, 1px)",
+      "inset: anchor(--sheetom-ident 10%, 1px);",
+      [
+        [
+          "top",
+          "anchor(--sheetom-ident 10%, 1px)",
+          ""
+        ],
+        [
+          "right",
+          "anchor(--sheetom-ident 10%, 1px)",
+          ""
+        ],
+        [
+          "bottom",
+          "anchor(--sheetom-ident 10%, 1px)",
+          ""
+        ],
+        [
+          "left",
+          "anchor(--sheetom-ident 10%, 1px)",
+          ""
+        ]
+      ],
+      "anchor(--sheetom-ident 10%, 1px) __sheetom_invalid__"
+    ],
+    [
+      "webref-profile.b6eb51ff53dd665f",
+      "inset",
+      "webref-sample.e64b120abb68cecd",
+      "anchor(--sheetom-ident start, 1px)",
+      "inset: anchor(--sheetom-ident start, 1px);",
+      [
+        [
+          "top",
+          "anchor(--sheetom-ident start, 1px)",
+          ""
+        ],
+        [
+          "right",
+          "anchor(--sheetom-ident start, 1px)",
+          ""
+        ],
+        [
+          "bottom",
+          "anchor(--sheetom-ident start, 1px)",
+          ""
+        ],
+        [
+          "left",
+          "anchor(--sheetom-ident start, 1px)",
+          ""
+        ]
+      ],
+      "anchor(--sheetom-ident start, 1px) __sheetom_invalid__"
+    ],
+    [
+      "webref-profile.b6eb51ff53dd665f",
+      "inset",
+      "webref-sample.f6f763eb55620b67",
+      "anchor(--sheetom-ident inside, 10%)",
+      "inset: anchor(--sheetom-ident inside, 10%);",
+      [
+        [
+          "top",
+          "anchor(--sheetom-ident inside, 10%)",
+          ""
+        ],
+        [
+          "right",
+          "anchor(--sheetom-ident inside, 10%)",
+          ""
+        ],
+        [
+          "bottom",
+          "anchor(--sheetom-ident inside, 10%)",
+          ""
+        ],
+        [
+          "left",
+          "anchor(--sheetom-ident inside, 10%)",
+          ""
+        ]
+      ],
+      "anchor(--sheetom-ident inside, 10%) __sheetom_invalid__"
     ],
     [
       "webref-profile.b81d84c018f1f658",
