@@ -1,5 +1,11 @@
 # sheetom
 
+## 0.7.0
+
+### Minor Changes
+
+- c2e9e65: Support `anchor-valid` and `anchor-visible` in `position-visibility`, including combinations with `no-overflow`. Validate `@view-transition` type lists and preserve previous valid descriptors after an invalid declaration.
+
 ## 0.6.0
 
 ### Minor Changes
