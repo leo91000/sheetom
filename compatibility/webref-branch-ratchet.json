@@ -1,7 +1,7 @@
 {
   "$schema": "./schemas/webref-branch-ratchet.schema.json",
   "schemaVersion": 1,
-  "corpusSha256": "246da10680d4b310c1110a7695bf764fd2fab4c2fc906fad0706d575e3ffac5e",
+  "corpusSha256": "bb583c85b2302847e9c20421ad32b314df5b7ed30f083d051770fef53d26f434",
   "mismatchCases": 0,
   "summary": {
     "acceptance": 0,

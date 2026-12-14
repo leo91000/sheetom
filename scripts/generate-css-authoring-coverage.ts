@@ -36,6 +36,7 @@ const apiSuites = {
   CSSNestedDeclarations: ["tests/grouping-rules.test.ts"],
   CSSPositionTryRule: ["tests/baseline-september.test.ts"],
   CSSPositionTryDescriptors: ["tests/baseline-september.test.ts"],
+  CSSViewTransitionRule: ["tests/baseline-december.test.ts", "scripts/check-css-authoring-target.ts"],
   CSSPropertyRule: ["tests/static-rule-interfaces.test.ts"],
   CSSImageValue: typedOmSuites,
   CSSKeywordValue: typedOmSuites,

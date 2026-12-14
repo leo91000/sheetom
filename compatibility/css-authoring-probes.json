@@ -5121,6 +5121,110 @@
       "invalidValue": "rgb(from color-mix(in srgb, red random(--weight, 20%, 80px), blue) r g b)",
       "initialDeclaration": "outline-style: auto;",
       "oracle": "consumer-chromium"
+    },
+    {
+      "id": "baseline-december.position-visibility.visible",
+      "root": "css.properties.position-visibility",
+      "kind": "declaration",
+      "property": "position-visibility",
+      "value": "anchor-visible",
+      "invalidValue": "anchor-visible anchor-visible",
+      "initialDeclaration": "outline-style: auto;",
+      "oracle": "consumer-chromium"
+    },
+    {
+      "id": "baseline-december.position-visibility.valid",
+      "root": "css.properties.position-visibility",
+      "kind": "declaration",
+      "property": "position-visibility",
+      "value": "anchor-valid",
+      "invalidValue": "always anchor-valid",
+      "initialDeclaration": "outline-style: auto;",
+      "oracle": "consumer-chromium"
+    },
+    {
+      "id": "baseline-december.position-visibility.combined",
+      "root": "css.properties.position-visibility",
+      "kind": "declaration",
+      "property": "position-visibility",
+      "value": "no-overflow anchor-visible anchor-valid",
+      "invalidValue": "anchor-valid anchor-valid no-overflow",
+      "initialDeclaration": "outline-style: auto;",
+      "oracle": "consumer-chromium"
+    },
+    {
+      "id": "baseline-december.background-clip.border-area",
+      "root": "css.properties.background-clip",
+      "kind": "declaration",
+      "property": "background-clip",
+      "value": "border-area",
+      "invalidValue": "border-area border-area",
+      "initialDeclaration": "outline-style: auto;",
+      "oracle": "consumer-chromium"
+    },
+    {
+      "id": "baseline-december.background-clip.layers",
+      "root": "css.properties.background-clip",
+      "kind": "declaration",
+      "property": "background-clip",
+      "value": "text border-area, padding-box",
+      "invalidValue": "border-area content-box",
+      "initialDeclaration": "outline-style: auto;",
+      "oracle": "consumer-chromium"
+    },
+    {
+      "id": "baseline-december.text-box-edge.cap",
+      "root": "css.types.text-edge",
+      "kind": "declaration",
+      "property": "text-box-edge",
+      "value": "cap alphabetic",
+      "invalidValue": "cap",
+      "initialDeclaration": "outline-style: auto;",
+      "oracle": "consumer-chromium"
+    },
+    {
+      "id": "baseline-december.text-box-edge.ex",
+      "root": "css.types.text-edge",
+      "kind": "declaration",
+      "property": "text-box-edge",
+      "value": "ex text",
+      "invalidValue": "alphabetic ex",
+      "initialDeclaration": "outline-style: auto;",
+      "oracle": "consumer-chromium"
+    },
+    {
+      "id": "baseline-december.text-box-edge.text",
+      "root": "css.types.text-edge",
+      "kind": "declaration",
+      "property": "text-box-edge",
+      "value": "text text",
+      "invalidValue": "text cap",
+      "initialDeclaration": "outline-style: auto;",
+      "oracle": "consumer-chromium"
+    },
+    {
+      "id": "baseline-december.view-transition.types",
+      "root": "css.at-rules.view-transition",
+      "kind": "rule",
+      "value": "@view-transition { navigation: auto; navigation: bogus; types: foo\\ bar fade; types: slide -ua-private; types: ; }",
+      "invalidValue": "@view-transition invalid {}",
+      "oracle": "consumer-chromium"
+    },
+    {
+      "id": "baseline-december.view-transition.none",
+      "root": "css.at-rules.view-transition",
+      "kind": "rule",
+      "value": "@view-transition { navigation: none; types: slide; types: NONE; types: test NoNe; }",
+      "invalidValue": "@view-transition invalid {}",
+      "oracle": "consumer-chromium"
+    },
+    {
+      "id": "baseline-december.view-transition.invalid",
+      "root": "css.at-rules.view-transition",
+      "kind": "rule",
+      "value": "@view-transition { navigation: auto !important; types: default; types: inherit; }",
+      "invalidValue": "@view-transition invalid {}",
+      "oracle": "consumer-chromium"
     }
   ]
 }

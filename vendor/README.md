@@ -63,3 +63,7 @@ their sharing keys, endpoints, and optional step. Standalone and relative
 color channels reuse the typed color expression parser for dynamic arguments.
 SheetOM resolves automatic sharing keys at the declaration boundary before
 expanding shorthands.
+
+The December 14 update validates the `@view-transition` types descriptor
+separately from `view-transition-class`. It handles case-insensitive `none`
+and rejects empty lists, mixed `none` lists and reserved `-ua-` identifiers.

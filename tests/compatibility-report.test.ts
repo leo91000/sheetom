@@ -236,7 +236,7 @@ test("compatibility recording verifies and hashes every native WPT report", asyn
     });
     assert.equal(
       report.baseline.nativeEngine.revision,
-      "lightningcss-1.33.0-c6a0c3ce-sheetom.87",
+      "lightningcss-1.33.0-c6a0c3ce-sheetom.88",
     );
     assert.match(report.baseline.nativeEngine.sourceManifestSha256, /^[0-9a-f]{64}$/);
     assert.ok(report.baseline.nativeEngine.sourceFileCount > 200);
@@ -292,8 +292,8 @@ test("compatibility recording verifies and hashes every native WPT report", asyn
         properties: 667,
         profiles: 371,
         branches: 8_790,
-        accepted: 10_165,
-        rejected: 1_881,
+        accepted: 10_175,
+        rejected: 1_871,
       },
     );
     assert.deepEqual(
