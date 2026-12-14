@@ -57,6 +57,10 @@ export function snapshotAuthoringRule(rule: RuleState): RuleSnapshot {
   const result: RuleSnapshot = { type: rule.constructor.name, children: [] };
   for (const field of ["selectorText", "conditionText", "containerName", "containerQuery", "name", "keyText", "syntax", "inherits", "initialValue", "fontFamily", "basePalette", "overrideColors", "start", "end", "namespaceURI", "prefix", "returnType", "contents"])
     if (field in rule) result[field] = Reflect.get(rule, field);
+  if (rule.constructor.name === "CSSViewTransitionRule") {
+    result.navigation = Reflect.get(rule, "navigation");
+    result.cssText = rule.cssText;
+  }
   if (rule.constructor.name === "CSSImportRule") {
     for (const field of ["href", "layerName", "supportsText", "cssText"]) result[field] = Reflect.get(rule, field);
     result.mediaText = Reflect.get(rule, "media").mediaText;

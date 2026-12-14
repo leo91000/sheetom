@@ -39,6 +39,16 @@ function observe(api, probe, createRegularSheet = api.parseStyleSheet) {
   else if (probe.kind === "rule") {
     sheet.replaceSync(probe.value);
     const rule = sheet.cssRules[0];
+    if (rule?.constructor.name === "CSSViewTransitionRule") {
+      const types = rule.types;
+      snapshots.push(snapshotRule(rule));
+      const readOnly = !Reflect.set(rule, "navigation", "none") && !Reflect.set(rule, "types", []);
+      let errorName;
+      try { sheet.insertRule(probe.invalidValue, 0); }
+      catch (error) { errorName = error.name; }
+      snapshots.push({ readOnly, frozen: Object.isFrozen(types), sameTypes: types === rule.types,
+        errorName, state: snapshotRule(rule) });
+    }
     if (rule?.constructor.name === "CSSContainerRule") {
       const children = rule.cssRules;
       rule.insertRule(".inserted { outline: auto; }", children.length);
@@ -157,6 +167,15 @@ try {
   const conditions = ["color: red", "(color: red !important)", "not (color:red;)", "not(color:red)", "not (invalid:value)", "(color:red) and (width:1px) or (height:1px)", "(color:red) and", "(color:red) trailing", "(color:red) or (width:invalid)", ...corpus.probes.filter(p => p.kind === "selector").map(p => `selector(${p.value})`), "selector(:is(div, :unknown))", "selector(:lang(en, fr))", "not (unknown(\"bad\nstring\"))", "not (color: red])", "selector(div, p)", "selector(:unknown)", ...["woff", "woff2", "truetype", "opentype", "collection", "svg", "embedded-opentype", "unknown"].map(name => `font-format(${name})`), ...["features-opentype", "features-aat", "features-graphite", "variations", "palettes", "color-colrv0", "color-colrv1", "color-sbix", "color-cbdt", "color-svg", "incremental", "unknown"].map(name => `font-tech(${name})`)];
   for (const depth of [80, 4000]) for (const selector of [":is(.a)", ":not(.a)", ":has(> .a)", ":is(.a, :unknown)", ":has(:has(.a))", ":nth-child(2n of .a)", ":where([data-x=odd])"]) conditions.push(`selector(${":is(".repeat(depth)}${selector}${")".repeat(depth)})`);
   const expectedSupports = await page.evaluate(({ declarations, conditions }) => [...declarations.map(([p, v]) => CSS.supports(p, v)), ...conditions.map(c => CSS.supports(c))], { declarations, conditions });
+  // Use the recorded browser for each Webref override, including all
+  // permutations generated from the property grammar.
+  for (const [property, version] of Object.entries(propertyCorpus.baseline.chromiumOverrides)) {
+    assert.equal(consumerBrowser.version(), version, property);
+    const cases = declarations.flatMap(([name, value], index) => name === property ? [{ index, value }] : []);
+    const results = await consumerPage.evaluate(({ property, cases }) =>
+      cases.map(({ value }) => CSS.supports(property, value)), { property, cases });
+    cases.forEach(({ index }, i) => { expectedSupports[index] = results[i]; });
+  }
   // Keep the established Firefox oracle for media selectors.
   for (const probe of corpus.probes.filter(p => p.oracle === "firefox" && p.kind === "selector")) {
     const condition = `selector(${probe.value})`;

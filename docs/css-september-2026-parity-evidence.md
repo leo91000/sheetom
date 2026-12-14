@@ -1,7 +1,8 @@
 # September 2026 CSS authoring target
 
-The [30 November audit](css-baseline-audit-2026-11-30.md) records the current
-source, newly eligible branches, and open authoring gaps. The
+The [14 December audit](css-baseline-audit-2026-12-14.md) records the current
+source, eligible branches, anchor conditions and transition descriptors. The
+[30 November audit](css-baseline-audit-2026-11-30.md) records Typed OM and random values. The
 [23 November refresh](css-baseline-audit-2026-11-23.md) records its source,
 conditional import state, and stepped-math corrections. The
 [9 November refresh](css-baseline-audit-2026-11-09.md) records its

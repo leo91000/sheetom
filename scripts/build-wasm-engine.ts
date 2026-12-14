@@ -74,6 +74,7 @@ execFileSync(
   [
     generatedWasm,
     wasmOptimizationProfile,
+    "--flexible-inline-max-function-size=10",
     "--merge-similar-functions",
     "--enable-bulk-memory",
     "--enable-nontrapping-float-to-int",

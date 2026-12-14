@@ -3,6 +3,7 @@ import { readFile, writeFile } from "node:fs/promises";
 
 import css from "@webref/css";
 import { chromium } from "playwright-oracle";
+import { chromium as consumerChromium } from "playwright";
 
 import observations from "../compatibility/property-value-observations.json" with { type: "json" };
 import probes from "../compatibility/property-value-probes.json" with { type: "json" };
@@ -130,11 +131,8 @@ if (generationIssues.length > 0) {
   );
 }
 
-const browser = await chromium.launch({ headless: true });
-let browserResult;
-try {
-  const page = await browser.newPage();
-  browserResult = await page.evaluate(({ profiles, seedInputs }) => {
+async function observeProfiles(page, profiles) {
+  return page.evaluate(({ profiles, seedInputs }) => {
     const accepted = [];
     const seeds = [];
     let checkCount = 0;
@@ -239,8 +237,37 @@ try {
     profiles,
     seedInputs: Object.fromEntries(fallbackValues),
   });
+}
+
+// Keep the original sample order and every atomicity check. Chromium 151
+// predates the singular anchor keywords in this one Webref profile.
+const index = profiles.findIndex(profile => profile.properties.includes("position-visibility"));
+if (index < 0 || profiles[index].properties.length !== 1) {
+  throw new Error("Review the position-visibility Webref oracle assignment");
+}
+const browser = await chromium.launch();
+const consumer = await consumerChromium.launch();
+const positionVisibilityVersion = "159.0.8154.6";
+let browserResult;
+try {
+  if (consumer.version() !== positionVisibilityVersion) {
+    throw new Error("Review the position-visibility oracle before advancing evidence");
+  }
+  const page = await browser.newPage();
+  browserResult = await observeProfiles(page, profiles.slice(0, index));
+  for (const batch of [
+    await observeProfiles(await consumer.newPage(), [profiles[index]]),
+    await observeProfiles(page, profiles.slice(index + 1)),
+  ]) {
+    for (const key of ["checkCount", "branchCount", "sampleCount", "missingInvalidNeighborCount",
+      "rejectedAtomicNoOpCount", "invalidNeighborAtomicNoOpCount"]) {
+      browserResult[key] += batch[key];
+    }
+    browserResult.seeds.push(...batch.seeds);
+    browserResult.accepted.push(...batch.accepted);
+  }
 } finally {
-  await browser.close();
+  await Promise.all([browser.close(), consumer.close()]);
 }
 
 if (browserResult.userAgent !== chromiumPropertyBaseline) {
@@ -256,6 +283,7 @@ const report = {
   baseline: {
     browser: "chromium",
     userAgent: browserResult.userAgent,
+    chromiumOverrides: { "position-visibility": positionVisibilityVersion },
     webrefVersion: webrefPackage.version,
     webrefCssSha256: sha256(webrefBytes),
     propertyManifestSha256: sha256(manifestBytes),

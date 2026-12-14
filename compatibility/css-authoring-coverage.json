@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "cutoff": "2026-11-30",
+  "cutoff": "2026-12-14",
   "evidenceGranularity": "Authoring surfaces: properties link to executable grammar profiles; selector/type/rule roots link to operation probes; APIs link to operation suites. BCD rendering subkeys do not imply evaluation support or a standalone test per compatibility key.",
   "summary": {
-    "families": 338,
-    "authoringSurfaces": 646,
-    "authoringKeyRecords": 3099,
+    "families": 340,
+    "authoringSurfaces": 649,
+    "authoringKeyRecords": 3111,
     "missingAuthoringKeyRecords": 0,
-    "domOrEvaluationKeyRecords": 1138,
-    "deferredKeyRecords": 484
+    "domOrEvaluationKeyRecords": 1129,
+    "deferredKeyRecords": 469
   },
   "surfaces": [
     {
@@ -538,6 +538,16 @@
       "probeIds": []
     },
     {
+      "root": "api.CSSViewTransitionRule",
+      "evidence": [
+        "tests/baseline-december.test.ts",
+        "scripts/check-css-authoring-target.ts",
+        "scripts/test-wasm-backend.ts"
+      ],
+      "profileIds": [],
+      "probeIds": []
+    },
+    {
       "root": "api.MediaList",
       "evidence": [
         "tests/grouping-rules.test.ts",
@@ -777,6 +787,19 @@
       "profileIds": [],
       "probeIds": [
         "rule.supports"
+      ]
+    },
+    {
+      "root": "css.at-rules.view-transition",
+      "evidence": [
+        "scripts/check-css-authoring-target.ts",
+        "scripts/rule-browser-differential.ts"
+      ],
+      "profileIds": [],
+      "probeIds": [
+        "baseline-december.view-transition.types",
+        "baseline-december.view-transition.none",
+        "baseline-december.view-transition.invalid"
       ]
     },
     {
@@ -1225,12 +1248,16 @@
     {
       "root": "css.properties.background-clip",
       "evidence": [
-        "scripts/check-webref-property-branches.ts"
+        "scripts/check-webref-property-branches.ts",
+        "scripts/check-css-authoring-target.ts"
       ],
       "profileIds": [
         "webref-profile.b13c5aa0f77c157f"
       ],
-      "probeIds": []
+      "probeIds": [
+        "baseline-december.background-clip.border-area",
+        "baseline-december.background-clip.layers"
+      ]
     },
     {
       "root": "css.properties.background-color",
@@ -4265,12 +4292,17 @@
     {
       "root": "css.properties.position-visibility",
       "evidence": [
-        "scripts/check-webref-property-branches.ts"
+        "scripts/check-webref-property-branches.ts",
+        "scripts/check-css-authoring-target.ts"
       ],
       "profileIds": [
         "webref-profile.639f7d3fb54cb2bf"
       ],
-      "probeIds": []
+      "probeIds": [
+        "baseline-december.position-visibility.visible",
+        "baseline-december.position-visibility.valid",
+        "baseline-december.position-visibility.combined"
+      ]
     },
     {
       "root": "css.properties.print-color-adjust",
@@ -7145,6 +7177,18 @@
       ]
     },
     {
+      "root": "css.types.text-edge",
+      "evidence": [
+        "scripts/check-css-authoring-target.ts"
+      ],
+      "profileIds": [],
+      "probeIds": [
+        "baseline-december.text-box-edge.cap",
+        "baseline-december.text-box-edge.ex",
+        "baseline-december.text-box-edge.text"
+      ]
+    },
+    {
       "root": "css.types.time",
       "evidence": [
         "scripts/check-css-authoring-target.ts"
@@ -8949,11 +8993,13 @@
         },
         {
           "key": "css.properties.position-visibility.anchor-valid",
-          "disposition": "not-baseline"
+          "disposition": "authoring-surface",
+          "surface": "css.properties.position-visibility"
         },
         {
           "key": "css.properties.position-visibility.anchor-visible",
-          "disposition": "not-baseline"
+          "disposition": "authoring-surface",
+          "surface": "css.properties.position-visibility"
         },
         {
           "key": "css.properties.position-visibility.no-overflow",
@@ -9870,6 +9916,16 @@
           "key": "css.properties.background.background-clip",
           "disposition": "authoring-surface",
           "surface": "css.properties.background"
+        }
+      ]
+    },
+    {
+      "id": "background-clip-border-area",
+      "branches": [
+        {
+          "key": "css.properties.background-clip.border-area",
+          "disposition": "authoring-surface",
+          "surface": "css.properties.background-clip"
         }
       ]
     },
@@ -12302,6 +12358,31 @@
           "key": "css.properties.image-rendering.crisp-edges",
           "disposition": "authoring-surface",
           "surface": "css.properties.image-rendering"
+        }
+      ]
+    },
+    {
+      "id": "cross-document-view-transitions",
+      "branches": [
+        {
+          "key": "api.CSSViewTransitionRule",
+          "disposition": "authoring-surface",
+          "surface": "api.CSSViewTransitionRule"
+        },
+        {
+          "key": "api.CSSViewTransitionRule.navigation",
+          "disposition": "authoring-surface",
+          "surface": "api.CSSViewTransitionRule"
+        },
+        {
+          "key": "api.CSSViewTransitionRule.types",
+          "disposition": "authoring-surface",
+          "surface": "api.CSSViewTransitionRule"
+        },
+        {
+          "key": "css.at-rules.view-transition",
+          "disposition": "authoring-surface",
+          "surface": "css.at-rules.view-transition"
         }
       ]
     },
@@ -20428,11 +20509,6 @@
           "reason": "DOM association, document registry, browser collection, rendering, or animation execution; accompanying CSS syntax is audited separately."
         },
         {
-          "key": "api.MathMLElement.tabIndex",
-          "disposition": "dom-or-evaluation",
-          "reason": "DOM association, document registry, browser collection, rendering, or animation execution; accompanying CSS syntax is audited separately."
-        },
-        {
           "key": "css.properties.display.math",
           "disposition": "not-baseline"
         },
@@ -25005,11 +25081,6 @@
           "reason": "DOM association, document registry, browser collection, rendering, or animation execution; accompanying CSS syntax is audited separately."
         },
         {
-          "key": "api.SVGElement.tabIndex",
-          "disposition": "dom-or-evaluation",
-          "reason": "DOM association, document registry, browser collection, rendering, or animation execution; accompanying CSS syntax is audited separately."
-        },
-        {
           "key": "api.SVGElement.viewportElement",
           "disposition": "dom-or-evaluation",
           "reason": "DOM association, document registry, browser collection, rendering, or animation execution; accompanying CSS syntax is audited separately."
@@ -26103,31 +26174,6 @@
         },
         {
           "key": "api.SVGTextElement",
-          "disposition": "dom-or-evaluation",
-          "reason": "DOM association, document registry, browser collection, rendering, or animation execution; accompanying CSS syntax is audited separately."
-        },
-        {
-          "key": "api.SVGTextPathElement",
-          "disposition": "dom-or-evaluation",
-          "reason": "DOM association, document registry, browser collection, rendering, or animation execution; accompanying CSS syntax is audited separately."
-        },
-        {
-          "key": "api.SVGTextPathElement.href",
-          "disposition": "dom-or-evaluation",
-          "reason": "DOM association, document registry, browser collection, rendering, or animation execution; accompanying CSS syntax is audited separately."
-        },
-        {
-          "key": "api.SVGTextPathElement.method",
-          "disposition": "dom-or-evaluation",
-          "reason": "DOM association, document registry, browser collection, rendering, or animation execution; accompanying CSS syntax is audited separately."
-        },
-        {
-          "key": "api.SVGTextPathElement.spacing",
-          "disposition": "dom-or-evaluation",
-          "reason": "DOM association, document registry, browser collection, rendering, or animation execution; accompanying CSS syntax is audited separately."
-        },
-        {
-          "key": "api.SVGTextPathElement.startOffset",
           "disposition": "dom-or-evaluation",
           "reason": "DOM association, document registry, browser collection, rendering, or animation execution; accompanying CSS syntax is audited separately."
         },
@@ -27459,47 +27505,12 @@
           "reason": "DOM association, document registry, browser collection, rendering, or animation execution; accompanying CSS syntax is audited separately."
         },
         {
-          "key": "svg.elements.textPath",
-          "disposition": "dom-or-evaluation",
-          "reason": "DOM association, document registry, browser collection, rendering, or animation execution; accompanying CSS syntax is audited separately."
-        },
-        {
-          "key": "svg.elements.textPath.fill",
-          "disposition": "dom-or-evaluation",
-          "reason": "DOM association, document registry, browser collection, rendering, or animation execution; accompanying CSS syntax is audited separately."
-        },
-        {
-          "key": "svg.elements.textPath.href",
-          "disposition": "dom-or-evaluation",
-          "reason": "DOM association, document registry, browser collection, rendering, or animation execution; accompanying CSS syntax is audited separately."
-        },
-        {
           "key": "svg.elements.textPath.path",
           "disposition": "not-baseline"
         },
         {
           "key": "svg.elements.textPath.side",
           "disposition": "not-baseline"
-        },
-        {
-          "key": "svg.elements.textPath.spacing",
-          "disposition": "dom-or-evaluation",
-          "reason": "DOM association, document registry, browser collection, rendering, or animation execution; accompanying CSS syntax is audited separately."
-        },
-        {
-          "key": "svg.elements.textPath.startOffset",
-          "disposition": "dom-or-evaluation",
-          "reason": "DOM association, document registry, browser collection, rendering, or animation execution; accompanying CSS syntax is audited separately."
-        },
-        {
-          "key": "svg.elements.textPath.systemLanguage",
-          "disposition": "dom-or-evaluation",
-          "reason": "DOM association, document registry, browser collection, rendering, or animation execution; accompanying CSS syntax is audited separately."
-        },
-        {
-          "key": "svg.elements.textPath.textLength",
-          "disposition": "dom-or-evaluation",
-          "reason": "DOM association, document registry, browser collection, rendering, or animation execution; accompanying CSS syntax is audited separately."
         },
         {
           "key": "svg.elements.title",
@@ -27802,11 +27813,6 @@
         },
         {
           "key": "svg.global_attributes.style",
-          "disposition": "dom-or-evaluation",
-          "reason": "DOM association, document registry, browser collection, rendering, or animation execution; accompanying CSS syntax is audited separately."
-        },
-        {
-          "key": "svg.global_attributes.tabindex",
           "disposition": "dom-or-evaluation",
           "reason": "DOM association, document registry, browser collection, rendering, or animation execution; accompanying CSS syntax is audited separately."
         },
@@ -29046,11 +29052,6 @@
           "reason": "DOM association, document registry, browser collection, rendering, or animation execution; accompanying CSS syntax is audited separately."
         },
         {
-          "key": "svg.elements.feConvolveMatrix.kernelUnitLength",
-          "disposition": "dom-or-evaluation",
-          "reason": "DOM association, document registry, browser collection, rendering, or animation execution; accompanying CSS syntax is audited separately."
-        },
-        {
           "key": "svg.elements.feConvolveMatrix.order",
           "disposition": "dom-or-evaluation",
           "reason": "DOM association, document registry, browser collection, rendering, or animation execution; accompanying CSS syntax is audited separately."
@@ -29082,11 +29083,6 @@
         },
         {
           "key": "svg.elements.feDiffuseLighting.in",
-          "disposition": "dom-or-evaluation",
-          "reason": "DOM association, document registry, browser collection, rendering, or animation execution; accompanying CSS syntax is audited separately."
-        },
-        {
-          "key": "svg.elements.feDiffuseLighting.kernelUnitLength",
           "disposition": "dom-or-evaluation",
           "reason": "DOM association, document registry, browser collection, rendering, or animation execution; accompanying CSS syntax is audited separately."
         },
@@ -30043,23 +30039,28 @@
         },
         {
           "key": "css.types.text-edge",
-          "disposition": "not-baseline"
+          "disposition": "authoring-surface",
+          "surface": "css.types.text-edge"
         },
         {
           "key": "css.types.text-edge.alphabetic",
-          "disposition": "not-baseline"
+          "disposition": "authoring-surface",
+          "surface": "css.types.text-edge"
         },
         {
           "key": "css.types.text-edge.cap",
-          "disposition": "not-baseline"
+          "disposition": "authoring-surface",
+          "surface": "css.types.text-edge"
         },
         {
           "key": "css.types.text-edge.ex",
-          "disposition": "not-baseline"
+          "disposition": "authoring-surface",
+          "surface": "css.types.text-edge"
         },
         {
           "key": "css.types.text-edge.text",
-          "disposition": "not-baseline"
+          "disposition": "authoring-surface",
+          "surface": "css.types.text-edge"
         }
       ]
     },
@@ -31470,31 +31471,38 @@
         },
         {
           "key": "api.PageRevealEvent",
-          "disposition": "not-baseline"
+          "disposition": "dom-or-evaluation",
+          "reason": "DOM association, document registry, browser collection, rendering, or animation execution; accompanying CSS syntax is audited separately."
         },
         {
           "key": "api.PageRevealEvent.PageRevealEvent",
-          "disposition": "not-baseline"
+          "disposition": "dom-or-evaluation",
+          "reason": "DOM association, document registry, browser collection, rendering, or animation execution; accompanying CSS syntax is audited separately."
         },
         {
           "key": "api.PageRevealEvent.viewTransition",
-          "disposition": "not-baseline"
+          "disposition": "dom-or-evaluation",
+          "reason": "DOM association, document registry, browser collection, rendering, or animation execution; accompanying CSS syntax is audited separately."
         },
         {
           "key": "api.PageSwapEvent",
-          "disposition": "not-baseline"
+          "disposition": "dom-or-evaluation",
+          "reason": "DOM association, document registry, browser collection, rendering, or animation execution; accompanying CSS syntax is audited separately."
         },
         {
           "key": "api.PageSwapEvent.PageSwapEvent",
-          "disposition": "not-baseline"
+          "disposition": "dom-or-evaluation",
+          "reason": "DOM association, document registry, browser collection, rendering, or animation execution; accompanying CSS syntax is audited separately."
         },
         {
           "key": "api.PageSwapEvent.activation",
-          "disposition": "not-baseline"
+          "disposition": "dom-or-evaluation",
+          "reason": "DOM association, document registry, browser collection, rendering, or animation execution; accompanying CSS syntax is audited separately."
         },
         {
           "key": "api.PageSwapEvent.viewTransition",
-          "disposition": "not-baseline"
+          "disposition": "dom-or-evaluation",
+          "reason": "DOM association, document registry, browser collection, rendering, or animation execution; accompanying CSS syntax is audited separately."
         },
         {
           "key": "api.ViewTransition",
@@ -31523,7 +31531,8 @@
         },
         {
           "key": "api.Window.pagereveal_event",
-          "disposition": "not-baseline"
+          "disposition": "dom-or-evaluation",
+          "reason": "DOM association, document registry, browser collection, rendering, or animation execution; accompanying CSS syntax is audited separately."
         },
         {
           "key": "api.Window.pageswap_event",

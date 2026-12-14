@@ -4,6 +4,9 @@
   "baseline": {
     "browser": "chromium",
     "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.7922.34 Safari/537.36",
+    "chromiumOverrides": {
+      "position-visibility": "159.0.8154.6"
+    },
     "webrefVersion": "8.8.1",
     "webrefCssSha256": "5f468e93040d0250f5d546cd8a8e35fe4ea2a2d55c2b185a310f7032b612879e",
     "propertyManifestSha256": "6622a8e9731e13437f56221fac0def5e5c0fe75ceb190e7b5194ffb1e64983c1",
@@ -17,11 +20,11 @@
     "samples": 8273,
     "branches": 8790,
     "checks": 12046,
-    "accepted": 10165,
-    "rejected": 1881,
+    "accepted": 10175,
+    "rejected": 1871,
     "missingInvalidNeighborCount": 0,
-    "rejectedAtomicNoOpCount": 1881,
-    "invalidNeighborAtomicNoOpCount": 10165,
+    "rejectedAtomicNoOpCount": 1871,
+    "invalidNeighborAtomicNoOpCount": 10175,
     "missingProperties": [
       "-webkit-app-region",
       "-webkit-border-after",
@@ -161155,6 +161158,36 @@
     [
       "webref-profile.639f7d3fb54cb2bf",
       "position-visibility",
+      "webref-sample.08ac24257a2cefd7",
+      "anchor-valid anchor-visible",
+      "position-visibility: anchor-valid anchor-visible;",
+      [
+        [
+          "position-visibility",
+          "anchor-valid anchor-visible",
+          ""
+        ]
+      ],
+      "anchor-visible anchor-valid __sheetom_invalid__"
+    ],
+    [
+      "webref-profile.639f7d3fb54cb2bf",
+      "position-visibility",
+      "webref-sample.15475bceb9b3586b",
+      "anchor-visible no-overflow",
+      "position-visibility: anchor-visible no-overflow;",
+      [
+        [
+          "position-visibility",
+          "anchor-visible no-overflow",
+          ""
+        ]
+      ],
+      "no-overflow anchor-visible __sheetom_invalid__"
+    ],
+    [
+      "webref-profile.639f7d3fb54cb2bf",
+      "position-visibility",
       "webref-sample.312a780d23944ecb",
       "always",
       "position-visibility: always;",
@@ -161170,6 +161203,96 @@
     [
       "webref-profile.639f7d3fb54cb2bf",
       "position-visibility",
+      "webref-sample.62e2b70a0f7aa972",
+      "anchor-valid no-overflow",
+      "position-visibility: anchor-valid no-overflow;",
+      [
+        [
+          "position-visibility",
+          "anchor-valid no-overflow",
+          ""
+        ]
+      ],
+      "no-overflow anchor-valid __sheetom_invalid__"
+    ],
+    [
+      "webref-profile.639f7d3fb54cb2bf",
+      "position-visibility",
+      "webref-sample.676a307251eb2bd6",
+      "anchor-valid anchor-visible",
+      "position-visibility: anchor-valid anchor-visible;",
+      [
+        [
+          "position-visibility",
+          "anchor-valid anchor-visible",
+          ""
+        ]
+      ],
+      "anchor-valid anchor-visible __sheetom_invalid__"
+    ],
+    [
+      "webref-profile.639f7d3fb54cb2bf",
+      "position-visibility",
+      "webref-sample.77c9acf8a1a7dd4c",
+      "anchor-valid",
+      "position-visibility: anchor-valid;",
+      [
+        [
+          "position-visibility",
+          "anchor-valid",
+          ""
+        ]
+      ],
+      "anchor-valid __sheetom_invalid__"
+    ],
+    [
+      "webref-profile.639f7d3fb54cb2bf",
+      "position-visibility",
+      "webref-sample.7944f910dd004f44",
+      "anchor-valid anchor-visible no-overflow",
+      "position-visibility: anchor-valid anchor-visible no-overflow;",
+      [
+        [
+          "position-visibility",
+          "anchor-valid anchor-visible no-overflow",
+          ""
+        ]
+      ],
+      "no-overflow anchor-visible anchor-valid __sheetom_invalid__"
+    ],
+    [
+      "webref-profile.639f7d3fb54cb2bf",
+      "position-visibility",
+      "webref-sample.8dfd04b12c61cb6b",
+      "anchor-visible no-overflow",
+      "position-visibility: anchor-visible no-overflow;",
+      [
+        [
+          "position-visibility",
+          "anchor-visible no-overflow",
+          ""
+        ]
+      ],
+      "anchor-visible no-overflow __sheetom_invalid__"
+    ],
+    [
+      "webref-profile.639f7d3fb54cb2bf",
+      "position-visibility",
+      "webref-sample.93b16f9f7fd418c8",
+      "anchor-valid anchor-visible no-overflow",
+      "position-visibility: anchor-valid anchor-visible no-overflow;",
+      [
+        [
+          "position-visibility",
+          "anchor-valid anchor-visible no-overflow",
+          ""
+        ]
+      ],
+      "anchor-valid anchor-visible no-overflow __sheetom_invalid__"
+    ],
+    [
+      "webref-profile.639f7d3fb54cb2bf",
+      "position-visibility",
       "webref-sample.b7d93f594f42454c",
       "no-overflow",
       "position-visibility: no-overflow;",
@@ -161181,6 +161304,36 @@
         ]
       ],
       "no-overflow __sheetom_invalid__"
+    ],
+    [
+      "webref-profile.639f7d3fb54cb2bf",
+      "position-visibility",
+      "webref-sample.c15c5231fb696d48",
+      "anchor-visible",
+      "position-visibility: anchor-visible;",
+      [
+        [
+          "position-visibility",
+          "anchor-visible",
+          ""
+        ]
+      ],
+      "anchor-visible __sheetom_invalid__"
+    ],
+    [
+      "webref-profile.639f7d3fb54cb2bf",
+      "position-visibility",
+      "webref-sample.d846b430b0a5323d",
+      "anchor-valid no-overflow",
+      "position-visibility: anchor-valid no-overflow;",
+      [
+        [
+          "position-visibility",
+          "anchor-valid no-overflow",
+          ""
+        ]
+      ],
+      "anchor-valid no-overflow __sheetom_invalid__"
     ],
     [
       "webref-profile.63d43cc47580bcc2",

@@ -97,7 +97,8 @@ pub enum BrowserLonghandValue {
     StringOrKeyword(StringOrKeywordValue),
     KeywordOrDashedIdent(KeywordOrDashedIdentValue),
     PositionVisibility {
-        anchors_visible: bool,
+        anchor_valid: bool,
+        anchor_visible: Option<&'static str>,
         no_overflow: bool,
     },
     CounterList(Option<Vec<CounterEntry>>),
@@ -647,12 +648,16 @@ impl BrowserLonghandValue {
                 serialize_typed(name)
             }
             BrowserLonghandValue::PositionVisibility {
-                anchors_visible,
+                anchor_valid,
+                anchor_visible,
                 no_overflow,
             } => {
-                let mut values = Vec::with_capacity(2);
-                if *anchors_visible {
-                    values.push("anchors-visible");
+                let mut values = Vec::with_capacity(3);
+                if *anchor_valid {
+                    values.push("anchor-valid");
+                }
+                if let Some(visible) = anchor_visible {
+                    values.push(*visible);
                 }
                 if *no_overflow {
                     values.push("no-overflow");
@@ -2251,17 +2256,26 @@ fn parse_position_visibility(source: &str) -> Result<BrowserLonghandValue, Engin
             .try_parse(|input| input.expect_ident_matching("always"))
             .is_ok()
         {
-            return Ok(BrowserLonghandValue::PositionVisibility {
-                anchors_visible: false,
-                no_overflow: false,
-            });
+            return Ok(BrowserLonghandValue::Keyword("always"));
         }
-        let mut anchors_visible = false;
+        let mut anchor_valid = false;
+        let mut anchor_visible = None;
         let mut no_overflow = false;
-        while !input.is_exhausted() {
-            let keyword = parse_one_keyword(input, &["anchors-visible", "no-overflow"])?;
+        loop {
+            let keyword = parse_one_keyword(
+                input,
+                &[
+                    "anchor-valid",
+                    "anchor-visible",
+                    "anchors-visible",
+                    "no-overflow",
+                ],
+            )?;
             match keyword {
-                "anchors-visible" if !anchors_visible => anchors_visible = true,
+                "anchor-valid" if !anchor_valid => anchor_valid = true,
+                "anchor-visible" | "anchors-visible" if anchor_visible.is_none() => {
+                    anchor_visible = Some(keyword)
+                }
                 "no-overflow" if !no_overflow => no_overflow = true,
                 _ => {
                     return Err(
@@ -2269,12 +2283,13 @@ fn parse_position_visibility(source: &str) -> Result<BrowserLonghandValue, Engin
                     )
                 }
             }
-        }
-        if !anchors_visible && !no_overflow {
-            return Err(input.new_custom_error(lightningcss::error::ParserError::InvalidValue));
+            if input.is_exhausted() {
+                break;
+            }
         }
         Ok(BrowserLonghandValue::PositionVisibility {
-            anchors_visible,
+            anchor_valid,
+            anchor_visible,
             no_overflow,
         })
     })
@@ -4146,6 +4161,11 @@ mod tests {
             ("position-anchor", "--anchor", "--anchor"),
             (
                 "position-visibility",
+                "no-overflow anchor-visible anchor-valid",
+                "anchor-valid anchor-visible no-overflow",
+            ),
+            (
+                "position-visibility",
                 "no-overflow anchors-visible",
                 "anchors-visible no-overflow",
             ),
@@ -4176,6 +4196,8 @@ mod tests {
             ("view-transition-scope", "--a"),
             ("position-anchor", "--a, --b"),
             ("position-visibility", "always no-overflow"),
+            ("position-visibility", "anchor-valid anchor-valid"),
+            ("position-visibility", "anchors-visible anchor-visible"),
             ("counter-increment", "reversed(chapter)"),
             ("counter-reset", "chapter 1.5"),
             ("counter-set", "none chapter"),

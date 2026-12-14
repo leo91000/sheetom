@@ -11,10 +11,16 @@
     "baseline": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["browser", "userAgent", "webrefVersion", "webrefCssSha256", "propertyManifestSha256", "semanticTerminalsSha256", "generator"],
+      "required": ["browser", "userAgent", "chromiumOverrides", "webrefVersion", "webrefCssSha256", "propertyManifestSha256", "semanticTerminalsSha256", "generator"],
       "properties": {
         "browser": { "const": "chromium" },
         "userAgent": { "type": "string", "minLength": 1 },
+        "chromiumOverrides": {
+          "type": "object",
+          "required": ["position-visibility"],
+          "additionalProperties": false,
+          "properties": { "position-visibility": { "const": "159.0.8154.6" } }
+        },
         "webrefVersion": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
         "webrefCssSha256": { "$ref": "#/$defs/sha256" },
         "propertyManifestSha256": { "$ref": "#/$defs/sha256" },

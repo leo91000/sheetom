@@ -89,8 +89,15 @@ impl<'i> cssparser::DeclarationParser<'i> for ViewTransitionDeclarationParser {
       },
       "types" => {
         // https://drafts.csswg.org/css-view-transitions-2/#types-cross-doc
-        if let Ok(types) = NoneOrCustomIdentList::parse(input) {
-          return Ok(ViewTransitionProperty::Types(types));
+        if input.try_parse(|input| input.expect_ident_matching("none")).is_ok() {
+          return Ok(ViewTransitionProperty::Types(NoneOrCustomIdentList::None));
+        }
+        if let Ok(NoneOrCustomIdentList::Idents(names)) = NoneOrCustomIdentList::parse(input) {
+          if !names.is_empty() && names.iter().all(|name| {
+            !name.0.eq_ignore_ascii_case("none") && !name.0.starts_with("-ua-")
+          }) {
+            return Ok(ViewTransitionProperty::Types(NoneOrCustomIdentList::Idents(names)));
+          }
         }
       },
       _ => return Err(input.new_custom_error(ParserError::InvalidDeclaration))
@@ -193,5 +200,28 @@ impl<'i> ToCss for ViewTransitionProperty<'i> {
         custom.value.to_css(dest, true)
       }
     }
+  }
+}
+
+#[test]
+fn view_transition_types_reject_invalid_lists() {
+  for (source, expected) in [
+    ("NONE", Some("none")),
+    ("slide fade", Some("slide fade")),
+    ("", None),
+    ("slide NoNe", None),
+    ("slide -ua-reserved", None),
+  ] {
+    let mut input = ParserInput::new(source);
+    let mut parser = Parser::new(&mut input);
+    let state = parser.state();
+    let result = parser.parse_entirely(|input| {
+      ViewTransitionDeclarationParser.parse_value("types".into(), input, &state)
+    });
+    let actual = match result {
+      Ok(ViewTransitionProperty::Types(types)) => Some(types.to_css_string(Default::default()).unwrap()),
+      _ => None,
+    };
+    assert_eq!(actual.as_deref(), expected, "{source}");
   }
 }

@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "cutoff": "2026-11-30",
+  "cutoff": "2026-12-14",
   "source": {
     "package": "web-features",
-    "version": "3.48.0",
-    "revision": "b8cb4bc7b06b6aa59811435bfdf72f9f19b6ddae",
-    "url": "https://registry.npmjs.org/web-features/-/web-features-3.48.0.tgz",
-    "dataSha256": "ccfca2877781df5caf625bff530195ff64f34d67ed52c3ec122da68d501590b3"
+    "version": "3.50.0",
+    "revision": "c9491cf6789188dcf4432a77a8d8503cf88b0a23",
+    "url": "https://registry.npmjs.org/web-features/-/web-features-3.50.0.tgz",
+    "dataSha256": "30a225ca5c16869da09aacee590dbb322c50c75b4d0243e8572a7023254dc265"
   },
   "experimental": {
     "features": [
@@ -17,10 +17,10 @@
     "mixinDraftSha256": "4967c197dfd1b86cb321b835ebcdb2577974bc80d7097294294cd75a8249a76c"
   },
   "summary": {
-    "featureFamilies": 338,
-    "uniqueCompatibilityKeys": 4721,
-    "eligibleKeyRecords": 4237,
-    "deferredKeyRecords": 484
+    "featureFamilies": 340,
+    "uniqueCompatibilityKeys": 4709,
+    "eligibleKeyRecords": 4240,
+    "deferredKeyRecords": 469
   },
   "features": [
     {
@@ -337,7 +337,7 @@
     {
       "id": "anchor-positioning",
       "name": "Anchor positioning",
-      "baselineLowDate": null,
+      "baselineLowDate": "2026-12-08",
       "specifications": [
         "https://drafts.csswg.org/css-anchor-position-1/#anchoring"
       ],
@@ -2521,17 +2521,17 @@
         },
         {
           "key": "css.properties.position-visibility.anchor-valid",
-          "baseline": false,
-          "baselineLowDate": null,
-          "eligible": false,
-          "eligibility": "not-baseline"
+          "baseline": "low",
+          "baselineLowDate": "2026-12-08",
+          "eligible": true,
+          "eligibility": "within-cutoff"
         },
         {
           "key": "css.properties.position-visibility.anchor-visible",
-          "baseline": false,
-          "baselineLowDate": null,
-          "eligible": false,
-          "eligibility": "not-baseline"
+          "baseline": "low",
+          "baselineLowDate": "2026-12-08",
+          "eligible": true,
+          "eligibility": "within-cutoff"
         },
         {
           "key": "css.properties.position-visibility.no-overflow",
@@ -3881,6 +3881,23 @@
           "key": "css.properties.background.background-clip",
           "baseline": "high",
           "baselineLowDate": "2015-07-29",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        }
+      ]
+    },
+    {
+      "id": "background-clip-border-area",
+      "name": "background-clip: border-area",
+      "baselineLowDate": "2026-12-08",
+      "specifications": [
+        "https://drafts.csswg.org/css-backgrounds-4/#background-clip"
+      ],
+      "branches": [
+        {
+          "key": "css.properties.background-clip.border-area",
+          "baseline": "low",
+          "baselineLowDate": "2026-12-08",
           "eligible": true,
           "eligibility": "within-cutoff"
         }
@@ -7468,6 +7485,44 @@
           "key": "css.properties.image-rendering.crisp-edges",
           "baseline": "low",
           "baselineLowDate": "2026-05-07",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        }
+      ]
+    },
+    {
+      "id": "cross-document-view-transitions",
+      "name": "Cross-document view transitions",
+      "baselineLowDate": "2026-12-08",
+      "specifications": [
+        "https://drafts.csswg.org/css-view-transitions-2/#cross-doc-opt-in"
+      ],
+      "branches": [
+        {
+          "key": "api.CSSViewTransitionRule",
+          "baseline": "low",
+          "baselineLowDate": "2026-12-08",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSViewTransitionRule.navigation",
+          "baseline": "low",
+          "baselineLowDate": "2026-12-08",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "api.CSSViewTransitionRule.types",
+          "baseline": "low",
+          "baselineLowDate": "2026-12-08",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "css.at-rules.view-transition",
+          "baseline": "low",
+          "baselineLowDate": "2026-12-08",
           "eligible": true,
           "eligibility": "within-cutoff"
         }
@@ -19459,13 +19514,6 @@
           "eligibility": "within-cutoff"
         },
         {
-          "key": "api.MathMLElement.tabIndex",
-          "baseline": "high",
-          "baselineLowDate": "2023-01-12",
-          "eligible": true,
-          "eligibility": "within-cutoff"
-        },
-        {
           "key": "css.properties.display.math",
           "baseline": false,
           "baselineLowDate": null,
@@ -26296,13 +26344,6 @@
           "eligibility": "within-cutoff"
         },
         {
-          "key": "api.SVGElement.tabIndex",
-          "baseline": "high",
-          "baselineLowDate": "2018-04-30",
-          "eligible": true,
-          "eligibility": "within-cutoff"
-        },
-        {
           "key": "api.SVGElement.viewportElement",
           "baseline": "high",
           "baselineLowDate": "2015-07-29",
@@ -27844,41 +27885,6 @@
         },
         {
           "key": "api.SVGTextElement",
-          "baseline": "high",
-          "baselineLowDate": "2015-07-29",
-          "eligible": true,
-          "eligibility": "within-cutoff"
-        },
-        {
-          "key": "api.SVGTextPathElement",
-          "baseline": "high",
-          "baselineLowDate": "2015-07-29",
-          "eligible": true,
-          "eligibility": "within-cutoff"
-        },
-        {
-          "key": "api.SVGTextPathElement.href",
-          "baseline": "high",
-          "baselineLowDate": "2015-07-29",
-          "eligible": true,
-          "eligibility": "within-cutoff"
-        },
-        {
-          "key": "api.SVGTextPathElement.method",
-          "baseline": "high",
-          "baselineLowDate": "2015-07-29",
-          "eligible": true,
-          "eligibility": "within-cutoff"
-        },
-        {
-          "key": "api.SVGTextPathElement.spacing",
-          "baseline": "high",
-          "baselineLowDate": "2015-07-29",
-          "eligible": true,
-          "eligibility": "within-cutoff"
-        },
-        {
-          "key": "api.SVGTextPathElement.startOffset",
           "baseline": "high",
           "baselineLowDate": "2015-07-29",
           "eligible": true,
@@ -29817,27 +29823,6 @@
           "eligibility": "within-cutoff"
         },
         {
-          "key": "svg.elements.textPath",
-          "baseline": "high",
-          "baselineLowDate": "2015-07-29",
-          "eligible": true,
-          "eligibility": "within-cutoff"
-        },
-        {
-          "key": "svg.elements.textPath.fill",
-          "baseline": "high",
-          "baselineLowDate": "2020-01-15",
-          "eligible": true,
-          "eligibility": "within-cutoff"
-        },
-        {
-          "key": "svg.elements.textPath.href",
-          "baseline": "high",
-          "baselineLowDate": "2019-03-25",
-          "eligible": true,
-          "eligibility": "within-cutoff"
-        },
-        {
           "key": "svg.elements.textPath.path",
           "baseline": false,
           "baselineLowDate": null,
@@ -29850,34 +29835,6 @@
           "baselineLowDate": null,
           "eligible": false,
           "eligibility": "not-baseline"
-        },
-        {
-          "key": "svg.elements.textPath.spacing",
-          "baseline": "high",
-          "baselineLowDate": "2020-01-15",
-          "eligible": true,
-          "eligibility": "within-cutoff"
-        },
-        {
-          "key": "svg.elements.textPath.startOffset",
-          "baseline": "high",
-          "baselineLowDate": "2015-07-29",
-          "eligible": true,
-          "eligibility": "within-cutoff"
-        },
-        {
-          "key": "svg.elements.textPath.systemLanguage",
-          "baseline": "high",
-          "baselineLowDate": "2015-07-29",
-          "eligible": true,
-          "eligibility": "within-cutoff"
-        },
-        {
-          "key": "svg.elements.textPath.textLength",
-          "baseline": "high",
-          "baselineLowDate": "2015-07-29",
-          "eligible": true,
-          "eligibility": "within-cutoff"
         },
         {
           "key": "svg.elements.title",
@@ -30338,13 +30295,6 @@
           "key": "svg.global_attributes.style",
           "baseline": "high",
           "baselineLowDate": "2015-07-29",
-          "eligible": true,
-          "eligibility": "within-cutoff"
-        },
-        {
-          "key": "svg.global_attributes.tabindex",
-          "baseline": "high",
-          "baselineLowDate": "2017-01-24",
           "eligible": true,
           "eligibility": "within-cutoff"
         },
@@ -32095,13 +32045,6 @@
           "eligibility": "within-cutoff"
         },
         {
-          "key": "svg.elements.feConvolveMatrix.kernelUnitLength",
-          "baseline": "high",
-          "baselineLowDate": "2020-01-15",
-          "eligible": true,
-          "eligibility": "within-cutoff"
-        },
-        {
           "key": "svg.elements.feConvolveMatrix.order",
           "baseline": "high",
           "baselineLowDate": "2020-01-15",
@@ -32147,13 +32090,6 @@
           "key": "svg.elements.feDiffuseLighting.in",
           "baseline": "high",
           "baselineLowDate": "2015-07-29",
-          "eligible": true,
-          "eligibility": "within-cutoff"
-        },
-        {
-          "key": "svg.elements.feDiffuseLighting.kernelUnitLength",
-          "baseline": "high",
-          "baselineLowDate": "2020-01-15",
           "eligible": true,
           "eligibility": "within-cutoff"
         },
@@ -33474,7 +33410,7 @@
     {
       "id": "text-box",
       "name": "text-box",
-      "baselineLowDate": null,
+      "baselineLowDate": "2026-08-18",
       "specifications": [
         "https://drafts.csswg.org/css-inline-3/#leading-trim"
       ],
@@ -33544,38 +33480,38 @@
         },
         {
           "key": "css.types.text-edge",
-          "baseline": false,
-          "baselineLowDate": null,
-          "eligible": false,
-          "eligibility": "not-baseline"
+          "baseline": "low",
+          "baselineLowDate": "2026-08-18",
+          "eligible": true,
+          "eligibility": "within-cutoff"
         },
         {
           "key": "css.types.text-edge.alphabetic",
-          "baseline": false,
-          "baselineLowDate": null,
-          "eligible": false,
-          "eligibility": "not-baseline"
+          "baseline": "low",
+          "baselineLowDate": "2026-08-18",
+          "eligible": true,
+          "eligibility": "within-cutoff"
         },
         {
           "key": "css.types.text-edge.cap",
-          "baseline": false,
-          "baselineLowDate": null,
-          "eligible": false,
-          "eligibility": "not-baseline"
+          "baseline": "low",
+          "baselineLowDate": "2026-08-18",
+          "eligible": true,
+          "eligibility": "within-cutoff"
         },
         {
           "key": "css.types.text-edge.ex",
-          "baseline": false,
-          "baselineLowDate": null,
-          "eligible": false,
-          "eligibility": "not-baseline"
+          "baseline": "low",
+          "baselineLowDate": "2026-08-18",
+          "eligible": true,
+          "eligibility": "within-cutoff"
         },
         {
           "key": "css.types.text-edge.text",
-          "baseline": false,
-          "baselineLowDate": null,
-          "eligible": false,
-          "eligibility": "not-baseline"
+          "baseline": "low",
+          "baselineLowDate": "2026-08-18",
+          "eligible": true,
+          "eligibility": "within-cutoff"
         }
       ]
     },
@@ -35672,52 +35608,52 @@
         },
         {
           "key": "api.PageRevealEvent",
-          "baseline": false,
-          "baselineLowDate": null,
-          "eligible": false,
-          "eligibility": "not-baseline"
+          "baseline": "low",
+          "baselineLowDate": "2026-12-08",
+          "eligible": true,
+          "eligibility": "within-cutoff"
         },
         {
           "key": "api.PageRevealEvent.PageRevealEvent",
-          "baseline": false,
-          "baselineLowDate": null,
-          "eligible": false,
-          "eligibility": "not-baseline"
+          "baseline": "low",
+          "baselineLowDate": "2026-12-08",
+          "eligible": true,
+          "eligibility": "within-cutoff"
         },
         {
           "key": "api.PageRevealEvent.viewTransition",
-          "baseline": false,
-          "baselineLowDate": null,
-          "eligible": false,
-          "eligibility": "not-baseline"
+          "baseline": "low",
+          "baselineLowDate": "2026-12-08",
+          "eligible": true,
+          "eligibility": "within-cutoff"
         },
         {
           "key": "api.PageSwapEvent",
-          "baseline": false,
-          "baselineLowDate": null,
-          "eligible": false,
-          "eligibility": "not-baseline"
+          "baseline": "low",
+          "baselineLowDate": "2026-12-08",
+          "eligible": true,
+          "eligibility": "within-cutoff"
         },
         {
           "key": "api.PageSwapEvent.PageSwapEvent",
-          "baseline": false,
-          "baselineLowDate": null,
-          "eligible": false,
-          "eligibility": "not-baseline"
+          "baseline": "low",
+          "baselineLowDate": "2026-12-08",
+          "eligible": true,
+          "eligibility": "within-cutoff"
         },
         {
           "key": "api.PageSwapEvent.activation",
-          "baseline": false,
-          "baselineLowDate": null,
-          "eligible": false,
-          "eligibility": "not-baseline"
+          "baseline": "low",
+          "baselineLowDate": "2026-12-08",
+          "eligible": true,
+          "eligibility": "within-cutoff"
         },
         {
           "key": "api.PageSwapEvent.viewTransition",
-          "baseline": false,
-          "baselineLowDate": null,
-          "eligible": false,
-          "eligibility": "not-baseline"
+          "baseline": "low",
+          "baselineLowDate": "2026-12-08",
+          "eligible": true,
+          "eligibility": "within-cutoff"
         },
         {
           "key": "api.ViewTransition",
@@ -35756,10 +35692,10 @@
         },
         {
           "key": "api.Window.pagereveal_event",
-          "baseline": false,
-          "baselineLowDate": null,
-          "eligible": false,
-          "eligibility": "not-baseline"
+          "baseline": "low",
+          "baselineLowDate": "2026-12-08",
+          "eligible": true,
+          "eligibility": "within-cutoff"
         },
         {
           "key": "api.Window.pageswap_event",
