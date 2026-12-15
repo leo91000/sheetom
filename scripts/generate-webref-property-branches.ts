@@ -247,7 +247,7 @@ if (index < 0 || profiles[index].properties.length !== 1) {
 }
 const browser = await chromium.launch();
 const consumer = await consumerChromium.launch();
-const positionVisibilityVersion = "159.0.8154.6";
+const positionVisibilityVersion = "160.0.8195.19";
 let browserResult;
 try {
   if (consumer.version() !== positionVisibilityVersion) {

@@ -5,10 +5,10 @@
     "browser": "chromium",
     "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.7922.34 Safari/537.36",
     "chromiumOverrides": {
-      "position-visibility": "159.0.8154.6"
+      "position-visibility": "160.0.8195.19"
     },
-    "webrefVersion": "8.8.1",
-    "webrefCssSha256": "5f468e93040d0250f5d546cd8a8e35fe4ea2a2d55c2b185a310f7032b612879e",
+    "webrefVersion": "8.8.3",
+    "webrefCssSha256": "42ffe86826816836d76cc58ab41c7a027a01909692497b4bd1bbfa2142cf0787",
     "propertyManifestSha256": "6622a8e9731e13437f56221fac0def5e5c0fe75ceb190e7b5194ffb1e64983c1",
     "semanticTerminalsSha256": "8870f9090560422c21ea2cd287bd651ab242679cb6c31a21d6f58fc76386721b",
     "generator": "webref-value-definition-sampler@1"
@@ -17,13 +17,13 @@
     "manifestedProperties": 711,
     "webrefProperties": 667,
     "profiles": 371,
-    "samples": 8273,
-    "branches": 8790,
-    "checks": 12046,
+    "samples": 8275,
+    "branches": 8792,
+    "checks": 12048,
     "accepted": 10175,
-    "rejected": 1871,
+    "rejected": 1873,
     "missingInvalidNeighborCount": 0,
-    "rejectedAtomicNoOpCount": 1871,
+    "rejectedAtomicNoOpCount": 1873,
     "invalidNeighborAtomicNoOpCount": 10175,
     "missingProperties": [
       "-webkit-app-region",
@@ -19670,6 +19670,164 @@
       ]
     },
     {
+      "id": "webref-profile.3edba892f806d18b",
+      "syntax": "none | [ weight || [ style | oblique-only ] || small-caps || position ]",
+      "href": "https://drafts.csswg.org/css-fonts-4/#propdef-font-synthesis",
+      "representativeProperty": "font-synthesis",
+      "properties": [
+        "font-synthesis"
+      ],
+      "samples": [
+        {
+          "id": "webref-sample.053537a4fb2d1597",
+          "input": "weight style",
+          "branches": [
+            "webref-profile.3edba892f806d18b/term:1/subset:0,1"
+          ]
+        },
+        {
+          "id": "webref-sample.183c836917d847a1",
+          "input": "style weight",
+          "branches": [
+            "webref-profile.3edba892f806d18b/term:1/subset:1,0"
+          ]
+        },
+        {
+          "id": "webref-sample.20554eaccef90137",
+          "input": "position small-caps style weight",
+          "branches": [
+            "webref-profile.3edba892f806d18b/term:1/all/combination:2"
+          ]
+        },
+        {
+          "id": "webref-sample.29f75fcd7220046b",
+          "input": "small-caps weight",
+          "branches": [
+            "webref-profile.3edba892f806d18b/term:1/subset:2,0"
+          ]
+        },
+        {
+          "id": "webref-sample.37d3a308f736264a",
+          "input": "weight style small-caps position",
+          "branches": [
+            "webref-profile.3edba892f806d18b/term:1/all/combination:0"
+          ]
+        },
+        {
+          "id": "webref-sample.6192f4d9d6a74cd7",
+          "input": "position weight",
+          "branches": [
+            "webref-profile.3edba892f806d18b/term:1/subset:3,0"
+          ]
+        },
+        {
+          "id": "webref-sample.651d169af984a2ce",
+          "input": "small-caps style",
+          "branches": [
+            "webref-profile.3edba892f806d18b/term:1/subset:2,1"
+          ]
+        },
+        {
+          "id": "webref-sample.65c77c68c62819bd",
+          "input": "weight small-caps",
+          "branches": [
+            "webref-profile.3edba892f806d18b/term:1/subset:0,2"
+          ]
+        },
+        {
+          "id": "webref-sample.6b8cf5059d2d7f11",
+          "input": "small-caps position",
+          "branches": [
+            "webref-profile.3edba892f806d18b/term:1/subset:2,3"
+          ]
+        },
+        {
+          "id": "webref-sample.6bbf9c51242402ac",
+          "input": "weight oblique-only small-caps position",
+          "branches": [
+            "webref-profile.3edba892f806d18b/term:1/all/combination:1"
+          ]
+        },
+        {
+          "id": "webref-sample.6f9778217d063856",
+          "input": "style position",
+          "branches": [
+            "webref-profile.3edba892f806d18b/term:1/subset:1,3"
+          ]
+        },
+        {
+          "id": "webref-sample.71b258a42649e2b8",
+          "input": "oblique-only",
+          "branches": [
+            "webref-profile.3edba892f806d18b/term:1/subset:1/value:1"
+          ]
+        },
+        {
+          "id": "webref-sample.8139829b52a77a7b",
+          "input": "position small-caps",
+          "branches": [
+            "webref-profile.3edba892f806d18b/term:1/subset:3,2"
+          ]
+        },
+        {
+          "id": "webref-sample.861327f9ef6e3996",
+          "input": "small-caps",
+          "branches": [
+            "webref-profile.3edba892f806d18b/term:1/subset:2/value:0"
+          ]
+        },
+        {
+          "id": "webref-sample.9b2dbc7c7207c8f4",
+          "input": "weight",
+          "branches": [
+            "webref-profile.3edba892f806d18b/term:1/subset:0/value:0"
+          ]
+        },
+        {
+          "id": "webref-sample.ae3bb3b7ed8aa3eb",
+          "input": "weight position",
+          "branches": [
+            "webref-profile.3edba892f806d18b/term:1/subset:0,3"
+          ]
+        },
+        {
+          "id": "webref-sample.c7d72cc9caa9c93f",
+          "input": "style small-caps",
+          "branches": [
+            "webref-profile.3edba892f806d18b/term:1/subset:1,2"
+          ]
+        },
+        {
+          "id": "webref-sample.e4fabf9eb1635338",
+          "input": "style",
+          "branches": [
+            "webref-profile.3edba892f806d18b/term:1/subset:1/value:0"
+          ]
+        },
+        {
+          "id": "webref-sample.ee8cbbb369937ba0",
+          "input": "position",
+          "branches": [
+            "webref-profile.3edba892f806d18b/term:1/subset:3/value:0"
+          ]
+        },
+        {
+          "id": "webref-sample.f4f9f20ee3ed02c7",
+          "input": "none",
+          "branches": [
+            "webref-profile.3edba892f806d18b/term:0/keyword:none"
+          ]
+        },
+        {
+          "id": "webref-sample.fc565d9571364c3b",
+          "input": "position style",
+          "branches": [
+            "webref-profile.3edba892f806d18b/term:1/subset:3,1"
+          ]
+        }
+      ]
+    },
+    {
       "id": "webref-profile.3eeaeccc1406acbe",
       "syntax": "auto | sRGB | linearRGB | <color-interpolation-method>",
       "href": "https://w3c.github.io/svgwg/svg2-draft/painting.html#ColorInterpolationProperty",
@@ -38074,150 +38232,6 @@
           "input": "xywh(1px 1px 1px 1px round 1px / calc(1px + 5%))",
           "branches": [
             "webref-profile.a07bbc34d02d0830/term:1/type:basic-shape-rect/term:2/type:xywh()/combination:10"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "webref-profile.a08df3674b5d3c6f",
-      "syntax": "none | [ weight || style || small-caps || position]",
-      "href": "https://drafts.csswg.org/css-fonts-4/#propdef-font-synthesis",
-      "representativeProperty": "font-synthesis",
-      "properties": [
-        "font-synthesis"
-      ],
-      "samples": [
-        {
-          "id": "webref-sample.0183087ca816f522",
-          "input": "position weight",
-          "branches": [
-            "webref-profile.a08df3674b5d3c6f/term:1/subset:3,0"
-          ]
-        },
-        {
-          "id": "webref-sample.143e6cce651f2b41",
-          "input": "weight style",
-          "branches": [
-            "webref-profile.a08df3674b5d3c6f/term:1/subset:0,1"
-          ]
-        },
-        {
-          "id": "webref-sample.1ac09cc74ffcc2d8",
-          "input": "weight style small-caps position",
-          "branches": [
-            "webref-profile.a08df3674b5d3c6f/term:1/all/combination:0"
-          ]
-        },
-        {
-          "id": "webref-sample.24ff5d66c761d1f0",
-          "input": "position style",
-          "branches": [
-            "webref-profile.a08df3674b5d3c6f/term:1/subset:3,1"
-          ]
-        },
-        {
-          "id": "webref-sample.2797edc8050ee1af",
-          "input": "style position",
-          "branches": [
-            "webref-profile.a08df3674b5d3c6f/term:1/subset:1,3"
-          ]
-        },
-        {
-          "id": "webref-sample.34119cce5f1bd5ae",
-          "input": "small-caps weight",
-          "branches": [
-            "webref-profile.a08df3674b5d3c6f/term:1/subset:2,0"
-          ]
-        },
-        {
-          "id": "webref-sample.4b4d9c4b2fb94c26",
-          "input": "position",
-          "branches": [
-            "webref-profile.a08df3674b5d3c6f/term:1/subset:3/value:0"
-          ]
-        },
-        {
-          "id": "webref-sample.67d7124d7503f6b2",
-          "input": "weight",
-          "branches": [
-            "webref-profile.a08df3674b5d3c6f/term:1/subset:0/value:0"
-          ]
-        },
-        {
-          "id": "webref-sample.6ad30d7ee985bfab",
-          "input": "position small-caps",
-          "branches": [
-            "webref-profile.a08df3674b5d3c6f/term:1/subset:3,2"
-          ]
-        },
-        {
-          "id": "webref-sample.a6d80e2416d01523",
-          "input": "weight small-caps",
-          "branches": [
-            "webref-profile.a08df3674b5d3c6f/term:1/subset:0,2"
-          ]
-        },
-        {
-          "id": "webref-sample.ba8f78ca2f517dcb",
-          "input": "small-caps style",
-          "branches": [
-            "webref-profile.a08df3674b5d3c6f/term:1/subset:2,1"
-          ]
-        },
-        {
-          "id": "webref-sample.c0436a2539a2bf0b",
-          "input": "small-caps position",
-          "branches": [
-            "webref-profile.a08df3674b5d3c6f/term:1/subset:2,3"
-          ]
-        },
-        {
-          "id": "webref-sample.c1a2ceae70822dfe",
-          "input": "position small-caps style weight",
-          "branches": [
-            "webref-profile.a08df3674b5d3c6f/term:1/all/combination:1"
-          ]
-        },
-        {
-          "id": "webref-sample.c1e79a1de6945e5b",
-          "input": "style",
-          "branches": [
-            "webref-profile.a08df3674b5d3c6f/term:1/subset:1/value:0"
-          ]
-        },
-        {
-          "id": "webref-sample.c591afbae1976e89",
-          "input": "small-caps",
-          "branches": [
-            "webref-profile.a08df3674b5d3c6f/term:1/subset:2/value:0"
-          ]
-        },
-        {
-          "id": "webref-sample.dadeda4bbad2a7a3",
-          "input": "style small-caps",
-          "branches": [
-            "webref-profile.a08df3674b5d3c6f/term:1/subset:1,2"
-          ]
-        },
-        {
-          "id": "webref-sample.dd295cddad7fb705",
-          "input": "style weight",
-          "branches": [
-            "webref-profile.a08df3674b5d3c6f/term:1/subset:1,0"
-          ]
-        },
-        {
-          "id": "webref-sample.f8b37f9dcfc08d23",
-          "input": "none",
-          "branches": [
-            "webref-profile.a08df3674b5d3c6f/term:0/keyword:none"
-          ]
-        },
-        {
-          "id": "webref-sample.fc3c6d70d7efa54b",
-          "input": "weight position",
-          "branches": [
-            "webref-profile.a08df3674b5d3c6f/term:1/subset:0,3"
           ]
         }
       ]
@@ -65259,6 +65273,29 @@
       ]
     ],
     [
+      "font-synthesis",
+      "none",
+      "none",
+      "font-synthesis: none;",
+      [
+        [
+          "font-synthesis-weight",
+          "none",
+          ""
+        ],
+        [
+          "font-synthesis-style",
+          "none",
+          ""
+        ],
+        [
+          "font-synthesis-small-caps",
+          "none",
+          ""
+        ]
+      ]
+    ],
+    [
       "color-interpolation",
       "auto",
       "auto",
@@ -68641,29 +68678,6 @@
       [
         [
           "object-view-box",
-          "none",
-          ""
-        ]
-      ]
-    ],
-    [
-      "font-synthesis",
-      "none",
-      "none",
-      "font-synthesis: none;",
-      [
-        [
-          "font-synthesis-weight",
-          "none",
-          ""
-        ],
-        [
-          "font-synthesis-style",
-          "none",
-          ""
-        ],
-        [
-          "font-synthesis-small-caps",
           "none",
           ""
         ]
@@ -142776,6 +142790,256 @@
       "spaces __sheetom_invalid__"
     ],
     [
+      "webref-profile.3edba892f806d18b",
+      "font-synthesis",
+      "webref-sample.053537a4fb2d1597",
+      "weight style",
+      "font-synthesis: weight style;",
+      [
+        [
+          "font-synthesis-weight",
+          "auto",
+          ""
+        ],
+        [
+          "font-synthesis-style",
+          "auto",
+          ""
+        ],
+        [
+          "font-synthesis-small-caps",
+          "none",
+          ""
+        ]
+      ],
+      "weight style __sheetom_invalid__"
+    ],
+    [
+      "webref-profile.3edba892f806d18b",
+      "font-synthesis",
+      "webref-sample.183c836917d847a1",
+      "weight style",
+      "font-synthesis: weight style;",
+      [
+        [
+          "font-synthesis-weight",
+          "auto",
+          ""
+        ],
+        [
+          "font-synthesis-style",
+          "auto",
+          ""
+        ],
+        [
+          "font-synthesis-small-caps",
+          "none",
+          ""
+        ]
+      ],
+      "style weight __sheetom_invalid__"
+    ],
+    [
+      "webref-profile.3edba892f806d18b",
+      "font-synthesis",
+      "webref-sample.29f75fcd7220046b",
+      "weight small-caps",
+      "font-synthesis: weight small-caps;",
+      [
+        [
+          "font-synthesis-weight",
+          "auto",
+          ""
+        ],
+        [
+          "font-synthesis-style",
+          "none",
+          ""
+        ],
+        [
+          "font-synthesis-small-caps",
+          "auto",
+          ""
+        ]
+      ],
+      "small-caps weight __sheetom_invalid__"
+    ],
+    [
+      "webref-profile.3edba892f806d18b",
+      "font-synthesis",
+      "webref-sample.651d169af984a2ce",
+      "style small-caps",
+      "font-synthesis: style small-caps;",
+      [
+        [
+          "font-synthesis-weight",
+          "none",
+          ""
+        ],
+        [
+          "font-synthesis-style",
+          "auto",
+          ""
+        ],
+        [
+          "font-synthesis-small-caps",
+          "auto",
+          ""
+        ]
+      ],
+      "small-caps style __sheetom_invalid__"
+    ],
+    [
+      "webref-profile.3edba892f806d18b",
+      "font-synthesis",
+      "webref-sample.65c77c68c62819bd",
+      "weight small-caps",
+      "font-synthesis: weight small-caps;",
+      [
+        [
+          "font-synthesis-weight",
+          "auto",
+          ""
+        ],
+        [
+          "font-synthesis-style",
+          "none",
+          ""
+        ],
+        [
+          "font-synthesis-small-caps",
+          "auto",
+          ""
+        ]
+      ],
+      "weight small-caps __sheetom_invalid__"
+    ],
+    [
+      "webref-profile.3edba892f806d18b",
+      "font-synthesis",
+      "webref-sample.861327f9ef6e3996",
+      "small-caps",
+      "font-synthesis: small-caps;",
+      [
+        [
+          "font-synthesis-weight",
+          "none",
+          ""
+        ],
+        [
+          "font-synthesis-style",
+          "none",
+          ""
+        ],
+        [
+          "font-synthesis-small-caps",
+          "auto",
+          ""
+        ]
+      ],
+      "small-caps __sheetom_invalid__"
+    ],
+    [
+      "webref-profile.3edba892f806d18b",
+      "font-synthesis",
+      "webref-sample.9b2dbc7c7207c8f4",
+      "weight",
+      "font-synthesis: weight;",
+      [
+        [
+          "font-synthesis-weight",
+          "auto",
+          ""
+        ],
+        [
+          "font-synthesis-style",
+          "none",
+          ""
+        ],
+        [
+          "font-synthesis-small-caps",
+          "none",
+          ""
+        ]
+      ],
+      "weight __sheetom_invalid__"
+    ],
+    [
+      "webref-profile.3edba892f806d18b",
+      "font-synthesis",
+      "webref-sample.c7d72cc9caa9c93f",
+      "style small-caps",
+      "font-synthesis: style small-caps;",
+      [
+        [
+          "font-synthesis-weight",
+          "none",
+          ""
+        ],
+        [
+          "font-synthesis-style",
+          "auto",
+          ""
+        ],
+        [
+          "font-synthesis-small-caps",
+          "auto",
+          ""
+        ]
+      ],
+      "style small-caps __sheetom_invalid__"
+    ],
+    [
+      "webref-profile.3edba892f806d18b",
+      "font-synthesis",
+      "webref-sample.e4fabf9eb1635338",
+      "style",
+      "font-synthesis: style;",
+      [
+        [
+          "font-synthesis-weight",
+          "none",
+          ""
+        ],
+        [
+          "font-synthesis-style",
+          "auto",
+          ""
+        ],
+        [
+          "font-synthesis-small-caps",
+          "none",
+          ""
+        ]
+      ],
+      "style __sheetom_invalid__"
+    ],
+    [
+      "webref-profile.3edba892f806d18b",
+      "font-synthesis",
+      "webref-sample.f4f9f20ee3ed02c7",
+      "none",
+      "font-synthesis: none;",
+      [
+        [
+          "font-synthesis-weight",
+          "none",
+          ""
+        ],
+        [
+          "font-synthesis-style",
+          "none",
+          ""
+        ],
+        [
+          "font-synthesis-small-caps",
+          "none",
+          ""
+        ]
+      ],
+      "none __sheetom_invalid__"
+    ],
+    [
       "webref-profile.3eeaeccc1406acbe",
       "color-interpolation",
       "webref-sample.70c73e7ae94b81f6",
@@ -208894,256 +209158,6 @@
         ]
       ],
       "xywh(1px 1px 1px 1px round 1px / calc(1px + 5%)) __sheetom_invalid__"
-    ],
-    [
-      "webref-profile.a08df3674b5d3c6f",
-      "font-synthesis",
-      "webref-sample.143e6cce651f2b41",
-      "weight style",
-      "font-synthesis: weight style;",
-      [
-        [
-          "font-synthesis-weight",
-          "auto",
-          ""
-        ],
-        [
-          "font-synthesis-style",
-          "auto",
-          ""
-        ],
-        [
-          "font-synthesis-small-caps",
-          "none",
-          ""
-        ]
-      ],
-      "weight style __sheetom_invalid__"
-    ],
-    [
-      "webref-profile.a08df3674b5d3c6f",
-      "font-synthesis",
-      "webref-sample.34119cce5f1bd5ae",
-      "weight small-caps",
-      "font-synthesis: weight small-caps;",
-      [
-        [
-          "font-synthesis-weight",
-          "auto",
-          ""
-        ],
-        [
-          "font-synthesis-style",
-          "none",
-          ""
-        ],
-        [
-          "font-synthesis-small-caps",
-          "auto",
-          ""
-        ]
-      ],
-      "small-caps weight __sheetom_invalid__"
-    ],
-    [
-      "webref-profile.a08df3674b5d3c6f",
-      "font-synthesis",
-      "webref-sample.67d7124d7503f6b2",
-      "weight",
-      "font-synthesis: weight;",
-      [
-        [
-          "font-synthesis-weight",
-          "auto",
-          ""
-        ],
-        [
-          "font-synthesis-style",
-          "none",
-          ""
-        ],
-        [
-          "font-synthesis-small-caps",
-          "none",
-          ""
-        ]
-      ],
-      "weight __sheetom_invalid__"
-    ],
-    [
-      "webref-profile.a08df3674b5d3c6f",
-      "font-synthesis",
-      "webref-sample.a6d80e2416d01523",
-      "weight small-caps",
-      "font-synthesis: weight small-caps;",
-      [
-        [
-          "font-synthesis-weight",
-          "auto",
-          ""
-        ],
-        [
-          "font-synthesis-style",
-          "none",
-          ""
-        ],
-        [
-          "font-synthesis-small-caps",
-          "auto",
-          ""
-        ]
-      ],
-      "weight small-caps __sheetom_invalid__"
-    ],
-    [
-      "webref-profile.a08df3674b5d3c6f",
-      "font-synthesis",
-      "webref-sample.ba8f78ca2f517dcb",
-      "style small-caps",
-      "font-synthesis: style small-caps;",
-      [
-        [
-          "font-synthesis-weight",
-          "none",
-          ""
-        ],
-        [
-          "font-synthesis-style",
-          "auto",
-          ""
-        ],
-        [
-          "font-synthesis-small-caps",
-          "auto",
-          ""
-        ]
-      ],
-      "small-caps style __sheetom_invalid__"
-    ],
-    [
-      "webref-profile.a08df3674b5d3c6f",
-      "font-synthesis",
-      "webref-sample.c1e79a1de6945e5b",
-      "style",
-      "font-synthesis: style;",
-      [
-        [
-          "font-synthesis-weight",
-          "none",
-          ""
-        ],
-        [
-          "font-synthesis-style",
-          "auto",
-          ""
-        ],
-        [
-          "font-synthesis-small-caps",
-          "none",
-          ""
-        ]
-      ],
-      "style __sheetom_invalid__"
-    ],
-    [
-      "webref-profile.a08df3674b5d3c6f",
-      "font-synthesis",
-      "webref-sample.c591afbae1976e89",
-      "small-caps",
-      "font-synthesis: small-caps;",
-      [
-        [
-          "font-synthesis-weight",
-          "none",
-          ""
-        ],
-        [
-          "font-synthesis-style",
-          "none",
-          ""
-        ],
-        [
-          "font-synthesis-small-caps",
-          "auto",
-          ""
-        ]
-      ],
-      "small-caps __sheetom_invalid__"
-    ],
-    [
-      "webref-profile.a08df3674b5d3c6f",
-      "font-synthesis",
-      "webref-sample.dadeda4bbad2a7a3",
-      "style small-caps",
-      "font-synthesis: style small-caps;",
-      [
-        [
-          "font-synthesis-weight",
-          "none",
-          ""
-        ],
-        [
-          "font-synthesis-style",
-          "auto",
-          ""
-        ],
-        [
-          "font-synthesis-small-caps",
-          "auto",
-          ""
-        ]
-      ],
-      "style small-caps __sheetom_invalid__"
-    ],
-    [
-      "webref-profile.a08df3674b5d3c6f",
-      "font-synthesis",
-      "webref-sample.dd295cddad7fb705",
-      "weight style",
-      "font-synthesis: weight style;",
-      [
-        [
-          "font-synthesis-weight",
-          "auto",
-          ""
-        ],
-        [
-          "font-synthesis-style",
-          "auto",
-          ""
-        ],
-        [
-          "font-synthesis-small-caps",
-          "none",
-          ""
-        ]
-      ],
-      "style weight __sheetom_invalid__"
-    ],
-    [
-      "webref-profile.a08df3674b5d3c6f",
-      "font-synthesis",
-      "webref-sample.f8b37f9dcfc08d23",
-      "none",
-      "font-synthesis: none;",
-      [
-        [
-          "font-synthesis-weight",
-          "none",
-          ""
-        ],
-        [
-          "font-synthesis-style",
-          "none",
-          ""
-        ],
-        [
-          "font-synthesis-small-caps",
-          "none",
-          ""
-        ]
-      ],
-      "none __sheetom_invalid__"
     ],
     [
       "webref-profile.a14e1e262228d752",
