@@ -19,7 +19,7 @@
           "type": "object",
           "required": ["position-visibility"],
           "additionalProperties": false,
-          "properties": { "position-visibility": { "const": "159.0.8154.6" } }
+          "properties": { "position-visibility": { "const": "160.0.8195.19" } }
         },
         "webrefVersion": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
         "webrefCssSha256": { "$ref": "#/$defs/sha256" },

@@ -287,13 +287,13 @@ test("compatibility recording verifies and hashes every native WPT report", asyn
         rejected: report.evidence.nativeGrammar.webrefBranches.rejected,
       },
       {
-        passed: 12_046,
-        total: 12_046,
+        passed: 12_048,
+        total: 12_048,
         properties: 667,
         profiles: 371,
-        branches: 8_790,
+        branches: 8_792,
         accepted: 10_175,
-        rejected: 1_871,
+        rejected: 1_873,
       },
     );
     assert.deepEqual(
