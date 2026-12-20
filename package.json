@@ -146,7 +146,7 @@
     "binaryen": "132.0.0",
     "css-tree": "3.2.1",
     "esbuild": "0.28.2",
-    "fast-check": "^4.9.0",
+    "fast-check": "^5.0.1",
     "playwright": "^1.62.1",
     "playwright-baseline": "npm:playwright-core@1.63.0",
     "playwright-oracle": "npm:playwright-core@1.62.1",
