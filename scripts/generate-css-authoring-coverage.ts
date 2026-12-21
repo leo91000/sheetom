@@ -1,3 +1,4 @@
+import { baselineProperties } from "./baseline-properties.ts";
 import assert from "node:assert/strict";
 import { access, readFile, writeFile } from "node:fs/promises";
 import target from "../compatibility/css-feature-target.json" with { type: "json" };
@@ -81,6 +82,11 @@ for (const feature of target.features) {
       dispositions.push({ key: branch.key, disposition: "dom-or-evaluation", reason: "Vertical orientation of table cells is a layout effect of the existing writing-mode grammar." });
       continue;
     }
+    if (branch.key === "css.selectors.marker.animation_and_transition_support"
+      || /^css\.selectors\.view-transition-(image-pair|old|new)\.inherits_animation_timing_properties$/u.test(branch.key)) {
+      dispositions.push({ key: branch.key, disposition: "dom-or-evaluation", reason: "Animation execution or timing inheritance on a pseudo-element. Selector authoring is audited separately." });
+      continue;
+    }
     // Inheritance is evaluation; the accompanying ::backdrop syntax has its own probe.
     if (branch.key === "css.selectors.backdrop.inherit_from_originating_element") {
       dispositions.push({ key: branch.key, disposition: "dom-or-evaluation", reason: "Computed inheritance from the originating element; ::backdrop selector authoring is audited separately." });
@@ -100,6 +106,9 @@ for (const feature of target.features) {
       if (namespace === "api") {
         assert.ok(apiSuites[category], `Unmapped API ${branch.key}`);
         evidence.push(...apiSuites[category], "scripts/test-wasm-backend.ts");
+      } else if (category === "properties" && baselineProperties.has(name)) {
+        assert.ok(probeIds.length, `Missing Baseline property probes for ${name}`);
+        evidence.push("tests/baseline-december.test.ts");
       } else if (category === "properties") {
         for (const profile of properties.profiles) if (profile.properties.includes(name)) profileIds.push(profile.id);
         assert.ok(profileIds.length || name === "custom-property", `Unmapped property ${branch.key}`);

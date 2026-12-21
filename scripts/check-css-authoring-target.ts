@@ -165,6 +165,13 @@ try {
   }
   const declarations = corpus.probes.filter(probe => probe.kind === "declaration").map(probe => [probe.property, probe.value]).concat(propertyCorpus.profiles.flatMap(profile => profile.properties.flatMap(property => profile.samples.map(sample => [property, sample.input]))));
   const conditions = ["color: red", "(color: red !important)", "not (color:red;)", "not(color:red)", "not (invalid:value)", "(color:red) and (width:1px) or (height:1px)", "(color:red) and", "(color:red) trailing", "(color:red) or (width:invalid)", ...corpus.probes.filter(p => p.kind === "selector").map(p => `selector(${p.value})`), "selector(:is(div, :unknown))", "selector(:lang(en, fr))", "not (unknown(\"bad\nstring\"))", "not (color: red])", "selector(div, p)", "selector(:unknown)", ...["woff", "woff2", "truetype", "opentype", "collection", "svg", "embedded-opentype", "unknown"].map(name => `font-format(${name})`), ...["features-opentype", "features-aat", "features-graphite", "variations", "palettes", "color-colrv0", "color-colrv1", "color-sbix", "color-cbdt", "color-svg", "incremental", "unknown"].map(name => `font-tech(${name})`)];
+  conditions.push(...[
+    "@media", "@font-face", "@page", "@top-left", "@property", "@layer", "@supports", "@container",
+    "@scope", "@keyframes", "@-webkit-keyframes", "@starting-style", "@position-try", "@view-transition",
+    "@function", "@counter-style", "@import", "@namespace", "@font-palette-values", "@font-feature-values",
+    "@stylistic", "@styleset", "@character-variant", "@swash", "@ornaments", "@annotation",
+    "@historical-forms", "@unknown", "media", "@media screen", "@font-face; font-family",
+  ].map(value => `at-rule(${value})`));
   for (const depth of [80, 4000]) for (const selector of [":is(.a)", ":not(.a)", ":has(> .a)", ":is(.a, :unknown)", ":has(:has(.a))", ":nth-child(2n of .a)", ":where([data-x=odd])"]) conditions.push(`selector(${":is(".repeat(depth)}${selector}${")".repeat(depth)})`);
   const expectedSupports = await page.evaluate(({ declarations, conditions }) => [...declarations.map(([p, v]) => CSS.supports(p, v)), ...conditions.map(c => CSS.supports(c))], { declarations, conditions });
   // Use the recorded browser for each Webref override, including all

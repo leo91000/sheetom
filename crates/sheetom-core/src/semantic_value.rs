@@ -198,8 +198,34 @@ pub(crate) fn resolve_random_keys(
                                 || ident.starts_with("ua-")
                                 || ident.eq_ignore_ascii_case("fixed")
                                 || ident.eq_ignore_ascii_case("element-scoped")
+                                || ident.eq_ignore_ascii_case("property-scoped")
+                                || ident.eq_ignore_ascii_case("property-index-scoped")
                             {
                                 range = None;
+                                // Resolve just the scope token. RandomKey still checks
+                                // order-independent exclusivity, duplicates and arity.
+                                for part in std::iter::once(child).chain(significant) {
+                                    let RecoveredComponentKind::Token(RecoveredToken {
+                                        kind: RecoveredTokenKind::Ident(scope),
+                                        ..
+                                    }) = &part.kind
+                                    else {
+                                        break;
+                                    };
+                                    let indexed =
+                                        scope.eq_ignore_ascii_case("property-index-scoped");
+                                    if indexed || scope.eq_ignore_ascii_case("property-scoped") {
+                                        output.push_str(&source[previous..part.span.start]);
+                                        output.push_str("ua-");
+                                        output.push_str(property_name);
+                                        if indexed {
+                                            use std::fmt::Write as _;
+                                            write!(output, "-{index}")
+                                                .expect("writing to a String never fails");
+                                        }
+                                        previous = part.span.end;
+                                    }
+                                }
                             }
                         }
                     }

@@ -1,3 +1,4 @@
+import { baselineProperties } from "./baseline-properties.ts";
 import { createHash } from "node:crypto";
 import { readFile, writeFile } from "node:fs/promises";
 
@@ -40,7 +41,7 @@ const grammarExtensions = JSON.parse(grammarExtensionsSource);
 if (grammarExtensions.baseline !== chromiumPropertyBaseline) {
   throw new Error("Property Grammar Extensions baseline drifted from Chromium");
 }
-const properties = [...chromiumSupportedProperties].sort();
+const properties = [...chromiumSupportedProperties, ...baselineProperties].sort();
 const aliases = Object.entries(chromiumPropertyAliases).sort(([left], [right]) =>
   left.localeCompare(right),
 );
