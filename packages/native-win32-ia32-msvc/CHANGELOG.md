@@ -1,5 +1,9 @@
 # @sheetom/native-win32-ia32-msvc
 
+## 0.8.0
+
+No changes in this release.
+
 ## 0.7.0
 
 No changes in this release.

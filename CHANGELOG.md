@@ -1,5 +1,11 @@
 # sheetom
 
+## 0.8.0
+
+### Minor Changes
+
+- e688e05: Support `text-decoration-inset`, property-scoped and property-index-scoped `random()` values, and `at-rule()` support queries. Allow `::marker` on generated list items and reject invalid marker selectors without changing existing rules.
+
 ## 0.7.0
 
 ### Minor Changes
