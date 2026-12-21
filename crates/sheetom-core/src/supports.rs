@@ -103,6 +103,9 @@ pub fn css_supports(source: &str, value: Option<&str>) -> Result<bool, EngineErr
                         Token::Function(name) if name.eq_ignore_ascii_case("selector") => {
                             Work::Value(selector_supported(body))
                         }
+                        Token::Function(name) if name.eq_ignore_ascii_case("at-rule") => {
+                            Work::Value(at_rule_supported(body))
+                        }
                         _ => Work::Value(font_capability(parser.slice_from(start))),
                     });
                     if parser.is_exhausted() {
@@ -295,6 +298,60 @@ fn selector_supported_shallow(source: &str) -> bool {
         ) => false,
         _ => true,
     })
+}
+
+// Only a single at-keyword is a capability query. Opaque rule
+// preservation alone does not imply support for the rule.
+fn at_rule_supported(body: &str) -> bool {
+    let mut input = ParserInput::new(body);
+    let mut parser = Parser::new(&mut input);
+    let Ok(Token::AtKeyword(name)) = parser.next() else {
+        return false;
+    };
+    matches!(
+        name.to_ascii_lowercase().as_str(),
+        "media"
+            | "supports"
+            | "container"
+            | "scope"
+            | "font-face"
+            | "page"
+            | "font-feature-values"
+            | "stylistic"
+            | "styleset"
+            | "character-variant"
+            | "swash"
+            | "ornaments"
+            | "annotation"
+            | "font-palette-values"
+            | "property"
+            | "counter-style"
+            | "import"
+            | "layer"
+            | "namespace"
+            | "keyframes"
+            | "-webkit-keyframes"
+            | "starting-style"
+            | "view-transition"
+            | "function"
+            | "position-try"
+            | "top-left-corner"
+            | "top-left"
+            | "top-center"
+            | "top-right"
+            | "top-right-corner"
+            | "bottom-left-corner"
+            | "bottom-left"
+            | "bottom-center"
+            | "bottom-right"
+            | "bottom-right-corner"
+            | "left-top"
+            | "left-middle"
+            | "left-bottom"
+            | "right-top"
+            | "right-middle"
+            | "right-bottom"
+    ) && parser.is_exhausted()
 }
 
 fn font_capability(source: &str) -> bool {

@@ -67,6 +67,7 @@ pub enum BrowserLonghandValue {
     AxisPosition(LengthPercentage),
     Position(Position),
     AutoLengthPercentage(Option<LengthPercentage>),
+    DecorationInset(LengthPercentage, LengthPercentage),
     Containment(Vec<&'static str>),
     TextDecorationLine(Vec<&'static str>),
     ScrollSnapAlign {
@@ -575,6 +576,15 @@ impl BrowserLonghandValue {
                 serialize_position_component(&value.x)?,
                 serialize_position_component(&value.y)?,
             )),
+            BrowserLonghandValue::DecorationInset(start, end) => {
+                let start = serialize_zero_length_percentage(start)?;
+                let end = serialize_zero_length_percentage(end)?;
+                Ok(if start == end {
+                    start
+                } else {
+                    format!("{start} {end}")
+                })
+            }
             BrowserLonghandValue::AutoLengthPercentage(None) => Ok("auto".to_owned()),
             BrowserLonghandValue::AutoLengthPercentage(Some(value)) => {
                 serialize_zero_length_percentage(value)
@@ -1147,7 +1157,9 @@ pub(crate) fn parse_browser_longhand(
         }
         Some(BrowserLonghandGrammar::Position) => parse_position(source),
         Some(BrowserLonghandGrammar::RuleInset) => parse_rule_inset(source),
-        Some(BrowserLonghandGrammar::AutoLengthPercentage) => parse_auto_length_percentage(source),
+        Some(BrowserLonghandGrammar::AutoLengthPercentage { pair }) => {
+            parse_auto_length_percentage(source, pair)
+        }
         Some(BrowserLonghandGrammar::Containment) => parse_containment(source),
         Some(BrowserLonghandGrammar::TextDecorationLine) => parse_text_decoration_line(source),
         Some(BrowserLonghandGrammar::ScrollSnapAlign) => parse_scroll_snap_align(source),
@@ -1363,7 +1375,7 @@ enum BrowserLonghandGrammar {
     AxisPosition { horizontal: bool },
     Position,
     RuleInset,
-    AutoLengthPercentage,
+    AutoLengthPercentage { pair: bool },
     Containment,
     TextDecorationLine,
     ScrollSnapAlign,
@@ -1495,7 +1507,8 @@ define_browser_longhand_registry! {
         "-webkit-transform-origin-y",
     ],
     BrowserLonghandGrammar::Position => ["object-position"],
-    BrowserLonghandGrammar::AutoLengthPercentage => ["text-underline-offset"],
+    BrowserLonghandGrammar::AutoLengthPercentage { pair: false } => ["text-underline-offset"],
+    BrowserLonghandGrammar::AutoLengthPercentage { pair: true } => ["text-decoration-inset"],
     BrowserLonghandGrammar::ContainIntrinsic => [
         "contain-intrinsic-block-size",
         "contain-intrinsic-height",
@@ -1930,7 +1943,10 @@ fn leading_math_function(source: &str) -> bool {
     )
 }
 
-fn parse_auto_length_percentage(source: &str) -> Result<BrowserLonghandValue, EngineError> {
+fn parse_auto_length_percentage(
+    source: &str,
+    pair: bool,
+) -> Result<BrowserLonghandValue, EngineError> {
     parse_entire(source, |input| {
         if input
             .try_parse(|input| input.expect_ident_matching("auto"))
@@ -1938,8 +1954,14 @@ fn parse_auto_length_percentage(source: &str) -> Result<BrowserLonghandValue, En
         {
             return Ok(BrowserLonghandValue::AutoLengthPercentage(None));
         }
-        parse_strict_length_percentage(input)
-            .map(|value| BrowserLonghandValue::AutoLengthPercentage(Some(value)))
+        let first = parse_strict_length_percentage(input)?;
+        if pair && !input.is_exhausted() {
+            return Ok(BrowserLonghandValue::DecorationInset(
+                first,
+                parse_strict_length_percentage(input)?,
+            ));
+        }
+        Ok(BrowserLonghandValue::AutoLengthPercentage(Some(first)))
     })
 }
 

@@ -5225,6 +5225,385 @@
       "value": "@view-transition { navigation: auto !important; types: default; types: inherit; }",
       "invalidValue": "@view-transition invalid {}",
       "oracle": "consumer-chromium"
+    },
+    {
+      "id": "dec21.inset.0",
+      "root": "css.properties.text-decoration-inset",
+      "kind": "declaration",
+      "property": "text-decoration-inset",
+      "value": "auto",
+      "invalidValue": "auto 1px",
+      "oracle": "consumer-chromium",
+      "initialDeclaration": "outline-style: auto;"
+    },
+    {
+      "id": "dec21.inset.1",
+      "root": "css.properties.text-decoration-inset",
+      "kind": "declaration",
+      "property": "text-decoration-inset",
+      "value": "0",
+      "invalidValue": "1",
+      "oracle": "consumer-chromium",
+      "initialDeclaration": "outline-style: auto;"
+    },
+    {
+      "id": "dec21.inset.2",
+      "root": "css.properties.text-decoration-inset",
+      "kind": "declaration",
+      "property": "text-decoration-inset",
+      "value": "-2px 10%",
+      "invalidValue": "1px 2px 3px",
+      "oracle": "consumer-chromium",
+      "initialDeclaration": "outline-style: auto;"
+    },
+    {
+      "id": "dec21.inset.3",
+      "root": "css.properties.text-decoration-inset",
+      "kind": "declaration",
+      "property": "text-decoration-inset",
+      "value": "1em 1em",
+      "invalidValue": "1em auto",
+      "oracle": "consumer-chromium",
+      "initialDeclaration": "outline-style: auto;"
+    },
+    {
+      "id": "dec21.inset.4",
+      "root": "css.properties.text-decoration-inset",
+      "kind": "declaration",
+      "property": "text-decoration-inset",
+      "value": "calc(2% + 1px)",
+      "invalidValue": "calc(2s + 1px)",
+      "oracle": "consumer-chromium",
+      "initialDeclaration": "outline-style: auto;"
+    },
+    {
+      "id": "dec21.random.width",
+      "root": "css.types.random",
+      "kind": "declaration",
+      "property": "width",
+      "value": "random(property-scoped, 1px, 2px)",
+      "invalidValue": "random(property-scoped property-scoped, 1px, 2px)",
+      "oracle": "consumer-chromium",
+      "initialDeclaration": "outline-style: auto;"
+    },
+    {
+      "id": "dec21.random.opacity",
+      "root": "css.types.random",
+      "kind": "declaration",
+      "property": "opacity",
+      "value": "random(property-index-scoped, 0, 1)",
+      "invalidValue": "random(property-index-scoped property-scoped, 0, 1)",
+      "oracle": "consumer-chromium",
+      "initialDeclaration": "outline-style: auto;"
+    },
+    {
+      "id": "dec21.random.rotate",
+      "root": "css.types.random",
+      "kind": "declaration",
+      "property": "rotate",
+      "value": "random(--spin property-scoped element-scoped, 10deg, 40deg)",
+      "invalidValue": "random(--spin property-scoped element-scoped property-scoped, 10deg, 40deg)",
+      "oracle": "consumer-chromium",
+      "initialDeclaration": "outline-style: auto;"
+    },
+    {
+      "id": "dec21.random.animation-duration",
+      "root": "css.types.random",
+      "kind": "declaration",
+      "property": "animation-duration",
+      "value": "random(property-index-scoped --Time, 1s, 2s)",
+      "invalidValue": "random(property-index-scoped --Time property-scoped, 1s, 2s)",
+      "oracle": "consumer-chromium",
+      "initialDeclaration": "outline-style: auto;"
+    },
+    {
+      "id": "dec21.attr.angle",
+      "root": "css.types.attr",
+      "kind": "declaration",
+      "property": "rotate",
+      "value": "attr(data-v type(<angle>))",
+      "invalidValue": "attr(data-v type(<unknown>))"
+    },
+    {
+      "id": "dec21.attr.color",
+      "root": "css.types.attr",
+      "kind": "declaration",
+      "property": "color",
+      "value": "attr(data-v type(<color>))",
+      "invalidValue": "attr(data-v type(<unknown>))"
+    },
+    {
+      "id": "dec21.attr.custom-ident",
+      "root": "css.types.attr",
+      "kind": "declaration",
+      "property": "animation-name",
+      "value": "attr(data-v type(<custom-ident>))",
+      "invalidValue": "attr(data-v type(<unknown>))"
+    },
+    {
+      "id": "dec21.attr.ident",
+      "root": "css.types.attr",
+      "kind": "declaration",
+      "property": "display",
+      "value": "attr(data-v type(block | none))",
+      "invalidValue": "attr(data-v type(<unknown>))"
+    },
+    {
+      "id": "dec21.attr.image",
+      "root": "css.types.attr",
+      "kind": "declaration",
+      "property": "background-image",
+      "value": "attr(data-v type(<image>))",
+      "invalidValue": "attr(data-v type(<unknown>))"
+    },
+    {
+      "id": "dec21.attr.integer",
+      "root": "css.types.attr",
+      "kind": "declaration",
+      "property": "z-index",
+      "value": "attr(data-v type(<integer>))",
+      "invalidValue": "attr(data-v type(<unknown>))"
+    },
+    {
+      "id": "dec21.attr.length",
+      "root": "css.types.attr",
+      "kind": "declaration",
+      "property": "width",
+      "value": "attr(data-v type(<length>))",
+      "invalidValue": "attr(data-v type(<unknown>))"
+    },
+    {
+      "id": "dec21.attr.length-percentage",
+      "root": "css.types.attr",
+      "kind": "declaration",
+      "property": "height",
+      "value": "attr(data-v type(<length-percentage>))",
+      "invalidValue": "attr(data-v type(<unknown>))"
+    },
+    {
+      "id": "dec21.attr.number",
+      "root": "css.types.attr",
+      "kind": "declaration",
+      "property": "opacity",
+      "value": "attr(data-v type(<number>))",
+      "invalidValue": "attr(data-v type(<unknown>))"
+    },
+    {
+      "id": "dec21.attr.percentage",
+      "root": "css.types.attr",
+      "kind": "declaration",
+      "property": "width",
+      "value": "attr(data-v type(<percentage>))",
+      "invalidValue": "attr(data-v type(<unknown>))"
+    },
+    {
+      "id": "dec21.attr.resolution",
+      "root": "css.types.attr",
+      "kind": "declaration",
+      "property": "width",
+      "value": "attr(data-v type(<resolution>))",
+      "invalidValue": "attr(data-v type(<unknown>))"
+    },
+    {
+      "id": "dec21.attr.string",
+      "root": "css.types.attr",
+      "kind": "declaration",
+      "property": "content",
+      "value": "attr(data-v type(<string>))",
+      "invalidValue": "attr(data-v type(<unknown>))"
+    },
+    {
+      "id": "dec21.attr.time",
+      "root": "css.types.attr",
+      "kind": "declaration",
+      "property": "animation-duration",
+      "value": "attr(data-v type(<time>))",
+      "invalidValue": "attr(data-v type(<unknown>))"
+    },
+    {
+      "id": "dec21.mask-origin",
+      "root": "css.properties.mask-origin",
+      "kind": "declaration",
+      "property": "mask-origin",
+      "value": "border-box, padding-box, content-box",
+      "invalidValue": "border-box padding-box"
+    },
+    {
+      "id": "dec21.mask-clip",
+      "root": "css.properties.mask-clip",
+      "kind": "declaration",
+      "property": "mask-clip",
+      "value": "border-box, padding-box, content-box",
+      "invalidValue": "border-box padding-box"
+    },
+    {
+      "id": "dec21.select.all",
+      "root": "css.properties.user-select",
+      "kind": "declaration",
+      "property": "user-select",
+      "value": "all",
+      "invalidValue": "text all"
+    },
+    {
+      "id": "dec21.select.text",
+      "root": "css.properties.user-select",
+      "kind": "declaration",
+      "property": "user-select",
+      "value": "text",
+      "invalidValue": "text all"
+    },
+    {
+      "id": "dec21.select.auto",
+      "root": "css.properties.user-select",
+      "kind": "declaration",
+      "property": "user-select",
+      "value": "auto",
+      "invalidValue": "text all"
+    },
+    {
+      "id": "dec21.select.none",
+      "root": "css.properties.user-select",
+      "kind": "declaration",
+      "property": "user-select",
+      "value": "none",
+      "invalidValue": "text all"
+    },
+    {
+      "id": "dec21.hyphenate.auto",
+      "root": "css.properties.hyphenate-limit-chars",
+      "kind": "declaration",
+      "property": "hyphenate-limit-chars",
+      "value": "auto",
+      "invalidValue": "0"
+    },
+    {
+      "id": "dec21.hyphenate.6",
+      "root": "css.properties.hyphenate-limit-chars",
+      "kind": "declaration",
+      "property": "hyphenate-limit-chars",
+      "value": "6 auto 3",
+      "invalidValue": "0"
+    },
+    {
+      "id": "dec21.box.0",
+      "root": "css.properties.text-box",
+      "kind": "declaration",
+      "property": "text-box",
+      "value": "auto",
+      "invalidValue": "trim-start trim-end"
+    },
+    {
+      "id": "dec21.box.1",
+      "root": "css.properties.text-box",
+      "kind": "declaration",
+      "property": "text-box",
+      "value": "none",
+      "invalidValue": "trim-start trim-end"
+    },
+    {
+      "id": "dec21.box.2",
+      "root": "css.properties.text-box",
+      "kind": "declaration",
+      "property": "text-box",
+      "value": "trim-both cap alphabetic",
+      "invalidValue": "trim-start trim-end"
+    },
+    {
+      "id": "dec21.box.3",
+      "root": "css.properties.text-box",
+      "kind": "declaration",
+      "property": "text-box",
+      "value": "trim-start ex text",
+      "invalidValue": "trim-start trim-end"
+    },
+    {
+      "id": "dec21.box.4",
+      "root": "css.properties.text-box",
+      "kind": "declaration",
+      "property": "text-box",
+      "value": "trim-end text",
+      "invalidValue": "trim-start trim-end"
+    },
+    {
+      "id": "dec21.linear-gradient",
+      "root": "css.types.gradient",
+      "kind": "declaration",
+      "property": "background-image",
+      "value": "linear-gradient(in hsl longer hue, red, blue)",
+      "invalidValue": "linear-gradient(in srgb longer hue, red, blue)"
+    },
+    {
+      "id": "dec21.repeating-linear-gradient",
+      "root": "css.types.gradient",
+      "kind": "declaration",
+      "property": "background-image",
+      "value": "repeating-linear-gradient(in hsl longer hue, red, blue)",
+      "invalidValue": "repeating-linear-gradient(in srgb longer hue, red, blue)"
+    },
+    {
+      "id": "dec21.radial-gradient",
+      "root": "css.types.gradient",
+      "kind": "declaration",
+      "property": "background-image",
+      "value": "radial-gradient(in hsl longer hue, red, blue)",
+      "invalidValue": "radial-gradient(in srgb longer hue, red, blue)"
+    },
+    {
+      "id": "dec21.repeating-radial-gradient",
+      "root": "css.types.gradient",
+      "kind": "declaration",
+      "property": "background-image",
+      "value": "repeating-radial-gradient(in hsl longer hue, red, blue)",
+      "invalidValue": "repeating-radial-gradient(in srgb longer hue, red, blue)"
+    },
+    {
+      "id": "dec21.conic-gradient",
+      "root": "css.types.gradient",
+      "kind": "declaration",
+      "property": "background-image",
+      "value": "conic-gradient(in hsl longer hue, red, blue)",
+      "invalidValue": "conic-gradient(in srgb longer hue, red, blue)"
+    },
+    {
+      "id": "dec21.repeating-conic-gradient",
+      "root": "css.types.gradient",
+      "kind": "declaration",
+      "property": "background-image",
+      "value": "repeating-conic-gradient(in hsl longer hue, red, blue)",
+      "invalidValue": "repeating-conic-gradient(in srgb longer hue, red, blue)"
+    },
+    {
+      "id": "selector.marker",
+      "root": "css.selectors.marker",
+      "kind": "selector",
+      "value": "li::marker",
+      "invalidValue": "li::marker()"
+    },
+    {
+      "id": "dec21.supports",
+      "root": "css.at-rules.supports",
+      "kind": "rule",
+      "value": "@supports at-rule(@font-face) and (color: red) { li::marker { color: blue; } }"
+    },
+    {
+      "id": "dec21.metrics",
+      "root": "css.at-rules.font-face",
+      "kind": "rule",
+      "value": "@font-face { font-family: Test; ascent-override: 90%; descent-override: 12%; line-gap-override: normal; }"
+    },
+    {
+      "id": "selector.marker.before",
+      "root": "css.selectors.marker",
+      "kind": "selector",
+      "value": "li::before::marker",
+      "invalidValue": "li:marker"
+    },
+    {
+      "id": "selector.marker.after",
+      "root": "css.selectors.marker",
+      "kind": "selector",
+      "value": "li::after::marker",
+      "invalidValue": "li::marker:hover"
     }
   ]
 }

@@ -1,6 +1,8 @@
 # September 2026 CSS authoring target
 
-The [14 December audit](css-baseline-audit-2026-12-14.md) records the current
+The [21 December audit](css-baseline-audit-2026-12-21.md) records the current
+Baseline target, property scopes, decoration insets, marker selectors and
+at-rule queries. The [14 December audit](css-baseline-audit-2026-12-14.md) records its
 source, eligible branches, anchor conditions and transition descriptors. The
 [30 November audit](css-baseline-audit-2026-11-30.md) records Typed OM and random values. The
 [23 November refresh](css-baseline-audit-2026-11-23.md) records its source,
