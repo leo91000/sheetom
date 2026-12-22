@@ -7,8 +7,8 @@
     "chromiumOverrides": {
       "position-visibility": "160.0.8195.19"
     },
-    "webrefVersion": "8.8.3",
-    "webrefCssSha256": "42ffe86826816836d76cc58ab41c7a027a01909692497b4bd1bbfa2142cf0787",
+    "webrefVersion": "8.8.4",
+    "webrefCssSha256": "2c4debeb144f55fa271ed09d26feb331997d8be1e15c6e25976bdddc6230100a",
     "propertyManifestSha256": "6622a8e9731e13437f56221fac0def5e5c0fe75ceb190e7b5194ffb1e64983c1",
     "semanticTerminalsSha256": "8870f9090560422c21ea2cd287bd651ab242679cb6c31a21d6f58fc76386721b",
     "generator": "webref-value-definition-sampler@1"
@@ -17,14 +17,14 @@
     "manifestedProperties": 711,
     "webrefProperties": 667,
     "profiles": 371,
-    "samples": 8275,
-    "branches": 8792,
-    "checks": 12048,
-    "accepted": 10175,
-    "rejected": 1873,
+    "samples": 8280,
+    "branches": 8797,
+    "checks": 12053,
+    "accepted": 10176,
+    "rejected": 1877,
     "missingInvalidNeighborCount": 0,
-    "rejectedAtomicNoOpCount": 1873,
-    "invalidNeighborAtomicNoOpCount": 10175,
+    "rejectedAtomicNoOpCount": 1877,
+    "invalidNeighborAtomicNoOpCount": 10176,
     "missingProperties": [
       "-webkit-app-region",
       "-webkit-border-after",
@@ -24078,59 +24078,6 @@
       ]
     },
     {
-      "id": "webref-profile.56d276df2e9bc564",
-      "syntax": "normal | break-all | keep-all | manual | auto-phrase | break-word",
-      "href": "https://drafts.csswg.org/css-text-4/#propdef-word-break",
-      "representativeProperty": "word-break",
-      "properties": [
-        "word-break"
-      ],
-      "samples": [
-        {
-          "id": "webref-sample.2be6e665f2096b5a",
-          "input": "break-word",
-          "branches": [
-            "webref-profile.56d276df2e9bc564/term:5/keyword:break-word"
-          ]
-        },
-        {
-          "id": "webref-sample.2f6d51deb92b9480",
-          "input": "normal",
-          "branches": [
-            "webref-profile.56d276df2e9bc564/term:0/keyword:normal"
-          ]
-        },
-        {
-          "id": "webref-sample.4a5678a315445d0c",
-          "input": "manual",
-          "branches": [
-            "webref-profile.56d276df2e9bc564/term:3/keyword:manual"
-          ]
-        },
-        {
-          "id": "webref-sample.d0e0e0db5e108891",
-          "input": "break-all",
-          "branches": [
-            "webref-profile.56d276df2e9bc564/term:1/keyword:break-all"
-          ]
-        },
-        {
-          "id": "webref-sample.e6fc3cac768e103a",
-          "input": "auto-phrase",
-          "branches": [
-            "webref-profile.56d276df2e9bc564/term:4/keyword:auto-phrase"
-          ]
-        },
-        {
-          "id": "webref-sample.e8fcddad5696060c",
-          "input": "keep-all",
-          "branches": [
-            "webref-profile.56d276df2e9bc564/term:2/keyword:keep-all"
-          ]
-        }
-      ]
-    },
-    {
       "id": "webref-profile.57c83013c9497fff",
       "syntax": "none | <single-transition-property>#",
       "href": "https://compat.spec.whatwg.org/#propdef--webkit-transition-property",
@@ -24317,7 +24264,7 @@
           "id": "webref-sample.2db91b0f296a7999",
           "input": "trim-all",
           "branches": [
-            "webref-profile.5c6219ddcd136553/term:0/type:spacing-trim/term:3/keyword:trim-all"
+            "webref-profile.5c6219ddcd136553/term:0/type:spacing-trim/term:4/keyword:trim-all"
           ]
         },
         {
@@ -24352,7 +24299,7 @@
           "id": "webref-sample.70299faed53b57d2",
           "input": "trim-both",
           "branches": [
-            "webref-profile.5c6219ddcd136553/term:0/type:spacing-trim/term:1/keyword:trim-both"
+            "webref-profile.5c6219ddcd136553/term:0/type:spacing-trim/term:2/keyword:trim-both"
           ]
         },
         {
@@ -24391,6 +24338,13 @@
           ]
         },
         {
+          "id": "webref-sample.ac58f0a66a99c878",
+          "input": "normal",
+          "branches": [
+            "webref-profile.5c6219ddcd136553/term:0/type:spacing-trim/term:1/keyword:normal"
+          ]
+        },
+        {
           "id": "webref-sample.b79b223ad84cd25b",
           "input": "trim-start",
           "branches": [
@@ -24401,7 +24355,7 @@
           "id": "webref-sample.c3cd989b5cb9daba",
           "input": "space-all",
           "branches": [
-            "webref-profile.5c6219ddcd136553/term:0/type:spacing-trim/term:2/keyword:space-all"
+            "webref-profile.5c6219ddcd136553/term:0/type:spacing-trim/term:3/keyword:space-all"
           ]
         },
         {
@@ -38964,6 +38918,66 @@
       ]
     },
     {
+      "id": "webref-profile.a794218a426012e7",
+      "syntax": "normal | break-all | keep-all | keep-hangul | manual | auto-phrase | break-word",
+      "href": "https://drafts.csswg.org/css-text-4/#propdef-word-break",
+      "representativeProperty": "word-break",
+      "properties": [
+        "word-break"
+      ],
+      "samples": [
+        {
+          "id": "webref-sample.50ebcde1e38b77ba",
+          "input": "break-all",
+          "branches": [
+            "webref-profile.a794218a426012e7/term:1/keyword:break-all"
+          ]
+        },
+        {
+          "id": "webref-sample.a78fab5b1ab8ab71",
+          "input": "break-word",
+          "branches": [
+            "webref-profile.a794218a426012e7/term:6/keyword:break-word"
+          ]
+        },
+        {
+          "id": "webref-sample.b06da25691e145c6",
+          "input": "normal",
+          "branches": [
+            "webref-profile.a794218a426012e7/term:0/keyword:normal"
+          ]
+        },
+        {
+          "id": "webref-sample.b65b2cd6b3ca4d72",
+          "input": "manual",
+          "branches": [
+            "webref-profile.a794218a426012e7/term:4/keyword:manual"
+          ]
+        },
+        {
+          "id": "webref-sample.d05c979c7c31c031",
+          "input": "keep-hangul",
+          "branches": [
+            "webref-profile.a794218a426012e7/term:3/keyword:keep-hangul"
+          ]
+        },
+        {
+          "id": "webref-sample.d1d72a11d3d0dbf5",
+          "input": "keep-all",
+          "branches": [
+            "webref-profile.a794218a426012e7/term:2/keyword:keep-all"
+          ]
+        },
+        {
+          "id": "webref-sample.d5100c68d8b981c4",
+          "input": "auto-phrase",
+          "branches": [
+            "webref-profile.a794218a426012e7/term:5/keyword:auto-phrase"
+          ]
+        }
+      ]
+    },
+    {
       "id": "webref-profile.a7a8af1dfe0f5f26",
       "syntax": "<'mask-border-source'> || <'mask-border-slice'> [ / <'mask-border-width'>? [ / <'mask-border-outset'> ]? ]? || <'mask-border-repeat'> || <'mask-border-mode'>",
       "href": "https://compat.spec.whatwg.org/#propdef--webkit-mask-box-image",
@@ -41090,66 +41104,6 @@
           "input": "view(10%)",
           "branches": [
             "webref-profile.a84d4cd1617dac3e/combination:55"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "webref-profile.a8b352763ded80b3",
-      "syntax": "normal | source-order | flex-visual | flex-flow | grid-rows | grid-columns | grid-order",
-      "href": "https://drafts.csswg.org/css-display-4/#propdef-reading-flow",
-      "representativeProperty": "reading-flow",
-      "properties": [
-        "reading-flow"
-      ],
-      "samples": [
-        {
-          "id": "webref-sample.2a107536b2ce3ff2",
-          "input": "flex-flow",
-          "branches": [
-            "webref-profile.a8b352763ded80b3/term:3/keyword:flex-flow"
-          ]
-        },
-        {
-          "id": "webref-sample.3316fc84196dd194",
-          "input": "grid-columns",
-          "branches": [
-            "webref-profile.a8b352763ded80b3/term:5/keyword:grid-columns"
-          ]
-        },
-        {
-          "id": "webref-sample.749900b80e7bc687",
-          "input": "flex-visual",
-          "branches": [
-            "webref-profile.a8b352763ded80b3/term:2/keyword:flex-visual"
-          ]
-        },
-        {
-          "id": "webref-sample.965f31db2b075345",
-          "input": "source-order",
-          "branches": [
-            "webref-profile.a8b352763ded80b3/term:1/keyword:source-order"
-          ]
-        },
-        {
-          "id": "webref-sample.d2d2dcbe5b01d4cb",
-          "input": "normal",
-          "branches": [
-            "webref-profile.a8b352763ded80b3/term:0/keyword:normal"
-          ]
-        },
-        {
-          "id": "webref-sample.de5bab215593c47b",
-          "input": "grid-order",
-          "branches": [
-            "webref-profile.a8b352763ded80b3/term:6/keyword:grid-order"
-          ]
-        },
-        {
-          "id": "webref-sample.ef488164b2bbe864",
-          "input": "grid-rows",
-          "branches": [
-            "webref-profile.a8b352763ded80b3/term:4/keyword:grid-rows"
           ]
         }
       ]
@@ -46430,6 +46384,87 @@
           "input": "1",
           "branches": [
             "webref-profile.b19cde66c94f26e9/term:1/terminal:integer:0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "webref-profile.b2c635afe4fc949d",
+      "syntax": "normal | source-order | flex-visual | flex-flow | grid-rows | grid-columns | grid-order | grid-lanes-flow | grid-lanes-track | grid-lanes-order",
+      "href": "https://drafts.csswg.org/css-display-4/#propdef-reading-flow",
+      "representativeProperty": "reading-flow",
+      "properties": [
+        "reading-flow"
+      ],
+      "samples": [
+        {
+          "id": "webref-sample.0afdd356f6556686",
+          "input": "grid-order",
+          "branches": [
+            "webref-profile.b2c635afe4fc949d/term:6/keyword:grid-order"
+          ]
+        },
+        {
+          "id": "webref-sample.2702ab609f795e3a",
+          "input": "grid-lanes-flow",
+          "branches": [
+            "webref-profile.b2c635afe4fc949d/term:7/keyword:grid-lanes-flow"
+          ]
+        },
+        {
+          "id": "webref-sample.2eed46d9464c52cb",
+          "input": "flex-flow",
+          "branches": [
+            "webref-profile.b2c635afe4fc949d/term:3/keyword:flex-flow"
+          ]
+        },
+        {
+          "id": "webref-sample.5eff5cd151808947",
+          "input": "normal",
+          "branches": [
+            "webref-profile.b2c635afe4fc949d/term:0/keyword:normal"
+          ]
+        },
+        {
+          "id": "webref-sample.8063a74b16ecdbb9",
+          "input": "grid-lanes-order",
+          "branches": [
+            "webref-profile.b2c635afe4fc949d/term:9/keyword:grid-lanes-order"
+          ]
+        },
+        {
+          "id": "webref-sample.8270297bbad879ed",
+          "input": "flex-visual",
+          "branches": [
+            "webref-profile.b2c635afe4fc949d/term:2/keyword:flex-visual"
+          ]
+        },
+        {
+          "id": "webref-sample.8d49b4834464e7cc",
+          "input": "grid-columns",
+          "branches": [
+            "webref-profile.b2c635afe4fc949d/term:5/keyword:grid-columns"
+          ]
+        },
+        {
+          "id": "webref-sample.9704da84fc1cde22",
+          "input": "source-order",
+          "branches": [
+            "webref-profile.b2c635afe4fc949d/term:1/keyword:source-order"
+          ]
+        },
+        {
+          "id": "webref-sample.aa7f42481d266250",
+          "input": "grid-lanes-track",
+          "branches": [
+            "webref-profile.b2c635afe4fc949d/term:8/keyword:grid-lanes-track"
+          ]
+        },
+        {
+          "id": "webref-sample.ad9feb94cafc0114",
+          "input": "grid-rows",
+          "branches": [
+            "webref-profile.b2c635afe4fc949d/term:4/keyword:grid-rows"
           ]
         }
       ]
@@ -66406,19 +66441,6 @@
       ]
     ],
     [
-      "word-break",
-      "normal",
-      "normal",
-      "word-break: normal;",
-      [
-        [
-          "word-break",
-          "normal",
-          ""
-        ]
-      ]
-    ],
-    [
       "-webkit-transition-property",
       "none",
       "none",
@@ -68881,6 +68903,19 @@
       ]
     ],
     [
+      "word-break",
+      "normal",
+      "normal",
+      "word-break: normal;",
+      [
+        [
+          "word-break",
+          "normal",
+          ""
+        ]
+      ]
+    ],
+    [
       "-webkit-mask-box-image",
       "none",
       "",
@@ -69099,19 +69134,6 @@
         ],
         [
           "animation-range-end",
-          "normal",
-          ""
-        ]
-      ]
-    ],
-    [
-      "reading-flow",
-      "normal",
-      "normal",
-      "reading-flow: normal;",
-      [
-        [
-          "reading-flow",
           "normal",
           ""
         ]
@@ -69552,6 +69574,19 @@
         [
           "-webkit-line-clamp",
           "none",
+          ""
+        ]
+      ]
+    ],
+    [
+      "reading-flow",
+      "normal",
+      "normal",
+      "reading-flow: normal;",
+      [
+        [
+          "reading-flow",
+          "normal",
           ""
         ]
       ]
@@ -159785,81 +159820,6 @@
       "red __sheetom_invalid__"
     ],
     [
-      "webref-profile.56d276df2e9bc564",
-      "word-break",
-      "webref-sample.2be6e665f2096b5a",
-      "break-word",
-      "word-break: break-word;",
-      [
-        [
-          "word-break",
-          "break-word",
-          ""
-        ]
-      ],
-      "break-word __sheetom_invalid__"
-    ],
-    [
-      "webref-profile.56d276df2e9bc564",
-      "word-break",
-      "webref-sample.2f6d51deb92b9480",
-      "normal",
-      "word-break: normal;",
-      [
-        [
-          "word-break",
-          "normal",
-          ""
-        ]
-      ],
-      "normal __sheetom_invalid__"
-    ],
-    [
-      "webref-profile.56d276df2e9bc564",
-      "word-break",
-      "webref-sample.d0e0e0db5e108891",
-      "break-all",
-      "word-break: break-all;",
-      [
-        [
-          "word-break",
-          "break-all",
-          ""
-        ]
-      ],
-      "break-all __sheetom_invalid__"
-    ],
-    [
-      "webref-profile.56d276df2e9bc564",
-      "word-break",
-      "webref-sample.e6fc3cac768e103a",
-      "auto-phrase",
-      "word-break: auto-phrase;",
-      [
-        [
-          "word-break",
-          "auto-phrase",
-          ""
-        ]
-      ],
-      "auto-phrase __sheetom_invalid__"
-    ],
-    [
-      "webref-profile.56d276df2e9bc564",
-      "word-break",
-      "webref-sample.e8fcddad5696060c",
-      "keep-all",
-      "word-break: keep-all;",
-      [
-        [
-          "word-break",
-          "keep-all",
-          ""
-        ]
-      ],
-      "keep-all __sheetom_invalid__"
-    ],
-    [
       "webref-profile.57c83013c9497fff",
       "-webkit-transition-property",
       "webref-sample.3f8d85e3c0f3d0bc",
@@ -160143,6 +160103,21 @@
         ]
       ],
       "space-first __sheetom_invalid__"
+    ],
+    [
+      "webref-profile.5c6219ddcd136553",
+      "text-spacing-trim",
+      "webref-sample.ac58f0a66a99c878",
+      "normal",
+      "text-spacing-trim: normal;",
+      [
+        [
+          "text-spacing-trim",
+          "normal",
+          ""
+        ]
+      ],
+      "normal __sheetom_invalid__"
     ],
     [
       "webref-profile.5c6219ddcd136553",
@@ -211080,6 +211055,81 @@
       "none __sheetom_invalid__"
     ],
     [
+      "webref-profile.a794218a426012e7",
+      "word-break",
+      "webref-sample.50ebcde1e38b77ba",
+      "break-all",
+      "word-break: break-all;",
+      [
+        [
+          "word-break",
+          "break-all",
+          ""
+        ]
+      ],
+      "break-all __sheetom_invalid__"
+    ],
+    [
+      "webref-profile.a794218a426012e7",
+      "word-break",
+      "webref-sample.a78fab5b1ab8ab71",
+      "break-word",
+      "word-break: break-word;",
+      [
+        [
+          "word-break",
+          "break-word",
+          ""
+        ]
+      ],
+      "break-word __sheetom_invalid__"
+    ],
+    [
+      "webref-profile.a794218a426012e7",
+      "word-break",
+      "webref-sample.b06da25691e145c6",
+      "normal",
+      "word-break: normal;",
+      [
+        [
+          "word-break",
+          "normal",
+          ""
+        ]
+      ],
+      "normal __sheetom_invalid__"
+    ],
+    [
+      "webref-profile.a794218a426012e7",
+      "word-break",
+      "webref-sample.d1d72a11d3d0dbf5",
+      "keep-all",
+      "word-break: keep-all;",
+      [
+        [
+          "word-break",
+          "keep-all",
+          ""
+        ]
+      ],
+      "keep-all __sheetom_invalid__"
+    ],
+    [
+      "webref-profile.a794218a426012e7",
+      "word-break",
+      "webref-sample.d5100c68d8b981c4",
+      "auto-phrase",
+      "word-break: auto-phrase;",
+      [
+        [
+          "word-break",
+          "auto-phrase",
+          ""
+        ]
+      ],
+      "auto-phrase __sheetom_invalid__"
+    ],
+    [
       "webref-profile.a7a8af1dfe0f5f26",
       "-webkit-mask-box-image",
       "webref-sample.024a92bfcf98f29d",
@@ -222408,111 +222458,6 @@
         ]
       ],
       "normal running /"
-    ],
-    [
-      "webref-profile.a8b352763ded80b3",
-      "reading-flow",
-      "webref-sample.2a107536b2ce3ff2",
-      "flex-flow",
-      "reading-flow: flex-flow;",
-      [
-        [
-          "reading-flow",
-          "flex-flow",
-          ""
-        ]
-      ],
-      "flex-flow __sheetom_invalid__"
-    ],
-    [
-      "webref-profile.a8b352763ded80b3",
-      "reading-flow",
-      "webref-sample.3316fc84196dd194",
-      "grid-columns",
-      "reading-flow: grid-columns;",
-      [
-        [
-          "reading-flow",
-          "grid-columns",
-          ""
-        ]
-      ],
-      "grid-columns __sheetom_invalid__"
-    ],
-    [
-      "webref-profile.a8b352763ded80b3",
-      "reading-flow",
-      "webref-sample.749900b80e7bc687",
-      "flex-visual",
-      "reading-flow: flex-visual;",
-      [
-        [
-          "reading-flow",
-          "flex-visual",
-          ""
-        ]
-      ],
-      "flex-visual __sheetom_invalid__"
-    ],
-    [
-      "webref-profile.a8b352763ded80b3",
-      "reading-flow",
-      "webref-sample.965f31db2b075345",
-      "source-order",
-      "reading-flow: source-order;",
-      [
-        [
-          "reading-flow",
-          "source-order",
-          ""
-        ]
-      ],
-      "source-order __sheetom_invalid__"
-    ],
-    [
-      "webref-profile.a8b352763ded80b3",
-      "reading-flow",
-      "webref-sample.d2d2dcbe5b01d4cb",
-      "normal",
-      "reading-flow: normal;",
-      [
-        [
-          "reading-flow",
-          "normal",
-          ""
-        ]
-      ],
-      "normal __sheetom_invalid__"
-    ],
-    [
-      "webref-profile.a8b352763ded80b3",
-      "reading-flow",
-      "webref-sample.de5bab215593c47b",
-      "grid-order",
-      "reading-flow: grid-order;",
-      [
-        [
-          "reading-flow",
-          "grid-order",
-          ""
-        ]
-      ],
-      "grid-order __sheetom_invalid__"
-    ],
-    [
-      "webref-profile.a8b352763ded80b3",
-      "reading-flow",
-      "webref-sample.ef488164b2bbe864",
-      "grid-rows",
-      "reading-flow: grid-rows;",
-      [
-        [
-          "reading-flow",
-          "grid-rows",
-          ""
-        ]
-      ],
-      "grid-rows __sheetom_invalid__"
     ],
     [
       "webref-profile.aa5ce8bc2d9d7e98",
@@ -246963,6 +246908,111 @@
         ]
       ],
       "1 __sheetom_invalid__"
+    ],
+    [
+      "webref-profile.b2c635afe4fc949d",
+      "reading-flow",
+      "webref-sample.0afdd356f6556686",
+      "grid-order",
+      "reading-flow: grid-order;",
+      [
+        [
+          "reading-flow",
+          "grid-order",
+          ""
+        ]
+      ],
+      "grid-order __sheetom_invalid__"
+    ],
+    [
+      "webref-profile.b2c635afe4fc949d",
+      "reading-flow",
+      "webref-sample.2eed46d9464c52cb",
+      "flex-flow",
+      "reading-flow: flex-flow;",
+      [
+        [
+          "reading-flow",
+          "flex-flow",
+          ""
+        ]
+      ],
+      "flex-flow __sheetom_invalid__"
+    ],
+    [
+      "webref-profile.b2c635afe4fc949d",
+      "reading-flow",
+      "webref-sample.5eff5cd151808947",
+      "normal",
+      "reading-flow: normal;",
+      [
+        [
+          "reading-flow",
+          "normal",
+          ""
+        ]
+      ],
+      "normal __sheetom_invalid__"
+    ],
+    [
+      "webref-profile.b2c635afe4fc949d",
+      "reading-flow",
+      "webref-sample.8270297bbad879ed",
+      "flex-visual",
+      "reading-flow: flex-visual;",
+      [
+        [
+          "reading-flow",
+          "flex-visual",
+          ""
+        ]
+      ],
+      "flex-visual __sheetom_invalid__"
+    ],
+    [
+      "webref-profile.b2c635afe4fc949d",
+      "reading-flow",
+      "webref-sample.8d49b4834464e7cc",
+      "grid-columns",
+      "reading-flow: grid-columns;",
+      [
+        [
+          "reading-flow",
+          "grid-columns",
+          ""
+        ]
+      ],
+      "grid-columns __sheetom_invalid__"
+    ],
+    [
+      "webref-profile.b2c635afe4fc949d",
+      "reading-flow",
+      "webref-sample.9704da84fc1cde22",
+      "source-order",
+      "reading-flow: source-order;",
+      [
+        [
+          "reading-flow",
+          "source-order",
+          ""
+        ]
+      ],
+      "source-order __sheetom_invalid__"
+    ],
+    [
+      "webref-profile.b2c635afe4fc949d",
+      "reading-flow",
+      "webref-sample.ad9feb94cafc0114",
+      "grid-rows",
+      "reading-flow: grid-rows;",
+      [
+        [
+          "reading-flow",
+          "grid-rows",
+          ""
+        ]
+      ],
+      "grid-rows __sheetom_invalid__"
     ],
     [
       "webref-profile.b3420a57c3ef2e68",
