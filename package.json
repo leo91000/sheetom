@@ -1,6 +1,6 @@
 {
   "name": "sheetom",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "description": "A browser-compatible mutable CSSOM for JavaScript runtimes",
   "keywords": [
     "css",
@@ -48,19 +48,19 @@
     "SECURITY.md"
   ],
   "optionalDependencies": {
-    "@sheetom/native-darwin-arm64": "0.7.0",
-    "@sheetom/native-darwin-x64": "0.7.0",
-    "@sheetom/native-linux-arm-gnueabihf": "0.7.0",
-    "@sheetom/native-linux-arm-musleabihf": "0.7.0",
-    "@sheetom/native-linux-arm64-gnu": "0.7.0",
-    "@sheetom/native-linux-arm64-musl": "0.7.0",
-    "@sheetom/native-linux-ppc64-gnu": "0.7.0",
-    "@sheetom/native-linux-s390x-gnu": "0.7.0",
-    "@sheetom/native-linux-x64-gnu": "0.7.0",
-    "@sheetom/native-linux-x64-musl": "0.7.0",
-    "@sheetom/native-win32-arm64-msvc": "0.7.0",
-    "@sheetom/native-win32-ia32-msvc": "0.7.0",
-    "@sheetom/native-win32-x64-msvc": "0.7.0"
+    "@sheetom/native-darwin-arm64": "0.8.0",
+    "@sheetom/native-darwin-x64": "0.8.0",
+    "@sheetom/native-linux-arm-gnueabihf": "0.8.0",
+    "@sheetom/native-linux-arm-musleabihf": "0.8.0",
+    "@sheetom/native-linux-arm64-gnu": "0.8.0",
+    "@sheetom/native-linux-arm64-musl": "0.8.0",
+    "@sheetom/native-linux-ppc64-gnu": "0.8.0",
+    "@sheetom/native-linux-s390x-gnu": "0.8.0",
+    "@sheetom/native-linux-x64-gnu": "0.8.0",
+    "@sheetom/native-linux-x64-musl": "0.8.0",
+    "@sheetom/native-win32-arm64-msvc": "0.8.0",
+    "@sheetom/native-win32-ia32-msvc": "0.8.0",
+    "@sheetom/native-win32-x64-msvc": "0.8.0"
   },
   "scripts": {
     "build": "tsdown",
@@ -141,7 +141,7 @@
     "@types/css-tree": "^3.2.0",
     "@types/node": "^24.0.0",
     "@vitest/browser-playwright": "^5.1.0",
-    "@webref/css": "8.8.3",
+    "@webref/css": "8.8.4",
     "ajv": "^8.20.0",
     "binaryen": "132.0.0",
     "css-tree": "3.2.1",
@@ -150,11 +150,11 @@
     "playwright": "^1.62.1",
     "playwright-baseline": "npm:playwright-core@1.63.0",
     "playwright-oracle": "npm:playwright-core@1.62.1",
-    "rollup": "4.70.2",
+    "rollup": "5.0.4",
     "tsdown": "^0.23.0",
     "typedoc": "^0.28.20",
     "typescript": "^6.0.3",
-    "vite": "8.4.2",
+    "vite": "8.4.4",
     "vitest": "^5.1.0",
     "webpack": "5.113.0"
   },

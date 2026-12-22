@@ -137,6 +137,8 @@ bitflags! {
         const AFTER_WEBKIT_SCROLLBAR = 1 << 8;
         const AFTER_VIEW_TRANSITION = 1 << 9;
         const AFTER_UNKNOWN_PSEUDO_ELEMENT = 1 << 10;
+        const AFTER_GENERATED_CONTENT = 1 << 11;
+        const AFTER_MARKER = 1 << 12;
     }
 }
 
@@ -3036,9 +3038,22 @@ where
         }
       };
       let is_pseudo_element = !is_single_colon || is_css2_pseudo_element(&name);
+      // CSS Pseudo 4 allows a marker on generated list items. It must
+      // immediately follow ::before or ::after and cannot itself take a pseudo.
+      let marker = name.eq_ignore_ascii_case("marker");
+      if state.contains(SelectorParsingState::AFTER_MARKER) || (marker && (is_single_colon || is_functional)) {
+        return Err(input.new_custom_error(SelectorParseErrorKind::InvalidState));
+      }
+      let nested_marker = marker && state.contains(SelectorParsingState::AFTER_GENERATED_CONTENT)
+        && !state.contains(SelectorParsingState::DISALLOW_PSEUDOS);
+      state.remove(SelectorParsingState::AFTER_GENERATED_CONTENT);
       if is_pseudo_element {
-        if !state.allows_pseudos() {
+        if !state.allows_pseudos() && !nested_marker {
           return Err(input.new_custom_error(SelectorParseErrorKind::InvalidState));
+        }
+        state.set(SelectorParsingState::AFTER_MARKER, marker);
+        if !is_functional && (name.eq_ignore_ascii_case("before") || name.eq_ignore_ascii_case("after")) {
+          state.insert(SelectorParsingState::AFTER_GENERATED_CONTENT);
         }
         let pseudo_element = if is_functional {
           if P::parse_part(parser) && name.eq_ignore_ascii_case("part") {

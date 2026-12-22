@@ -67,3 +67,7 @@ expanding shorthands.
 The December 14 update validates the `@view-transition` types descriptor
 separately from `view-transition-class`. It handles case-insensitive `none`
 and rejects empty lists, mixed `none` lists and reserved `-ua-` identifiers.
+
+The December 21 update accepts a nonfunctional `::marker` on generated
+`::before` and `::after` list items. The selector parser rejects single-colon,
+functional and chained invalid forms before CSSOM mutation.

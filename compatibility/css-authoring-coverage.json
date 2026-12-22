@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "cutoff": "2026-12-14",
+  "cutoff": "2026-12-21",
   "evidenceGranularity": "Authoring surfaces: properties link to executable grammar profiles; selector/type/rule roots link to operation probes; APIs link to operation suites. BCD rendering subkeys do not imply evaluation support or a standalone test per compatibility key.",
   "summary": {
-    "families": 340,
-    "authoringSurfaces": 649,
-    "authoringKeyRecords": 3111,
+    "families": 346,
+    "authoringSurfaces": 653,
+    "authoringKeyRecords": 3160,
     "missingAuthoringKeyRecords": 0,
-    "domOrEvaluationKeyRecords": 1129,
-    "deferredKeyRecords": 469
+    "domOrEvaluationKeyRecords": 1138,
+    "deferredKeyRecords": 451
   },
   "surfaces": [
     {
@@ -637,7 +637,8 @@
       ],
       "profileIds": [],
       "probeIds": [
-        "rule.font-face"
+        "rule.font-face",
+        "dec21.metrics"
       ]
     },
     {
@@ -786,7 +787,8 @@
       ],
       "profileIds": [],
       "probeIds": [
-        "rule.supports"
+        "rule.supports",
+        "dec21.supports"
       ]
     },
     {
@@ -3110,6 +3112,20 @@
       "probeIds": []
     },
     {
+      "root": "css.properties.hyphenate-limit-chars",
+      "evidence": [
+        "scripts/check-webref-property-branches.ts",
+        "scripts/check-css-authoring-target.ts"
+      ],
+      "profileIds": [
+        "webref-profile.12448a888996d77f"
+      ],
+      "probeIds": [
+        "dec21.hyphenate.auto",
+        "dec21.hyphenate.6"
+      ]
+    },
+    {
       "root": "css.properties.hyphens",
       "evidence": [
         "scripts/check-webref-property-branches.ts"
@@ -3533,12 +3549,15 @@
     {
       "root": "css.properties.mask-clip",
       "evidence": [
-        "scripts/check-webref-property-branches.ts"
+        "scripts/check-webref-property-branches.ts",
+        "scripts/check-css-authoring-target.ts"
       ],
       "profileIds": [
         "webref-profile.a60e4446b87a5f04"
       ],
-      "probeIds": []
+      "probeIds": [
+        "dec21.mask-clip"
+      ]
     },
     {
       "root": "css.properties.mask-composite",
@@ -3566,12 +3585,15 @@
     {
       "root": "css.properties.mask-origin",
       "evidence": [
-        "scripts/check-webref-property-branches.ts"
+        "scripts/check-webref-property-branches.ts",
+        "scripts/check-css-authoring-target.ts"
       ],
       "profileIds": [
         "webref-profile.d6c7d9cfe2e90c5d"
       ],
-      "probeIds": []
+      "probeIds": [
+        "dec21.mask-origin"
+      ]
     },
     {
       "root": "css.properties.mask-position",
@@ -4854,12 +4876,19 @@
     {
       "root": "css.properties.text-box",
       "evidence": [
-        "scripts/check-webref-property-branches.ts"
+        "scripts/check-webref-property-branches.ts",
+        "scripts/check-css-authoring-target.ts"
       ],
       "profileIds": [
         "webref-profile.9452c2010062c140"
       ],
-      "probeIds": []
+      "probeIds": [
+        "dec21.box.0",
+        "dec21.box.1",
+        "dec21.box.2",
+        "dec21.box.3",
+        "dec21.box.4"
+      ]
     },
     {
       "root": "css.properties.text-box-edge",
@@ -4910,6 +4939,21 @@
         "webref-profile.3ab330933223ba7b"
       ],
       "probeIds": []
+    },
+    {
+      "root": "css.properties.text-decoration-inset",
+      "evidence": [
+        "tests/baseline-december.test.ts",
+        "scripts/check-css-authoring-target.ts"
+      ],
+      "profileIds": [],
+      "probeIds": [
+        "dec21.inset.0",
+        "dec21.inset.1",
+        "dec21.inset.2",
+        "dec21.inset.3",
+        "dec21.inset.4"
+      ]
     },
     {
       "root": "css.properties.text-decoration-line",
@@ -5274,6 +5318,22 @@
       "probeIds": []
     },
     {
+      "root": "css.properties.user-select",
+      "evidence": [
+        "scripts/check-webref-property-branches.ts",
+        "scripts/check-css-authoring-target.ts"
+      ],
+      "profileIds": [
+        "webref-profile.357cbd43b8c8bb5b"
+      ],
+      "probeIds": [
+        "dec21.select.all",
+        "dec21.select.text",
+        "dec21.select.auto",
+        "dec21.select.none"
+      ]
+    },
+    {
       "root": "css.properties.vector-effect",
       "evidence": [
         "scripts/check-webref-property-branches.ts",
@@ -5449,7 +5509,7 @@
         "scripts/check-webref-property-branches.ts"
       ],
       "profileIds": [
-        "webref-profile.56d276df2e9bc564"
+        "webref-profile.a794218a426012e7"
       ],
       "probeIds": []
     },
@@ -5977,6 +6037,18 @@
       "profileIds": [],
       "probeIds": [
         "selector.list"
+      ]
+    },
+    {
+      "root": "css.selectors.marker",
+      "evidence": [
+        "scripts/check-css-authoring-target.ts"
+      ],
+      "profileIds": [],
+      "probeIds": [
+        "selector.marker",
+        "selector.marker.before",
+        "selector.marker.after"
       ]
     },
     {
@@ -6541,7 +6613,20 @@
       ],
       "profileIds": [],
       "probeIds": [
-        "type.attr"
+        "type.attr",
+        "dec21.attr.angle",
+        "dec21.attr.color",
+        "dec21.attr.custom-ident",
+        "dec21.attr.ident",
+        "dec21.attr.image",
+        "dec21.attr.integer",
+        "dec21.attr.length",
+        "dec21.attr.length-percentage",
+        "dec21.attr.number",
+        "dec21.attr.percentage",
+        "dec21.attr.resolution",
+        "dec21.attr.string",
+        "dec21.attr.time"
       ]
     },
     {
@@ -6824,7 +6909,13 @@
         "gradient.44",
         "gradient.45",
         "gradient.46",
-        "gradient.47"
+        "gradient.47",
+        "dec21.linear-gradient",
+        "dec21.repeating-linear-gradient",
+        "dec21.radial-gradient",
+        "dec21.repeating-radial-gradient",
+        "dec21.conic-gradient",
+        "dec21.repeating-conic-gradient"
       ]
     },
     {
@@ -7033,7 +7124,11 @@
         "type.random.rgb",
         "type.random.relative-color",
         "type.random.color-mix",
-        "type.random.relative-color-mix"
+        "type.random.relative-color-mix",
+        "dec21.random.width",
+        "dec21.random.opacity",
+        "dec21.random.rotate",
+        "dec21.random.animation-duration"
       ]
     },
     {
@@ -9546,6 +9641,10 @@
       "id": "attr",
       "branches": [
         {
+          "key": "css.types.attr.attr-name_accepts_namespaces",
+          "disposition": "not-baseline"
+        },
+        {
           "key": "css.types.attr.declaration-value",
           "disposition": "authoring-surface",
           "surface": "css.types.attr"
@@ -9557,59 +9656,73 @@
         },
         {
           "key": "css.types.attr.type_function",
-          "disposition": "not-baseline"
+          "disposition": "authoring-surface",
+          "surface": "css.types.attr"
         },
         {
           "key": "css.types.attr.type_function.angle",
-          "disposition": "not-baseline"
+          "disposition": "authoring-surface",
+          "surface": "css.types.attr"
         },
         {
           "key": "css.types.attr.type_function.color",
-          "disposition": "not-baseline"
+          "disposition": "authoring-surface",
+          "surface": "css.types.attr"
         },
         {
           "key": "css.types.attr.type_function.custom-ident",
-          "disposition": "not-baseline"
+          "disposition": "authoring-surface",
+          "surface": "css.types.attr"
         },
         {
           "key": "css.types.attr.type_function.ident",
-          "disposition": "not-baseline"
+          "disposition": "authoring-surface",
+          "surface": "css.types.attr"
         },
         {
           "key": "css.types.attr.type_function.image",
-          "disposition": "not-baseline"
+          "disposition": "authoring-surface",
+          "surface": "css.types.attr"
         },
         {
           "key": "css.types.attr.type_function.integer",
-          "disposition": "not-baseline"
+          "disposition": "authoring-surface",
+          "surface": "css.types.attr"
         },
         {
           "key": "css.types.attr.type_function.length",
-          "disposition": "not-baseline"
+          "disposition": "authoring-surface",
+          "surface": "css.types.attr"
         },
         {
           "key": "css.types.attr.type_function.length-percentage",
-          "disposition": "not-baseline"
+          "disposition": "authoring-surface",
+          "surface": "css.types.attr"
         },
         {
           "key": "css.types.attr.type_function.number",
-          "disposition": "not-baseline"
+          "disposition": "authoring-surface",
+          "surface": "css.types.attr"
         },
         {
           "key": "css.types.attr.type_function.percentage",
-          "disposition": "not-baseline"
+          "disposition": "authoring-surface",
+          "surface": "css.types.attr"
         },
         {
           "key": "css.types.attr.type_function.resolution",
-          "disposition": "not-baseline"
+          "disposition": "authoring-surface",
+          "surface": "css.types.attr"
         },
         {
           "key": "css.types.attr.type_function.string",
-          "disposition": "not-baseline"
+          "disposition": "authoring-surface",
+          "surface": "css.types.attr"
         },
         {
           "key": "css.types.attr.type_function.time",
-          "disposition": "not-baseline"
+          "disposition": "authoring-surface",
+          "surface": "css.types.attr"
         }
       ]
     },
@@ -15341,6 +15454,41 @@
       ]
     },
     {
+      "id": "font-metric-overrides",
+      "branches": [
+        {
+          "key": "api.FontFace.ascentOverride",
+          "disposition": "dom-or-evaluation",
+          "reason": "DOM association, document registry, browser collection, rendering, or animation execution; accompanying CSS syntax is audited separately."
+        },
+        {
+          "key": "api.FontFace.descentOverride",
+          "disposition": "dom-or-evaluation",
+          "reason": "DOM association, document registry, browser collection, rendering, or animation execution; accompanying CSS syntax is audited separately."
+        },
+        {
+          "key": "api.FontFace.lineGapOverride",
+          "disposition": "dom-or-evaluation",
+          "reason": "DOM association, document registry, browser collection, rendering, or animation execution; accompanying CSS syntax is audited separately."
+        },
+        {
+          "key": "css.at-rules.font-face.ascent-override",
+          "disposition": "authoring-surface",
+          "surface": "css.at-rules.font-face"
+        },
+        {
+          "key": "css.at-rules.font-face.descent-override",
+          "disposition": "authoring-surface",
+          "surface": "css.at-rules.font-face"
+        },
+        {
+          "key": "css.at-rules.font-face.line-gap-override",
+          "disposition": "authoring-surface",
+          "surface": "css.at-rules.font-face"
+        }
+      ]
+    },
+    {
       "id": "font-optical-sizing",
       "branches": [
         {
@@ -17500,6 +17648,21 @@
           "key": "css.properties.hyphenate-character.auto",
           "disposition": "authoring-surface",
           "surface": "css.properties.hyphenate-character"
+        }
+      ]
+    },
+    {
+      "id": "hyphenate-limit-chars",
+      "branches": [
+        {
+          "key": "css.properties.hyphenate-limit-chars",
+          "disposition": "authoring-surface",
+          "surface": "css.properties.hyphenate-limit-chars"
+        },
+        {
+          "key": "css.properties.hyphenate-limit-chars.auto",
+          "disposition": "authoring-surface",
+          "surface": "css.properties.hyphenate-limit-chars"
         }
       ]
     },
@@ -20089,6 +20252,21 @@
       ]
     },
     {
+      "id": "marker",
+      "branches": [
+        {
+          "key": "css.selectors.marker",
+          "disposition": "authoring-surface",
+          "surface": "css.selectors.marker"
+        },
+        {
+          "key": "css.selectors.marker.animation_and_transition_support",
+          "disposition": "dom-or-evaluation",
+          "reason": "Animation execution or timing inheritance on a pseudo-element. Selector authoring is audited separately."
+        }
+      ]
+    },
+    {
       "id": "mask-type",
       "branches": [
         {
@@ -20127,7 +20305,8 @@
         },
         {
           "key": "css.properties.mask-clip.border-box",
-          "disposition": "not-baseline"
+          "disposition": "authoring-surface",
+          "surface": "css.properties.mask-clip"
         },
         {
           "key": "css.properties.mask-clip.content",
@@ -20135,7 +20314,8 @@
         },
         {
           "key": "css.properties.mask-clip.content-box",
-          "disposition": "not-baseline"
+          "disposition": "authoring-surface",
+          "surface": "css.properties.mask-clip"
         },
         {
           "key": "css.properties.mask-clip.fill-box",
@@ -20151,7 +20331,8 @@
         },
         {
           "key": "css.properties.mask-clip.padding-box",
-          "disposition": "not-baseline"
+          "disposition": "authoring-surface",
+          "surface": "css.properties.mask-clip"
         },
         {
           "key": "css.properties.mask-clip.stroke-box",
@@ -20236,7 +20417,8 @@
         },
         {
           "key": "css.properties.mask-origin.border-box",
-          "disposition": "not-baseline"
+          "disposition": "authoring-surface",
+          "surface": "css.properties.mask-origin"
         },
         {
           "key": "css.properties.mask-origin.content",
@@ -20244,7 +20426,8 @@
         },
         {
           "key": "css.properties.mask-origin.content-box",
-          "disposition": "not-baseline"
+          "disposition": "authoring-surface",
+          "surface": "css.properties.mask-origin"
         },
         {
           "key": "css.properties.mask-origin.fill-box",
@@ -20256,7 +20439,8 @@
         },
         {
           "key": "css.properties.mask-origin.padding-box",
-          "disposition": "not-baseline"
+          "disposition": "authoring-surface",
+          "surface": "css.properties.mask-origin"
         },
         {
           "key": "css.properties.mask-origin.stroke-box",
@@ -23395,11 +23579,13 @@
         },
         {
           "key": "css.types.random.property-index-scoped",
-          "disposition": "not-baseline"
+          "disposition": "authoring-surface",
+          "surface": "css.types.random"
         },
         {
           "key": "css.types.random.property-scoped",
-          "disposition": "not-baseline"
+          "disposition": "authoring-surface",
+          "surface": "css.types.random"
         }
       ]
     },
@@ -24858,6 +25044,16 @@
         },
         {
           "key": "css.at-rules.supports.selector",
+          "disposition": "authoring-surface",
+          "surface": "css.at-rules.supports"
+        }
+      ]
+    },
+    {
+      "id": "supports-at-rule",
+      "branches": [
+        {
+          "key": "css.at-rules.supports.at-rule",
           "disposition": "authoring-surface",
           "surface": "css.at-rules.supports"
         }
@@ -27318,7 +27514,8 @@
         },
         {
           "key": "svg.elements.script.async",
-          "disposition": "not-baseline"
+          "disposition": "dom-or-evaluation",
+          "reason": "DOM association, document registry, browser collection, rendering, or animation execution; accompanying CSS syntax is audited separately."
         },
         {
           "key": "svg.elements.script.defer",
@@ -30003,7 +30200,27 @@
           "surface": "css.properties.text-box-edge"
         },
         {
+          "key": "css.properties.text-box-edge.alphabetic",
+          "disposition": "authoring-surface",
+          "surface": "css.properties.text-box-edge"
+        },
+        {
           "key": "css.properties.text-box-edge.auto",
+          "disposition": "authoring-surface",
+          "surface": "css.properties.text-box-edge"
+        },
+        {
+          "key": "css.properties.text-box-edge.cap",
+          "disposition": "authoring-surface",
+          "surface": "css.properties.text-box-edge"
+        },
+        {
+          "key": "css.properties.text-box-edge.ex",
+          "disposition": "authoring-surface",
+          "surface": "css.properties.text-box-edge"
+        },
+        {
+          "key": "css.properties.text-box-edge.text",
           "disposition": "authoring-surface",
           "surface": "css.properties.text-box-edge"
         },
@@ -30033,7 +30250,52 @@
           "surface": "css.properties.text-box-trim"
         },
         {
+          "key": "css.properties.text-box.alphabetic",
+          "disposition": "authoring-surface",
+          "surface": "css.properties.text-box"
+        },
+        {
+          "key": "css.properties.text-box.auto",
+          "disposition": "authoring-surface",
+          "surface": "css.properties.text-box"
+        },
+        {
+          "key": "css.properties.text-box.cap",
+          "disposition": "authoring-surface",
+          "surface": "css.properties.text-box"
+        },
+        {
+          "key": "css.properties.text-box.ex",
+          "disposition": "authoring-surface",
+          "surface": "css.properties.text-box"
+        },
+        {
+          "key": "css.properties.text-box.none",
+          "disposition": "authoring-surface",
+          "surface": "css.properties.text-box"
+        },
+        {
           "key": "css.properties.text-box.normal",
+          "disposition": "authoring-surface",
+          "surface": "css.properties.text-box"
+        },
+        {
+          "key": "css.properties.text-box.text",
+          "disposition": "authoring-surface",
+          "surface": "css.properties.text-box"
+        },
+        {
+          "key": "css.properties.text-box.trim-both",
+          "disposition": "authoring-surface",
+          "surface": "css.properties.text-box"
+        },
+        {
+          "key": "css.properties.text-box.trim-end",
+          "disposition": "authoring-surface",
+          "surface": "css.properties.text-box"
+        },
+        {
+          "key": "css.properties.text-box.trim-start",
           "disposition": "authoring-surface",
           "surface": "css.properties.text-box"
         },
@@ -30201,6 +30463,21 @@
           "key": "css.properties.text-decoration.underline",
           "disposition": "authoring-surface",
           "surface": "css.properties.text-decoration"
+        }
+      ]
+    },
+    {
+      "id": "text-decoration-inset",
+      "branches": [
+        {
+          "key": "css.properties.text-decoration-inset",
+          "disposition": "authoring-surface",
+          "surface": "css.properties.text-decoration-inset"
+        },
+        {
+          "key": "css.properties.text-decoration-inset.auto",
+          "disposition": "authoring-surface",
+          "surface": "css.properties.text-decoration-inset"
         }
       ]
     },
@@ -31363,12 +31640,46 @@
       ]
     },
     {
+      "id": "user-select",
+      "branches": [
+        {
+          "key": "css.properties.user-select",
+          "disposition": "authoring-surface",
+          "surface": "css.properties.user-select"
+        },
+        {
+          "key": "css.properties.user-select.all",
+          "disposition": "authoring-surface",
+          "surface": "css.properties.user-select"
+        },
+        {
+          "key": "css.properties.user-select.auto",
+          "disposition": "authoring-surface",
+          "surface": "css.properties.user-select"
+        },
+        {
+          "key": "css.properties.user-select.none",
+          "disposition": "authoring-surface",
+          "surface": "css.properties.user-select"
+        },
+        {
+          "key": "css.properties.user-select.text",
+          "disposition": "authoring-surface",
+          "surface": "css.properties.user-select"
+        }
+      ]
+    },
+    {
       "id": "vertical-align",
       "branches": [
         {
           "key": "css.properties.vertical-align",
           "disposition": "authoring-surface",
           "surface": "css.properties.vertical-align"
+        },
+        {
+          "key": "css.properties.vertical-align.alphabetic",
+          "disposition": "not-baseline"
         },
         {
           "key": "css.properties.vertical-align.baseline",
@@ -31379,6 +31690,22 @@
           "key": "css.properties.vertical-align.bottom",
           "disposition": "authoring-surface",
           "surface": "css.properties.vertical-align"
+        },
+        {
+          "key": "css.properties.vertical-align.central",
+          "disposition": "not-baseline"
+        },
+        {
+          "key": "css.properties.vertical-align.hanging",
+          "disposition": "not-baseline"
+        },
+        {
+          "key": "css.properties.vertical-align.ideographic",
+          "disposition": "not-baseline"
+        },
+        {
+          "key": "css.properties.vertical-align.mathematical",
+          "disposition": "not-baseline"
         },
         {
           "key": "css.properties.vertical-align.middle",
@@ -31536,7 +31863,8 @@
         },
         {
           "key": "api.Window.pageswap_event",
-          "disposition": "not-baseline"
+          "disposition": "dom-or-evaluation",
+          "reason": "DOM association, document registry, browser collection, rendering, or animation execution; accompanying CSS syntax is audited separately."
         },
         {
           "key": "css.properties.view-transition-name",
@@ -31569,14 +31897,29 @@
           "surface": "css.selectors.view-transition-image-pair"
         },
         {
+          "key": "css.selectors.view-transition-image-pair.inherits_animation_timing_properties",
+          "disposition": "dom-or-evaluation",
+          "reason": "Animation execution or timing inheritance on a pseudo-element. Selector authoring is audited separately."
+        },
+        {
           "key": "css.selectors.view-transition-new",
           "disposition": "authoring-surface",
           "surface": "css.selectors.view-transition-new"
         },
         {
+          "key": "css.selectors.view-transition-new.inherits_animation_timing_properties",
+          "disposition": "dom-or-evaluation",
+          "reason": "Animation execution or timing inheritance on a pseudo-element. Selector authoring is audited separately."
+        },
+        {
           "key": "css.selectors.view-transition-old",
           "disposition": "authoring-surface",
           "surface": "css.selectors.view-transition-old"
+        },
+        {
+          "key": "css.selectors.view-transition-old.inherits_animation_timing_properties",
+          "disposition": "dom-or-evaluation",
+          "reason": "Animation execution or timing inheritance on a pseudo-element. Selector authoring is audited separately."
         }
       ]
     },
