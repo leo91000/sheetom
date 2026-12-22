@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { test } from "vitest";
 
 import { CSSStyleRule, CSSStyleSheet, parseStyleSheet } from "../../src/index.js";
@@ -26,11 +26,11 @@ const mutation = fc.oneof(
   }),
 );
 
-test("arbitrary declaration sequences preserve reparsable stylesheet output", () => {
+test("arbitrary declaration sequences preserve reparsable stylesheet output", async () => {
   const numRuns = Number.parseInt(process.env.SHEETOM_FUZZ_RUNS ?? "200", 10);
 
-  fc.assert(
-    fc.property(fc.array(mutation, { maxLength: 50 }), mutations => {
+  await fc.assert(
+    fc.asyncProperty(fc.array(mutation, { maxLength: 50 }), async mutations => {
       const sheet = new CSSStyleSheet();
       sheet.insertRule(".fuzz {}");
       const rule = sheet.cssRules[0];
