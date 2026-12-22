@@ -1,5 +1,5 @@
 {
   "abiVersion": 6,
-  "sheetomVersion": "0.7.0",
-  "syntaxEngineSetSha256": "d1646e3926ff2633f48bf14371a90358473d2295ae631b0119fcb13ab6e4b9ea"
+  "sheetomVersion": "0.8.0",
+  "syntaxEngineSetSha256": "2d981fcf4e250f94bb6ea8c35c52d30173d3ac22f13b94e5b012b7b8f2c478b7"
 }

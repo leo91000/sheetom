@@ -440,7 +440,7 @@ mod tests {
             };
             owner_counts[index] += 1;
         }
-        assert_eq!(owner_counts, [0, 429, 22, 218, 42]);
+        assert_eq!(owner_counts, [0, 429, 22, 219, 42]);
     }
 
     #[test]
