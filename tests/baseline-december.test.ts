@@ -67,3 +67,106 @@ test("view transition descriptors keep the last valid values and a frozen type l
   assert.deepEqual(replacement.types, []);
   assert.equal(replacement.cssText, "@view-transition { types: none; }");
 });
+
+test("decoration insets preserve pairs, priority and typed calculations", () => {
+  const name = "text-decoration-inset";
+  const sheet = new api.CSSStyleSheet();
+  sheet.replaceSync("u { text-decoration-inset: 0; }");
+  const rule = sheet.cssRules[0];
+  assert.ok(rule instanceof api.CSSStyleRule);
+  const { style } = rule;
+  assert.equal(style.textDecorationInset, "0px");
+  for (const [input, expected] of [
+    ["AUTO", "auto"], ["-1em 4%", "-1em 4%"], ["1px 1px", "1px"],
+    ["calc(2% + 1px)", "calc(2% + 1px)"], ["calc(1px + 2px)", "calc(3px)"],
+    ["random(property-scoped, 1px, 2px)", "random(ua-text-decoration-inset, 1px, 2px)"],
+  ] as const) {
+    assert.ok(api.CSS.supports(name, input));
+    style.setProperty(name, input, "important");
+    assert.equal(style.textDecorationInset, expected);
+    assert.equal(style.getPropertyPriority(name), "important");
+    const before = style.cssText;
+    for (const bad of ["auto auto", "auto 2px", "2px auto", "1", "1px 2px 3px", "calc(1s)", "calc(1)"]) {
+      assert.equal(api.CSS.supports(name, bad), false, bad);
+      style.textDecorationInset = bad;
+      assert.equal(style.cssText, before, bad);
+    }
+    const copy = new api.CSSStyleSheet();
+    copy.replaceSync(sheet.serializeStrict());
+    assertAuthoringRoundTrip(api, sheet, copy);
+    assert.equal(style.removeProperty(name), expected);
+  }
+});
+
+test("scoped random keys resolve at the authored shorthand before expansion", () => {
+  const sheet = new api.CSSStyleSheet();
+  sheet.replaceSync(".a { margin: random(property-scoped, 1px, 2px) random(property-index-scoped, 3px, 4px); }");
+  const rule = sheet.cssRules[0];
+  assert.ok(rule instanceof api.CSSStyleRule);
+  const { style } = rule;
+  assert.equal(style.marginTop, "random(ua-margin, 1px, 2px)");
+  assert.equal(style.marginBottom, style.marginTop);
+  assert.equal(style.marginRight, "random(ua-margin-2, 3px, 4px)");
+  assert.equal(style.marginLeft, style.marginRight);
+  style.width = String.raw`random(PROPERTY-\73 coped element-scoped --Size, 1px, 2px)`;
+  assert.equal(style.width, "random(--Size element-scoped ua-width, 1px, 2px)");
+  const before = style.cssText;
+  for (const bad of ["property-scoped property-index-scoped", "property-scoped property-scoped",
+    "property-index-scoped property-index-scoped", "auto property-scoped", "property-scoped ua-other"]) {
+    const value = `random(${bad}, 1px, 2px)`;
+    assert.equal(api.CSS.supports("width", value), false, value);
+    style.width = value;
+    assert.equal(style.cssText, before);
+  }
+  const copy = new api.CSSStyleSheet();
+  copy.replaceSync(sheet.serializeStrict());
+  assertAuthoringRoundTrip(api, sheet, copy);
+});
+
+test("at-rule queries require a supported at-keyword and compose with selector queries", () => {
+  const condition = String.raw`at-rule(@M\65 dia) and selector(li::before::marker)`;
+  assert.ok(api.CSS.supports(condition));
+  assert.ok(api.CSS.supports("not at-rule(@unknown)"));
+  for (const body of ["", "media", "@media screen", "@unknown", "@font-face; font-family", "@media, @page"]) {
+    assert.equal(api.CSS.supports(`at-rule(${body})`), false, body);
+  }
+  const sheet = new api.CSSStyleSheet();
+  sheet.insertRule("@supports at-rule(@font-face) { li::after::marker { color: red; } }");
+  const group = sheet.cssRules[0];
+  assert.ok(group instanceof api.CSSSupportsRule);
+  assert.equal(group.conditionText, "at-rule(@font-face)");
+  const rule = group.cssRules[0];
+  assert.ok(rule instanceof api.CSSStyleRule);
+  for (const bad of ["li:marker", "li::marker()", "li::marker::marker", "li::first-line::marker", "li::marker:hover"]) {
+    assert.equal(api.CSS.supports(`selector(${bad})`), false, bad);
+    rule.selectorText = bad;
+    assert.equal(rule.selectorText, "li::after::marker");
+    assert.throws(() => group.insertRule(`${bad} {}`), { name: "SyntaxError" });
+    assert.equal(group.cssRules[0], rule);
+  }
+  const copy = new api.CSSStyleSheet();
+  copy.replaceSync(sheet.serializeStrict());
+  assertAuthoringRoundTrip(api, sheet, copy);
+});
+
+test("font metric overrides are descriptors with atomic invalid writes", () => {
+  const sheet = new api.CSSStyleSheet();
+  sheet.replaceSync("@font-face { font-family: Test; }");
+  const rule = sheet.cssRules[0];
+  assert.ok(rule instanceof api.CSSFontFaceRule);
+  const { style } = rule;
+  for (const name of ["ascent-override", "descent-override", "line-gap-override"]) {
+    assert.equal(api.CSS.supports(name, "25%"), false);
+    style.setProperty(name, "25%");
+    assert.equal(style.getPropertyValue(name), "25%");
+    for (const bad of ["-1%", "1px", "10% 20%"]) {
+      style.setProperty(name, bad);
+      assert.equal(style.getPropertyValue(name), "25%");
+    }
+    style.setProperty(name, "normal");
+    assert.equal(style.getPropertyValue(name), "normal");
+  }
+  const copy = new api.CSSStyleSheet();
+  copy.replaceSync(sheet.serializeStrict());
+  assertAuthoringRoundTrip(api, sheet, copy);
+});

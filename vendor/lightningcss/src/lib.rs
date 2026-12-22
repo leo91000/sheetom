@@ -6691,6 +6691,18 @@ mod tests {
   }
 
   #[test]
+  fn test_marker_selectors() {
+    for selector in ["li::marker", "div::before::marker", "div::after::marker"] {
+      let source = format!("{selector} {{color: red}}");
+      assert!(StyleSheet::parse(&source, ParserOptions::default()).is_ok(), "{selector}");
+    }
+    for selector in ["li:marker", "li::marker()", "li::marker:hover", "li::marker::marker", "li::first-line::marker"] {
+      let source = format!("{selector} {{color: red}}");
+      assert!(StyleSheet::parse(&source, ParserOptions::default()).is_err(), "{selector}");
+    }
+  }
+
+  #[test]
   fn test_selectors() {
     minify_test(":nth-col(2n) {width: 20px}", ":nth-col(2n){width:20px}");
     minify_test(":nth-col(10n-1) {width: 20px}", ":nth-col(10n-1){width:20px}");

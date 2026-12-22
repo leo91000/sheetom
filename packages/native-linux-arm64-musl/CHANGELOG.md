@@ -1,5 +1,9 @@
 # @sheetom/native-linux-arm64-musl
 
+## 0.8.0
+
+No changes in this release.
+
 ## 0.7.0
 
 No changes in this release.

@@ -3,8 +3,8 @@ import { createHash } from "node:crypto";
 import { readFile, writeFile } from "node:fs/promises";
 
 const targetUrl = new URL("../compatibility/css-feature-target.json", import.meta.url);
-const cutoff = "2026-12-14";
-const sourceSha256 = "30a225ca5c16869da09aacee590dbb322c50c75b4d0243e8572a7023254dc265";
+const cutoff = "2026-12-21";
+const sourceSha256 = "a9a628dadd5a907cbe2265e5563b0ce56b8825254a642c76d93c6d0da634b620";
 const beforeCutoff = status => ["low", "high"].includes(status?.baseline)
   && typeof status.baseline_low_date === "string" && status.baseline_low_date <= cutoff;
 
@@ -51,9 +51,9 @@ if (sourcePath) {
     schemaVersion: 1,
     cutoff,
     source: {
-      package: "web-features", version: "3.50.0",
-      revision: "c9491cf6789188dcf4432a77a8d8503cf88b0a23",
-      url: "https://registry.npmjs.org/web-features/-/web-features-3.50.0.tgz",
+      package: "web-features", version: "3.51.0",
+      revision: "975f1b58c18121726925b6fd9a7f8fa8cd0cd1dd",
+      url: "https://registry.npmjs.org/web-features/-/web-features-3.51.0.tgz",
       dataSha256: sourceSha256,
     },
     experimental: {
@@ -73,8 +73,8 @@ const manifest = JSON.parse(await readFile(targetUrl, "utf8"));
 assert.equal(manifest.schemaVersion, 1);
 assert.equal(manifest.cutoff, cutoff);
 assert.equal(manifest.source.dataSha256, sourceSha256);
-assert.equal(manifest.source.version, "3.50.0");
-assert.equal(manifest.features.length, 340);
+assert.equal(manifest.source.version, "3.51.0");
+assert.equal(manifest.features.length, 346);
 assert.equal(new Set(manifest.features.map(feature => feature.id)).size, manifest.features.length);
 for (const feature of manifest.features) {
   assert.ok(feature.branches.some(branch => branch.eligible) || feature.baselineLowDate && feature.baselineLowDate <= cutoff, feature.id);
