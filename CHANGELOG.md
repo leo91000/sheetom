@@ -1,5 +1,11 @@
 # sheetom
 
+## 0.8.1
+
+### Patch Changes
+
+- 30eb43c: Reject negative numbers, lengths and percentages anywhere in a `stroke-dasharray` list. Invalid writes now preserve the previous declaration and its priority on both native and WebAssembly backends.
+
 ## 0.8.0
 
 ### Minor Changes
