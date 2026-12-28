@@ -598,6 +598,7 @@ const NON_NEGATIVE_LONGHANDS: &[&str] = &[
     "scroll-padding-right",
     "scroll-padding-top",
     "shape-margin",
+    "stroke-dasharray",
     "text-stroke-width",
     "width",
 ];
@@ -642,6 +643,8 @@ mod tests {
     fn enforces_property_specific_domains() {
         for (name, value) in [
             ("appearance", "red"),
+            ("stroke-dasharray", "1px, -2px"),
+            ("stroke-dasharray", "1 -2%"),
             ("animation-duration", "-1s"),
             ("padding", "auto"),
             ("scroll-margin", "10%"),

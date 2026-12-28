@@ -1,6 +1,8 @@
 # September 2026 CSS authoring target
 
-The [21 December audit](css-baseline-audit-2026-12-21.md) records the current
+The [28 December audit](css-baseline-audit-2026-12-28.md) records the current
+Baseline target, bounded WebDX dates and SVG dash lists.
+The [21 December audit](css-baseline-audit-2026-12-21.md) records its
 Baseline target, property scopes, decoration insets, marker selectors and
 at-rule queries. The [14 December audit](css-baseline-audit-2026-12-14.md) records its
 source, eligible branches, anchor conditions and transition descriptors. The

@@ -170,3 +170,36 @@ test("font metric overrides are descriptors with atomic invalid writes", () => {
   copy.replaceSync(sheet.serializeStrict());
   assertAuthoringRoundTrip(api, sheet, copy);
 });
+
+test("SVG dash lists reject direct negatives atomically and retain typed calculations", () => {
+  const name = "stroke-dasharray";
+  const sheet = new api.CSSStyleSheet();
+  sheet.replaceSync("path { stroke-dashoffset: -3px; stroke-dasharray: none; stroke-dasharray: 1 -2; }");
+  const rule = sheet.cssRules[0];
+  assert.ok(rule instanceof api.CSSStyleRule);
+  const { style } = rule;
+  assert.equal(style.strokeDasharray, "none");
+  assert.equal(style.strokeDashoffset, "-3px");
+  for (const [input, expected] of [
+    ["1 2px, 3%", "1, 2px, 3%"],
+    ["calc(-1px) 2", "calc(-1px), 2"],
+    ["calc(2% + 1px) 1", "calc(2% + 1px), 1"],
+    ["1, calc(1 + 1)", "1, calc(2)"],
+  ] as const) {
+    assert.ok(api.CSS.supports(name, input));
+    style.setProperty(name, input, "important");
+    assert.equal(style.strokeDasharray, expected);
+    const before = style.cssText;
+    for (const invalid of ["-1 2", "1 -2", "1px, -2px", "2, 1 -3%", "1,,2", "1, calc(2s)", "none 1"]) {
+      assert.equal(api.CSS.supports(name, invalid), false, invalid);
+      assert.equal(api.CSS.supports(`(${name}: ${invalid})`), false, invalid);
+      style.strokeDasharray = invalid;
+      assert.equal(style.cssText, before, invalid);
+      assert.equal(style.getPropertyPriority(name), "important");
+    }
+    const reparsed = new api.CSSStyleSheet();
+    reparsed.replaceSync(sheet.serializeStrict());
+    assertAuthoringRoundTrip(api, sheet, reparsed);
+    assert.equal(style.removeProperty(name), expected);
+  }
+});

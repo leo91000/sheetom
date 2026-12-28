@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "cutoff": "2026-12-21",
+  "cutoff": "2026-12-28",
   "evidenceGranularity": "Authoring surfaces: properties link to executable grammar profiles; selector/type/rule roots link to operation probes; APIs link to operation suites. BCD rendering subkeys do not imply evaluation support or a standalone test per compatibility key.",
   "summary": {
-    "families": 346,
-    "authoringSurfaces": 653,
-    "authoringKeyRecords": 3160,
+    "families": 347,
+    "authoringSurfaces": 671,
+    "authoringKeyRecords": 3198,
     "missingAuthoringKeyRecords": 0,
-    "domOrEvaluationKeyRecords": 1138,
-    "deferredKeyRecords": 451
+    "domOrEvaluationKeyRecords": 1167,
+    "deferredKeyRecords": 388
   },
   "surfaces": [
     {
@@ -2488,6 +2488,47 @@
       ]
     },
     {
+      "root": "css.properties.fill",
+      "evidence": [
+        "scripts/check-webref-property-branches.ts",
+        "scripts/check-css-authoring-target.ts"
+      ],
+      "profileIds": [
+        "webref-profile.fcc2d2d1a4fadfeb"
+      ],
+      "probeIds": [
+        "svg.fill.none",
+        "svg.fill.url"
+      ]
+    },
+    {
+      "root": "css.properties.fill-opacity",
+      "evidence": [
+        "scripts/check-webref-property-branches.ts",
+        "scripts/check-css-authoring-target.ts"
+      ],
+      "profileIds": [
+        "webref-profile.2669437893ea822f"
+      ],
+      "probeIds": [
+        "svg.fill-opacity"
+      ]
+    },
+    {
+      "root": "css.properties.fill-rule",
+      "evidence": [
+        "scripts/check-webref-property-branches.ts",
+        "scripts/check-css-authoring-target.ts"
+      ],
+      "profileIds": [
+        "webref-profile.d81448e0752aecdc"
+      ],
+      "probeIds": [
+        "svg.fill-rule.evenodd",
+        "svg.fill-rule.nonzero"
+      ]
+    },
+    {
       "root": "css.properties.filter",
       "evidence": [
         "scripts/check-webref-property-branches.ts",
@@ -3515,6 +3556,59 @@
         "webref-profile.51e8de4e740d4bd0"
       ],
       "probeIds": []
+    },
+    {
+      "root": "css.properties.marker",
+      "evidence": [
+        "scripts/check-webref-property-branches.ts",
+        "scripts/check-css-authoring-target.ts"
+      ],
+      "profileIds": [
+        "webref-profile.4865200ea2f03b37"
+      ],
+      "probeIds": [
+        "svg.marker.none",
+        "svg.marker.url"
+      ]
+    },
+    {
+      "root": "css.properties.marker-end",
+      "evidence": [
+        "scripts/check-webref-property-branches.ts",
+        "scripts/check-css-authoring-target.ts"
+      ],
+      "profileIds": [
+        "webref-profile.4865200ea2f03b37"
+      ],
+      "probeIds": [
+        "svg.marker-end"
+      ]
+    },
+    {
+      "root": "css.properties.marker-mid",
+      "evidence": [
+        "scripts/check-webref-property-branches.ts",
+        "scripts/check-css-authoring-target.ts"
+      ],
+      "profileIds": [
+        "webref-profile.4865200ea2f03b37"
+      ],
+      "probeIds": [
+        "svg.marker-mid"
+      ]
+    },
+    {
+      "root": "css.properties.marker-start",
+      "evidence": [
+        "scripts/check-webref-property-branches.ts",
+        "scripts/check-css-authoring-target.ts"
+      ],
+      "profileIds": [
+        "webref-profile.4865200ea2f03b37"
+      ],
+      "probeIds": [
+        "svg.marker-start"
+      ]
     },
     {
       "root": "css.properties.mask",
@@ -4824,6 +4918,147 @@
       "probeIds": []
     },
     {
+      "root": "css.properties.stop-color",
+      "evidence": [
+        "scripts/check-webref-property-branches.ts",
+        "scripts/check-css-authoring-target.ts"
+      ],
+      "profileIds": [
+        "webref-profile.5a80637c0303f8d4"
+      ],
+      "probeIds": [
+        "svg.stop-color.currentcolor",
+        "svg.stop-color.transparent"
+      ]
+    },
+    {
+      "root": "css.properties.stop-opacity",
+      "evidence": [
+        "scripts/check-webref-property-branches.ts",
+        "scripts/check-css-authoring-target.ts"
+      ],
+      "profileIds": [
+        "webref-profile.2669437893ea822f"
+      ],
+      "probeIds": [
+        "svg.stop-opacity"
+      ]
+    },
+    {
+      "root": "css.properties.stroke",
+      "evidence": [
+        "scripts/check-webref-property-branches.ts",
+        "scripts/check-css-authoring-target.ts"
+      ],
+      "profileIds": [
+        "webref-profile.fcc2d2d1a4fadfeb"
+      ],
+      "probeIds": [
+        "svg.stroke.none",
+        "svg.stroke.url"
+      ]
+    },
+    {
+      "root": "css.properties.stroke-dasharray",
+      "evidence": [
+        "scripts/check-webref-property-branches.ts",
+        "scripts/check-css-authoring-target.ts"
+      ],
+      "profileIds": [
+        "webref-profile.a2994bb6005b1204"
+      ],
+      "probeIds": [
+        "svg.stroke-dasharray.none",
+        "svg.stroke-dasharray.list",
+        "svg.stroke-dasharray.calc",
+        "svg.stroke-dasharray.mixed",
+        "svg.stroke-dasharray.number"
+      ]
+    },
+    {
+      "root": "css.properties.stroke-dashoffset",
+      "evidence": [
+        "scripts/check-webref-property-branches.ts",
+        "scripts/check-css-authoring-target.ts"
+      ],
+      "profileIds": [
+        "webref-profile.e557fc23cc9cbbf8"
+      ],
+      "probeIds": [
+        "svg.stroke-dashoffset"
+      ]
+    },
+    {
+      "root": "css.properties.stroke-linecap",
+      "evidence": [
+        "scripts/check-webref-property-branches.ts",
+        "scripts/check-css-authoring-target.ts"
+      ],
+      "profileIds": [
+        "webref-profile.2d255eb02dfd3c99"
+      ],
+      "probeIds": [
+        "svg.stroke-linecap.butt",
+        "svg.stroke-linecap.round",
+        "svg.stroke-linecap.square"
+      ]
+    },
+    {
+      "root": "css.properties.stroke-linejoin",
+      "evidence": [
+        "scripts/check-webref-property-branches.ts",
+        "scripts/check-css-authoring-target.ts"
+      ],
+      "profileIds": [
+        "webref-profile.18a5b000be0f003a"
+      ],
+      "probeIds": [
+        "svg.stroke-linejoin.bevel",
+        "svg.stroke-linejoin.miter",
+        "svg.stroke-linejoin.round"
+      ]
+    },
+    {
+      "root": "css.properties.stroke-miterlimit",
+      "evidence": [
+        "scripts/check-webref-property-branches.ts",
+        "scripts/check-css-authoring-target.ts"
+      ],
+      "profileIds": [
+        "webref-profile.3f55d2b6b9fee9f2"
+      ],
+      "probeIds": [
+        "svg.stroke-miterlimit",
+        "svg.stroke-miterlimit.fraction"
+      ]
+    },
+    {
+      "root": "css.properties.stroke-opacity",
+      "evidence": [
+        "scripts/check-webref-property-branches.ts",
+        "scripts/check-css-authoring-target.ts"
+      ],
+      "profileIds": [
+        "webref-profile.2669437893ea822f"
+      ],
+      "probeIds": [
+        "svg.stroke-opacity"
+      ]
+    },
+    {
+      "root": "css.properties.stroke-width",
+      "evidence": [
+        "scripts/check-webref-property-branches.ts",
+        "scripts/check-css-authoring-target.ts"
+      ],
+      "profileIds": [
+        "webref-profile.c9706e02d1b00dca"
+      ],
+      "probeIds": [
+        "svg.stroke-width"
+      ]
+    },
+    {
       "root": "css.properties.tab-size",
       "evidence": [
         "scripts/check-webref-property-branches.ts"
@@ -4862,6 +5097,21 @@
         "webref-profile.d0f4e2689eb652ed"
       ],
       "probeIds": []
+    },
+    {
+      "root": "css.properties.text-anchor",
+      "evidence": [
+        "scripts/check-webref-property-branches.ts",
+        "scripts/check-css-authoring-target.ts"
+      ],
+      "profileIds": [
+        "webref-profile.3121b793fb9fc522"
+      ],
+      "probeIds": [
+        "svg.text-anchor.start",
+        "svg.text-anchor.middle",
+        "svg.text-anchor.end"
+      ]
     },
     {
       "root": "css.properties.text-autospace",
@@ -22486,6 +22736,31 @@
       ]
     },
     {
+      "id": "opacity-svg",
+      "branches": [
+        {
+          "key": "css.properties.fill-opacity",
+          "disposition": "authoring-surface",
+          "surface": "css.properties.fill-opacity"
+        },
+        {
+          "key": "css.properties.stroke-opacity",
+          "disposition": "authoring-surface",
+          "surface": "css.properties.stroke-opacity"
+        },
+        {
+          "key": "svg.global_attributes.fill-opacity",
+          "disposition": "dom-or-evaluation",
+          "reason": "DOM association, document registry, browser collection, rendering, or animation execution; accompanying CSS syntax is audited separately."
+        },
+        {
+          "key": "svg.global_attributes.stroke-opacity",
+          "disposition": "dom-or-evaluation",
+          "reason": "DOM association, document registry, browser collection, rendering, or animation execution; accompanying CSS syntax is audited separately."
+        }
+      ]
+    },
+    {
       "id": "open-pseudo",
       "branches": [
         {
@@ -26637,23 +26912,28 @@
         },
         {
           "key": "css.properties.fill",
-          "disposition": "after-cutoff"
+          "disposition": "authoring-surface",
+          "surface": "css.properties.fill"
         },
         {
           "key": "css.properties.fill-rule",
-          "disposition": "after-cutoff"
+          "disposition": "authoring-surface",
+          "surface": "css.properties.fill-rule"
         },
         {
           "key": "css.properties.fill-rule.evenodd",
-          "disposition": "after-cutoff"
+          "disposition": "authoring-surface",
+          "surface": "css.properties.fill-rule"
         },
         {
           "key": "css.properties.fill-rule.nonzero",
-          "disposition": "after-cutoff"
+          "disposition": "authoring-surface",
+          "surface": "css.properties.fill-rule"
         },
         {
           "key": "css.properties.fill.none",
-          "disposition": "after-cutoff"
+          "disposition": "authoring-surface",
+          "surface": "css.properties.fill"
         },
         {
           "key": "css.properties.letter-spacing.svg_elements",
@@ -26662,35 +26942,43 @@
         },
         {
           "key": "css.properties.marker",
-          "disposition": "after-cutoff"
+          "disposition": "authoring-surface",
+          "surface": "css.properties.marker"
         },
         {
           "key": "css.properties.marker-end",
-          "disposition": "after-cutoff"
+          "disposition": "authoring-surface",
+          "surface": "css.properties.marker-end"
         },
         {
           "key": "css.properties.marker-end.none",
-          "disposition": "after-cutoff"
+          "disposition": "authoring-surface",
+          "surface": "css.properties.marker-end"
         },
         {
           "key": "css.properties.marker-mid",
-          "disposition": "after-cutoff"
+          "disposition": "authoring-surface",
+          "surface": "css.properties.marker-mid"
         },
         {
           "key": "css.properties.marker-mid.none",
-          "disposition": "after-cutoff"
+          "disposition": "authoring-surface",
+          "surface": "css.properties.marker-mid"
         },
         {
           "key": "css.properties.marker-start",
-          "disposition": "after-cutoff"
+          "disposition": "authoring-surface",
+          "surface": "css.properties.marker-start"
         },
         {
           "key": "css.properties.marker-start.none",
-          "disposition": "after-cutoff"
+          "disposition": "authoring-surface",
+          "surface": "css.properties.marker-start"
         },
         {
           "key": "css.properties.marker.none",
-          "disposition": "after-cutoff"
+          "disposition": "authoring-surface",
+          "surface": "css.properties.marker"
         },
         {
           "key": "css.properties.r",
@@ -26719,23 +27007,28 @@
         },
         {
           "key": "css.properties.stop-color",
-          "disposition": "after-cutoff"
+          "disposition": "authoring-surface",
+          "surface": "css.properties.stop-color"
         },
         {
           "key": "css.properties.stop-color.currentColor",
-          "disposition": "after-cutoff"
+          "disposition": "authoring-surface",
+          "surface": "css.properties.stop-color"
         },
         {
           "key": "css.properties.stop-color.transparent",
-          "disposition": "after-cutoff"
+          "disposition": "authoring-surface",
+          "surface": "css.properties.stop-color"
         },
         {
           "key": "css.properties.stop-opacity",
-          "disposition": "after-cutoff"
+          "disposition": "authoring-surface",
+          "surface": "css.properties.stop-opacity"
         },
         {
           "key": "css.properties.stroke",
-          "disposition": "after-cutoff"
+          "disposition": "authoring-surface",
+          "surface": "css.properties.stroke"
         },
         {
           "key": "css.properties.stroke-color",
@@ -26751,75 +27044,93 @@
         },
         {
           "key": "css.properties.stroke-dasharray",
-          "disposition": "after-cutoff"
+          "disposition": "authoring-surface",
+          "surface": "css.properties.stroke-dasharray"
         },
         {
           "key": "css.properties.stroke-dasharray.none",
-          "disposition": "after-cutoff"
+          "disposition": "authoring-surface",
+          "surface": "css.properties.stroke-dasharray"
         },
         {
           "key": "css.properties.stroke-dashoffset",
-          "disposition": "after-cutoff"
+          "disposition": "authoring-surface",
+          "surface": "css.properties.stroke-dashoffset"
         },
         {
           "key": "css.properties.stroke-linecap",
-          "disposition": "after-cutoff"
+          "disposition": "authoring-surface",
+          "surface": "css.properties.stroke-linecap"
         },
         {
           "key": "css.properties.stroke-linecap.butt",
-          "disposition": "after-cutoff"
+          "disposition": "authoring-surface",
+          "surface": "css.properties.stroke-linecap"
         },
         {
           "key": "css.properties.stroke-linecap.round",
-          "disposition": "after-cutoff"
+          "disposition": "authoring-surface",
+          "surface": "css.properties.stroke-linecap"
         },
         {
           "key": "css.properties.stroke-linecap.square",
-          "disposition": "after-cutoff"
+          "disposition": "authoring-surface",
+          "surface": "css.properties.stroke-linecap"
         },
         {
           "key": "css.properties.stroke-linejoin",
-          "disposition": "after-cutoff"
+          "disposition": "authoring-surface",
+          "surface": "css.properties.stroke-linejoin"
         },
         {
           "key": "css.properties.stroke-linejoin.bevel",
-          "disposition": "after-cutoff"
+          "disposition": "authoring-surface",
+          "surface": "css.properties.stroke-linejoin"
         },
         {
           "key": "css.properties.stroke-linejoin.miter",
-          "disposition": "after-cutoff"
+          "disposition": "authoring-surface",
+          "surface": "css.properties.stroke-linejoin"
         },
         {
           "key": "css.properties.stroke-linejoin.round",
-          "disposition": "after-cutoff"
+          "disposition": "authoring-surface",
+          "surface": "css.properties.stroke-linejoin"
         },
         {
           "key": "css.properties.stroke-miterlimit",
-          "disposition": "after-cutoff"
+          "disposition": "authoring-surface",
+          "surface": "css.properties.stroke-miterlimit"
         },
         {
           "key": "css.properties.stroke-width",
-          "disposition": "after-cutoff"
+          "disposition": "authoring-surface",
+          "surface": "css.properties.stroke-width"
         },
         {
           "key": "css.properties.stroke.none",
-          "disposition": "after-cutoff"
+          "disposition": "authoring-surface",
+          "surface": "css.properties.stroke"
         },
         {
           "key": "css.properties.text-anchor",
-          "disposition": "after-cutoff"
+          "disposition": "authoring-surface",
+          "surface": "css.properties.text-anchor"
         },
         {
           "key": "css.properties.text-anchor.end",
-          "disposition": "after-cutoff"
+          "disposition": "authoring-surface",
+          "surface": "css.properties.text-anchor"
         },
         {
           "key": "css.properties.text-anchor.middle",
-          "disposition": "after-cutoff"
+          "disposition": "authoring-surface",
+          "surface": "css.properties.text-anchor"
         },
         {
           "key": "css.properties.text-anchor.start",
-          "disposition": "after-cutoff"
+          "disposition": "authoring-surface",
+          "surface": "css.properties.text-anchor"
         },
         {
           "key": "css.properties.text-rendering",
@@ -27266,7 +27577,8 @@
         },
         {
           "key": "svg.elements.mpath",
-          "disposition": "after-cutoff"
+          "disposition": "dom-or-evaluation",
+          "reason": "DOM association, document registry, browser collection, rendering, or animation execution; accompanying CSS syntax is audited separately."
         },
         {
           "key": "svg.elements.mpath.href",
@@ -27817,7 +28129,8 @@
         },
         {
           "key": "svg.elements.view",
-          "disposition": "after-cutoff"
+          "disposition": "dom-or-evaluation",
+          "reason": "DOM association, document registry, browser collection, rendering, or animation execution; accompanying CSS syntax is audited separately."
         },
         {
           "key": "svg.elements.view.preserveAspectRatio",
@@ -27863,7 +28176,8 @@
         },
         {
           "key": "svg.global_attributes.clip-rule",
-          "disposition": "after-cutoff"
+          "disposition": "dom-or-evaluation",
+          "reason": "DOM association, document registry, browser collection, rendering, or animation execution; accompanying CSS syntax is audited separately."
         },
         {
           "key": "svg.global_attributes.color",
@@ -27876,7 +28190,8 @@
         },
         {
           "key": "svg.global_attributes.color-interpolation-filters",
-          "disposition": "after-cutoff"
+          "disposition": "dom-or-evaluation",
+          "reason": "DOM association, document registry, browser collection, rendering, or animation execution; accompanying CSS syntax is audited separately."
         },
         {
           "key": "svg.global_attributes.color-interpolation.linearGradient",
@@ -27903,11 +28218,13 @@
         },
         {
           "key": "svg.global_attributes.dominant-baseline",
-          "disposition": "after-cutoff"
+          "disposition": "dom-or-evaluation",
+          "reason": "DOM association, document registry, browser collection, rendering, or animation execution; accompanying CSS syntax is audited separately."
         },
         {
           "key": "svg.global_attributes.fill-rule",
-          "disposition": "after-cutoff"
+          "disposition": "dom-or-evaluation",
+          "reason": "DOM association, document registry, browser collection, rendering, or animation execution; accompanying CSS syntax is audited separately."
         },
         {
           "key": "svg.global_attributes.id",
@@ -27931,15 +28248,18 @@
         },
         {
           "key": "svg.global_attributes.marker-end",
-          "disposition": "after-cutoff"
+          "disposition": "dom-or-evaluation",
+          "reason": "DOM association, document registry, browser collection, rendering, or animation execution; accompanying CSS syntax is audited separately."
         },
         {
           "key": "svg.global_attributes.marker-mid",
-          "disposition": "after-cutoff"
+          "disposition": "dom-or-evaluation",
+          "reason": "DOM association, document registry, browser collection, rendering, or animation execution; accompanying CSS syntax is audited separately."
         },
         {
           "key": "svg.global_attributes.marker-start",
-          "disposition": "after-cutoff"
+          "disposition": "dom-or-evaluation",
+          "reason": "DOM association, document registry, browser collection, rendering, or animation execution; accompanying CSS syntax is audited separately."
         },
         {
           "key": "svg.global_attributes.mask",
@@ -27968,7 +28288,8 @@
         },
         {
           "key": "svg.global_attributes.shape-rendering",
-          "disposition": "after-cutoff"
+          "disposition": "dom-or-evaluation",
+          "reason": "DOM association, document registry, browser collection, rendering, or animation execution; accompanying CSS syntax is audited separately."
         },
         {
           "key": "svg.global_attributes.stop-color",
@@ -27982,31 +28303,38 @@
         },
         {
           "key": "svg.global_attributes.stroke",
-          "disposition": "after-cutoff"
+          "disposition": "dom-or-evaluation",
+          "reason": "DOM association, document registry, browser collection, rendering, or animation execution; accompanying CSS syntax is audited separately."
         },
         {
           "key": "svg.global_attributes.stroke-dasharray",
-          "disposition": "after-cutoff"
+          "disposition": "dom-or-evaluation",
+          "reason": "DOM association, document registry, browser collection, rendering, or animation execution; accompanying CSS syntax is audited separately."
         },
         {
           "key": "svg.global_attributes.stroke-dashoffset",
-          "disposition": "after-cutoff"
+          "disposition": "dom-or-evaluation",
+          "reason": "DOM association, document registry, browser collection, rendering, or animation execution; accompanying CSS syntax is audited separately."
         },
         {
           "key": "svg.global_attributes.stroke-linecap",
-          "disposition": "after-cutoff"
+          "disposition": "dom-or-evaluation",
+          "reason": "DOM association, document registry, browser collection, rendering, or animation execution; accompanying CSS syntax is audited separately."
         },
         {
           "key": "svg.global_attributes.stroke-linejoin",
-          "disposition": "after-cutoff"
+          "disposition": "dom-or-evaluation",
+          "reason": "DOM association, document registry, browser collection, rendering, or animation execution; accompanying CSS syntax is audited separately."
         },
         {
           "key": "svg.global_attributes.stroke-miterlimit",
-          "disposition": "after-cutoff"
+          "disposition": "dom-or-evaluation",
+          "reason": "DOM association, document registry, browser collection, rendering, or animation execution; accompanying CSS syntax is audited separately."
         },
         {
           "key": "svg.global_attributes.stroke-width",
-          "disposition": "after-cutoff"
+          "disposition": "dom-or-evaluation",
+          "reason": "DOM association, document registry, browser collection, rendering, or animation execution; accompanying CSS syntax is audited separately."
         },
         {
           "key": "svg.global_attributes.style",
@@ -28015,7 +28343,8 @@
         },
         {
           "key": "svg.global_attributes.text-anchor",
-          "disposition": "after-cutoff"
+          "disposition": "dom-or-evaluation",
+          "reason": "DOM association, document registry, browser collection, rendering, or animation execution; accompanying CSS syntax is audited separately."
         },
         {
           "key": "svg.global_attributes.text-decoration",
@@ -28048,7 +28377,8 @@
         },
         {
           "key": "svg.global_attributes.vector-effect",
-          "disposition": "after-cutoff"
+          "disposition": "dom-or-evaluation",
+          "reason": "DOM association, document registry, browser collection, rendering, or animation execution; accompanying CSS syntax is audited separately."
         },
         {
           "key": "svg.global_attributes.visibility",
@@ -29179,15 +29509,18 @@
         },
         {
           "key": "svg.elements.feComposite",
-          "disposition": "after-cutoff"
+          "disposition": "dom-or-evaluation",
+          "reason": "DOM association, document registry, browser collection, rendering, or animation execution; accompanying CSS syntax is audited separately."
         },
         {
           "key": "svg.elements.feComposite.in",
-          "disposition": "after-cutoff"
+          "disposition": "dom-or-evaluation",
+          "reason": "DOM association, document registry, browser collection, rendering, or animation execution; accompanying CSS syntax is audited separately."
         },
         {
           "key": "svg.elements.feComposite.in2",
-          "disposition": "after-cutoff"
+          "disposition": "dom-or-evaluation",
+          "reason": "DOM association, document registry, browser collection, rendering, or animation execution; accompanying CSS syntax is audited separately."
         },
         {
           "key": "svg.elements.feComposite.k1",
@@ -29211,7 +29544,8 @@
         },
         {
           "key": "svg.elements.feComposite.operator",
-          "disposition": "after-cutoff"
+          "disposition": "dom-or-evaluation",
+          "reason": "DOM association, document registry, browser collection, rendering, or animation execution; accompanying CSS syntax is audited separately."
         },
         {
           "key": "svg.elements.feComposite.operator.lighter_value",
@@ -29320,7 +29654,8 @@
         },
         {
           "key": "svg.elements.feDistantLight",
-          "disposition": "after-cutoff"
+          "disposition": "dom-or-evaluation",
+          "reason": "DOM association, document registry, browser collection, rendering, or animation execution; accompanying CSS syntax is audited separately."
         },
         {
           "key": "svg.elements.feDistantLight.azimuth",
@@ -29384,7 +29719,8 @@
         },
         {
           "key": "svg.elements.feGaussianBlur",
-          "disposition": "after-cutoff"
+          "disposition": "dom-or-evaluation",
+          "reason": "DOM association, document registry, browser collection, rendering, or animation execution; accompanying CSS syntax is audited separately."
         },
         {
           "key": "svg.elements.feGaussianBlur.edgeMode",
@@ -29392,11 +29728,13 @@
         },
         {
           "key": "svg.elements.feGaussianBlur.in",
-          "disposition": "after-cutoff"
+          "disposition": "dom-or-evaluation",
+          "reason": "DOM association, document registry, browser collection, rendering, or animation execution; accompanying CSS syntax is audited separately."
         },
         {
           "key": "svg.elements.feGaussianBlur.stdDeviation",
-          "disposition": "after-cutoff"
+          "disposition": "dom-or-evaluation",
+          "reason": "DOM association, document registry, browser collection, rendering, or animation execution; accompanying CSS syntax is audited separately."
         },
         {
           "key": "svg.elements.feImage",

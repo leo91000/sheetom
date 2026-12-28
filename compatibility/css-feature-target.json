@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "cutoff": "2026-12-21",
+  "cutoff": "2026-12-28",
   "source": {
     "package": "web-features",
     "version": "3.51.0",
@@ -17,10 +17,10 @@
     "mixinDraftSha256": "4967c197dfd1b86cb321b835ebcdb2577974bc80d7097294294cd75a8249a76c"
   },
   "summary": {
-    "featureFamilies": 346,
-    "uniqueCompatibilityKeys": 4749,
-    "eligibleKeyRecords": 4298,
-    "deferredKeyRecords": 451
+    "featureFamilies": 347,
+    "uniqueCompatibilityKeys": 4753,
+    "eligibleKeyRecords": 4365,
+    "deferredKeyRecords": 388
   },
   "features": [
     {
@@ -22270,6 +22270,44 @@
       ]
     },
     {
+      "id": "opacity-svg",
+      "name": "Opacity (SVG)",
+      "baselineLowDate": "≤2020-03-24",
+      "specifications": [
+        "https://w3c.github.io/svgwg/svg2-draft/render.html#ObjectAndGroupOpacityProperties"
+      ],
+      "branches": [
+        {
+          "key": "css.properties.fill-opacity",
+          "baseline": "high",
+          "baselineLowDate": "≤2017-04-05",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "css.properties.stroke-opacity",
+          "baseline": "high",
+          "baselineLowDate": "≤2017-04-05",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "svg.global_attributes.fill-opacity",
+          "baseline": "high",
+          "baselineLowDate": "≤2020-03-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        },
+        {
+          "key": "svg.global_attributes.stroke-opacity",
+          "baseline": "high",
+          "baselineLowDate": "≤2020-03-24",
+          "eligible": true,
+          "eligibility": "within-cutoff"
+        }
+      ]
+    },
+    {
       "id": "open-pseudo",
       "name": ":open",
       "baselineLowDate": "2026-05-11",
@@ -28389,36 +28427,36 @@
           "key": "css.properties.fill",
           "baseline": "high",
           "baselineLowDate": "≤2017-04-05",
-          "eligible": false,
-          "eligibility": "after-cutoff"
+          "eligible": true,
+          "eligibility": "within-cutoff"
         },
         {
           "key": "css.properties.fill-rule",
           "baseline": "high",
           "baselineLowDate": "≤2017-04-05",
-          "eligible": false,
-          "eligibility": "after-cutoff"
+          "eligible": true,
+          "eligibility": "within-cutoff"
         },
         {
           "key": "css.properties.fill-rule.evenodd",
           "baseline": "high",
           "baselineLowDate": "≤2017-04-05",
-          "eligible": false,
-          "eligibility": "after-cutoff"
+          "eligible": true,
+          "eligibility": "within-cutoff"
         },
         {
           "key": "css.properties.fill-rule.nonzero",
           "baseline": "high",
           "baselineLowDate": "≤2017-04-05",
-          "eligible": false,
-          "eligibility": "after-cutoff"
+          "eligible": true,
+          "eligibility": "within-cutoff"
         },
         {
           "key": "css.properties.fill.none",
           "baseline": "high",
           "baselineLowDate": "≤2017-04-05",
-          "eligible": false,
-          "eligibility": "after-cutoff"
+          "eligible": true,
+          "eligibility": "within-cutoff"
         },
         {
           "key": "css.properties.letter-spacing.svg_elements",
@@ -28431,57 +28469,57 @@
           "key": "css.properties.marker",
           "baseline": "high",
           "baselineLowDate": "≤2017-04-05",
-          "eligible": false,
-          "eligibility": "after-cutoff"
+          "eligible": true,
+          "eligibility": "within-cutoff"
         },
         {
           "key": "css.properties.marker-end",
           "baseline": "high",
           "baselineLowDate": "≤2017-04-05",
-          "eligible": false,
-          "eligibility": "after-cutoff"
+          "eligible": true,
+          "eligibility": "within-cutoff"
         },
         {
           "key": "css.properties.marker-end.none",
           "baseline": "high",
           "baselineLowDate": "≤2017-04-05",
-          "eligible": false,
-          "eligibility": "after-cutoff"
+          "eligible": true,
+          "eligibility": "within-cutoff"
         },
         {
           "key": "css.properties.marker-mid",
           "baseline": "high",
           "baselineLowDate": "≤2017-04-05",
-          "eligible": false,
-          "eligibility": "after-cutoff"
+          "eligible": true,
+          "eligibility": "within-cutoff"
         },
         {
           "key": "css.properties.marker-mid.none",
           "baseline": "high",
           "baselineLowDate": "≤2017-04-05",
-          "eligible": false,
-          "eligibility": "after-cutoff"
+          "eligible": true,
+          "eligibility": "within-cutoff"
         },
         {
           "key": "css.properties.marker-start",
           "baseline": "high",
           "baselineLowDate": "≤2017-04-05",
-          "eligible": false,
-          "eligibility": "after-cutoff"
+          "eligible": true,
+          "eligibility": "within-cutoff"
         },
         {
           "key": "css.properties.marker-start.none",
           "baseline": "high",
           "baselineLowDate": "≤2017-04-05",
-          "eligible": false,
-          "eligibility": "after-cutoff"
+          "eligible": true,
+          "eligibility": "within-cutoff"
         },
         {
           "key": "css.properties.marker.none",
           "baseline": "high",
           "baselineLowDate": "≤2017-04-05",
-          "eligible": false,
-          "eligibility": "after-cutoff"
+          "eligible": true,
+          "eligibility": "within-cutoff"
         },
         {
           "key": "css.properties.r",
@@ -28522,36 +28560,36 @@
           "key": "css.properties.stop-color",
           "baseline": "high",
           "baselineLowDate": "≤2017-04-05",
-          "eligible": false,
-          "eligibility": "after-cutoff"
+          "eligible": true,
+          "eligibility": "within-cutoff"
         },
         {
           "key": "css.properties.stop-color.currentColor",
           "baseline": "high",
           "baselineLowDate": "≤2017-04-05",
-          "eligible": false,
-          "eligibility": "after-cutoff"
+          "eligible": true,
+          "eligibility": "within-cutoff"
         },
         {
           "key": "css.properties.stop-color.transparent",
           "baseline": "high",
           "baselineLowDate": "≤2017-04-05",
-          "eligible": false,
-          "eligibility": "after-cutoff"
+          "eligible": true,
+          "eligibility": "within-cutoff"
         },
         {
           "key": "css.properties.stop-opacity",
           "baseline": "high",
           "baselineLowDate": "≤2017-04-05",
-          "eligible": false,
-          "eligibility": "after-cutoff"
+          "eligible": true,
+          "eligibility": "within-cutoff"
         },
         {
           "key": "css.properties.stroke",
           "baseline": "high",
           "baselineLowDate": "≤2017-04-05",
-          "eligible": false,
-          "eligibility": "after-cutoff"
+          "eligible": true,
+          "eligibility": "within-cutoff"
         },
         {
           "key": "css.properties.stroke-color",
@@ -28578,127 +28616,127 @@
           "key": "css.properties.stroke-dasharray",
           "baseline": "high",
           "baselineLowDate": "≤2017-04-05",
-          "eligible": false,
-          "eligibility": "after-cutoff"
+          "eligible": true,
+          "eligibility": "within-cutoff"
         },
         {
           "key": "css.properties.stroke-dasharray.none",
           "baseline": "high",
           "baselineLowDate": "≤2017-04-05",
-          "eligible": false,
-          "eligibility": "after-cutoff"
+          "eligible": true,
+          "eligibility": "within-cutoff"
         },
         {
           "key": "css.properties.stroke-dashoffset",
           "baseline": "high",
           "baselineLowDate": "≤2017-04-05",
-          "eligible": false,
-          "eligibility": "after-cutoff"
+          "eligible": true,
+          "eligibility": "within-cutoff"
         },
         {
           "key": "css.properties.stroke-linecap",
           "baseline": "high",
           "baselineLowDate": "≤2017-04-05",
-          "eligible": false,
-          "eligibility": "after-cutoff"
+          "eligible": true,
+          "eligibility": "within-cutoff"
         },
         {
           "key": "css.properties.stroke-linecap.butt",
           "baseline": "high",
           "baselineLowDate": "≤2017-04-05",
-          "eligible": false,
-          "eligibility": "after-cutoff"
+          "eligible": true,
+          "eligibility": "within-cutoff"
         },
         {
           "key": "css.properties.stroke-linecap.round",
           "baseline": "high",
           "baselineLowDate": "≤2017-04-05",
-          "eligible": false,
-          "eligibility": "after-cutoff"
+          "eligible": true,
+          "eligibility": "within-cutoff"
         },
         {
           "key": "css.properties.stroke-linecap.square",
           "baseline": "high",
           "baselineLowDate": "≤2017-04-05",
-          "eligible": false,
-          "eligibility": "after-cutoff"
+          "eligible": true,
+          "eligibility": "within-cutoff"
         },
         {
           "key": "css.properties.stroke-linejoin",
           "baseline": "high",
           "baselineLowDate": "≤2017-04-05",
-          "eligible": false,
-          "eligibility": "after-cutoff"
+          "eligible": true,
+          "eligibility": "within-cutoff"
         },
         {
           "key": "css.properties.stroke-linejoin.bevel",
           "baseline": "high",
           "baselineLowDate": "≤2017-04-05",
-          "eligible": false,
-          "eligibility": "after-cutoff"
+          "eligible": true,
+          "eligibility": "within-cutoff"
         },
         {
           "key": "css.properties.stroke-linejoin.miter",
           "baseline": "high",
           "baselineLowDate": "≤2017-04-05",
-          "eligible": false,
-          "eligibility": "after-cutoff"
+          "eligible": true,
+          "eligibility": "within-cutoff"
         },
         {
           "key": "css.properties.stroke-linejoin.round",
           "baseline": "high",
           "baselineLowDate": "≤2017-04-05",
-          "eligible": false,
-          "eligibility": "after-cutoff"
+          "eligible": true,
+          "eligibility": "within-cutoff"
         },
         {
           "key": "css.properties.stroke-miterlimit",
           "baseline": "high",
           "baselineLowDate": "≤2017-04-05",
-          "eligible": false,
-          "eligibility": "after-cutoff"
+          "eligible": true,
+          "eligibility": "within-cutoff"
         },
         {
           "key": "css.properties.stroke-width",
           "baseline": "high",
           "baselineLowDate": "≤2017-04-05",
-          "eligible": false,
-          "eligibility": "after-cutoff"
+          "eligible": true,
+          "eligibility": "within-cutoff"
         },
         {
           "key": "css.properties.stroke.none",
           "baseline": "high",
           "baselineLowDate": "≤2017-04-05",
-          "eligible": false,
-          "eligibility": "after-cutoff"
+          "eligible": true,
+          "eligibility": "within-cutoff"
         },
         {
           "key": "css.properties.text-anchor",
           "baseline": "high",
           "baselineLowDate": "≤2016-08-02",
-          "eligible": false,
-          "eligibility": "after-cutoff"
+          "eligible": true,
+          "eligibility": "within-cutoff"
         },
         {
           "key": "css.properties.text-anchor.end",
           "baseline": "high",
           "baselineLowDate": "≤2016-08-02",
-          "eligible": false,
-          "eligibility": "after-cutoff"
+          "eligible": true,
+          "eligibility": "within-cutoff"
         },
         {
           "key": "css.properties.text-anchor.middle",
           "baseline": "high",
           "baselineLowDate": "≤2016-08-02",
-          "eligible": false,
-          "eligibility": "after-cutoff"
+          "eligible": true,
+          "eligibility": "within-cutoff"
         },
         {
           "key": "css.properties.text-anchor.start",
           "baseline": "high",
           "baselineLowDate": "≤2016-08-02",
-          "eligible": false,
-          "eligibility": "after-cutoff"
+          "eligible": true,
+          "eligibility": "within-cutoff"
         },
         {
           "key": "css.properties.text-rendering",
@@ -29334,8 +29372,8 @@
           "key": "svg.elements.mpath",
           "baseline": "high",
           "baselineLowDate": "≤2018-10-02",
-          "eligible": false,
-          "eligibility": "after-cutoff"
+          "eligible": true,
+          "eligibility": "within-cutoff"
         },
         {
           "key": "svg.elements.mpath.href",
@@ -30118,8 +30156,8 @@
           "key": "svg.elements.view",
           "baseline": "high",
           "baselineLowDate": "≤2018-10-02",
-          "eligible": false,
-          "eligibility": "after-cutoff"
+          "eligible": true,
+          "eligibility": "within-cutoff"
         },
         {
           "key": "svg.elements.view.preserveAspectRatio",
@@ -30188,8 +30226,8 @@
           "key": "svg.global_attributes.clip-rule",
           "baseline": "high",
           "baselineLowDate": "≤2020-07-28",
-          "eligible": false,
-          "eligibility": "after-cutoff"
+          "eligible": true,
+          "eligibility": "within-cutoff"
         },
         {
           "key": "svg.global_attributes.color",
@@ -30209,8 +30247,8 @@
           "key": "svg.global_attributes.color-interpolation-filters",
           "baseline": "high",
           "baselineLowDate": "≤2020-07-28",
-          "eligible": false,
-          "eligibility": "after-cutoff"
+          "eligible": true,
+          "eligibility": "within-cutoff"
         },
         {
           "key": "svg.global_attributes.color-interpolation.linearGradient",
@@ -30251,15 +30289,15 @@
           "key": "svg.global_attributes.dominant-baseline",
           "baseline": "high",
           "baselineLowDate": "≤2020-07-28",
-          "eligible": false,
-          "eligibility": "after-cutoff"
+          "eligible": true,
+          "eligibility": "within-cutoff"
         },
         {
           "key": "svg.global_attributes.fill-rule",
           "baseline": "high",
           "baselineLowDate": "≤2020-03-24",
-          "eligible": false,
-          "eligibility": "after-cutoff"
+          "eligible": true,
+          "eligibility": "within-cutoff"
         },
         {
           "key": "svg.global_attributes.id",
@@ -30293,22 +30331,22 @@
           "key": "svg.global_attributes.marker-end",
           "baseline": "high",
           "baselineLowDate": "≤2020-07-28",
-          "eligible": false,
-          "eligibility": "after-cutoff"
+          "eligible": true,
+          "eligibility": "within-cutoff"
         },
         {
           "key": "svg.global_attributes.marker-mid",
           "baseline": "high",
           "baselineLowDate": "≤2020-07-28",
-          "eligible": false,
-          "eligibility": "after-cutoff"
+          "eligible": true,
+          "eligibility": "within-cutoff"
         },
         {
           "key": "svg.global_attributes.marker-start",
           "baseline": "high",
           "baselineLowDate": "≤2020-07-28",
-          "eligible": false,
-          "eligibility": "after-cutoff"
+          "eligible": true,
+          "eligibility": "within-cutoff"
         },
         {
           "key": "svg.global_attributes.mask",
@@ -30349,8 +30387,8 @@
           "key": "svg.global_attributes.shape-rendering",
           "baseline": "high",
           "baselineLowDate": "≤2020-07-28",
-          "eligible": false,
-          "eligibility": "after-cutoff"
+          "eligible": true,
+          "eligibility": "within-cutoff"
         },
         {
           "key": "svg.global_attributes.stop-color",
@@ -30370,50 +30408,50 @@
           "key": "svg.global_attributes.stroke",
           "baseline": "high",
           "baselineLowDate": "≤2020-07-28",
-          "eligible": false,
-          "eligibility": "after-cutoff"
+          "eligible": true,
+          "eligibility": "within-cutoff"
         },
         {
           "key": "svg.global_attributes.stroke-dasharray",
           "baseline": "high",
           "baselineLowDate": "≤2020-03-24",
-          "eligible": false,
-          "eligibility": "after-cutoff"
+          "eligible": true,
+          "eligibility": "within-cutoff"
         },
         {
           "key": "svg.global_attributes.stroke-dashoffset",
           "baseline": "high",
           "baselineLowDate": "≤2020-03-24",
-          "eligible": false,
-          "eligibility": "after-cutoff"
+          "eligible": true,
+          "eligibility": "within-cutoff"
         },
         {
           "key": "svg.global_attributes.stroke-linecap",
           "baseline": "high",
           "baselineLowDate": "≤2020-03-24",
-          "eligible": false,
-          "eligibility": "after-cutoff"
+          "eligible": true,
+          "eligibility": "within-cutoff"
         },
         {
           "key": "svg.global_attributes.stroke-linejoin",
           "baseline": "high",
           "baselineLowDate": "≤2020-03-24",
-          "eligible": false,
-          "eligibility": "after-cutoff"
+          "eligible": true,
+          "eligibility": "within-cutoff"
         },
         {
           "key": "svg.global_attributes.stroke-miterlimit",
           "baseline": "high",
           "baselineLowDate": "≤2020-03-24",
-          "eligible": false,
-          "eligibility": "after-cutoff"
+          "eligible": true,
+          "eligibility": "within-cutoff"
         },
         {
           "key": "svg.global_attributes.stroke-width",
           "baseline": "high",
           "baselineLowDate": "≤2020-03-24",
-          "eligible": false,
-          "eligibility": "after-cutoff"
+          "eligible": true,
+          "eligibility": "within-cutoff"
         },
         {
           "key": "svg.global_attributes.style",
@@ -30426,8 +30464,8 @@
           "key": "svg.global_attributes.text-anchor",
           "baseline": "high",
           "baselineLowDate": "≤2020-07-28",
-          "eligible": false,
-          "eligibility": "after-cutoff"
+          "eligible": true,
+          "eligibility": "within-cutoff"
         },
         {
           "key": "svg.global_attributes.text-decoration",
@@ -30475,8 +30513,8 @@
           "key": "svg.global_attributes.vector-effect",
           "baseline": "high",
           "baselineLowDate": "≤2020-07-28",
-          "eligible": false,
-          "eligibility": "after-cutoff"
+          "eligible": true,
+          "eligibility": "within-cutoff"
         },
         {
           "key": "svg.global_attributes.visibility",
@@ -32067,22 +32105,22 @@
           "key": "svg.elements.feComposite",
           "baseline": "high",
           "baselineLowDate": "≤2018-10-02",
-          "eligible": false,
-          "eligibility": "after-cutoff"
+          "eligible": true,
+          "eligibility": "within-cutoff"
         },
         {
           "key": "svg.elements.feComposite.in",
           "baseline": "high",
           "baselineLowDate": "≤2018-10-02",
-          "eligible": false,
-          "eligibility": "after-cutoff"
+          "eligible": true,
+          "eligibility": "within-cutoff"
         },
         {
           "key": "svg.elements.feComposite.in2",
           "baseline": "high",
           "baselineLowDate": "≤2018-10-02",
-          "eligible": false,
-          "eligibility": "after-cutoff"
+          "eligible": true,
+          "eligibility": "within-cutoff"
         },
         {
           "key": "svg.elements.feComposite.k1",
@@ -32116,8 +32154,8 @@
           "key": "svg.elements.feComposite.operator",
           "baseline": "high",
           "baselineLowDate": "≤2018-10-02",
-          "eligible": false,
-          "eligibility": "after-cutoff"
+          "eligible": true,
+          "eligibility": "within-cutoff"
         },
         {
           "key": "svg.elements.feComposite.operator.lighter_value",
@@ -32270,8 +32308,8 @@
           "key": "svg.elements.feDistantLight",
           "baseline": "high",
           "baselineLowDate": "≤2018-10-02",
-          "eligible": false,
-          "eligibility": "after-cutoff"
+          "eligible": true,
+          "eligibility": "within-cutoff"
         },
         {
           "key": "svg.elements.feDistantLight.azimuth",
@@ -32361,8 +32399,8 @@
           "key": "svg.elements.feGaussianBlur",
           "baseline": "high",
           "baselineLowDate": "≤2018-10-02",
-          "eligible": false,
-          "eligibility": "after-cutoff"
+          "eligible": true,
+          "eligibility": "within-cutoff"
         },
         {
           "key": "svg.elements.feGaussianBlur.edgeMode",
@@ -32375,15 +32413,15 @@
           "key": "svg.elements.feGaussianBlur.in",
           "baseline": "high",
           "baselineLowDate": "≤2018-10-02",
-          "eligible": false,
-          "eligibility": "after-cutoff"
+          "eligible": true,
+          "eligibility": "within-cutoff"
         },
         {
           "key": "svg.elements.feGaussianBlur.stdDeviation",
           "baseline": "high",
           "baselineLowDate": "≤2018-10-02",
-          "eligible": false,
-          "eligibility": "after-cutoff"
+          "eligible": true,
+          "eligibility": "within-cutoff"
         },
         {
           "key": "svg.elements.feImage",
