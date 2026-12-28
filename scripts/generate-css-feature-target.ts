@@ -3,10 +3,13 @@ import { createHash } from "node:crypto";
 import { readFile, writeFile } from "node:fs/promises";
 
 const targetUrl = new URL("../compatibility/css-feature-target.json", import.meta.url);
-const cutoff = "2026-12-21";
+const cutoff = "2026-12-28";
 const sourceSha256 = "a9a628dadd5a907cbe2265e5563b0ce56b8825254a642c76d93c6d0da634b620";
+// WebDX also supplies inclusive upper bounds such as "≤2017-04-05".
+// Compare the bound, but preserve the original precision in the inventory.
+const lowDateBound = date => date?.replace(/^≤/u, "");
 const beforeCutoff = status => ["low", "high"].includes(status?.baseline)
-  && typeof status.baseline_low_date === "string" && status.baseline_low_date <= cutoff;
+  && typeof status.baseline_low_date === "string" && lowDateBound(status.baseline_low_date) <= cutoff;
 
 function summarize(features) {
   const keys = new Set(features.flatMap(feature => feature.branches.map(branch => branch.key)));
@@ -43,7 +46,7 @@ if (sourcePath) {
         baselineLowDate: status?.baseline_low_date ?? null,
         eligible: beforeCutoff(status),
         eligibility: !status ? "undated" : beforeCutoff(status) ? "within-cutoff"
-          : status.baseline_low_date > cutoff ? "after-cutoff" : "not-baseline",
+          : lowDateBound(status.baseline_low_date) > cutoff ? "after-cutoff" : "not-baseline",
       };
     }),
   }));
@@ -74,10 +77,10 @@ assert.equal(manifest.schemaVersion, 1);
 assert.equal(manifest.cutoff, cutoff);
 assert.equal(manifest.source.dataSha256, sourceSha256);
 assert.equal(manifest.source.version, "3.51.0");
-assert.equal(manifest.features.length, 346);
+assert.equal(manifest.features.length, 347);
 assert.equal(new Set(manifest.features.map(feature => feature.id)).size, manifest.features.length);
 for (const feature of manifest.features) {
-  assert.ok(feature.branches.some(branch => branch.eligible) || feature.baselineLowDate && feature.baselineLowDate <= cutoff, feature.id);
+  assert.ok(feature.branches.some(branch => branch.eligible) || feature.baselineLowDate && lowDateBound(feature.baselineLowDate) <= cutoff, feature.id);
   assert.equal(new Set(feature.branches.map(branch => branch.key)).size, feature.branches.length);
   for (const branch of feature.branches) {
     assert.equal(branch.eligible, beforeCutoff({ baseline: branch.baseline, baseline_low_date: branch.baselineLowDate }), branch.key);

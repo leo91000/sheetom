@@ -5604,6 +5604,278 @@
       "kind": "selector",
       "value": "li::after::marker",
       "invalidValue": "li::marker:hover"
+    },
+    {
+      "id": "svg.fill.none",
+      "root": "css.properties.fill",
+      "kind": "declaration",
+      "property": "fill",
+      "value": "none",
+      "invalidValue": "none red"
+    },
+    {
+      "id": "svg.fill.url",
+      "root": "css.properties.fill",
+      "kind": "declaration",
+      "property": "fill",
+      "value": "url(\"#ink\") red",
+      "invalidValue": "url(\"#ink\") 1px"
+    },
+    {
+      "id": "svg.fill-opacity",
+      "root": "css.properties.fill-opacity",
+      "kind": "declaration",
+      "property": "fill-opacity",
+      "value": "50%",
+      "invalidValue": "2px"
+    },
+    {
+      "id": "svg.fill-rule.evenodd",
+      "root": "css.properties.fill-rule",
+      "kind": "declaration",
+      "property": "fill-rule",
+      "value": "evenodd",
+      "invalidValue": "even-odd"
+    },
+    {
+      "id": "svg.fill-rule.nonzero",
+      "root": "css.properties.fill-rule",
+      "kind": "declaration",
+      "property": "fill-rule",
+      "value": "nonzero",
+      "invalidValue": "nonzero evenodd"
+    },
+    {
+      "id": "svg.marker.none",
+      "root": "css.properties.marker",
+      "kind": "declaration",
+      "property": "marker",
+      "value": "none",
+      "invalidValue": "none none"
+    },
+    {
+      "id": "svg.marker.url",
+      "root": "css.properties.marker",
+      "kind": "declaration",
+      "property": "marker",
+      "value": "url(\"#dot\")",
+      "invalidValue": "url(\"#dot\") none"
+    },
+    {
+      "id": "svg.marker-end",
+      "root": "css.properties.marker-end",
+      "kind": "declaration",
+      "property": "marker-end",
+      "value": "none",
+      "invalidValue": "red"
+    },
+    {
+      "id": "svg.marker-mid",
+      "root": "css.properties.marker-mid",
+      "kind": "declaration",
+      "property": "marker-mid",
+      "value": "none",
+      "invalidValue": "auto"
+    },
+    {
+      "id": "svg.marker-start",
+      "root": "css.properties.marker-start",
+      "kind": "declaration",
+      "property": "marker-start",
+      "value": "none",
+      "invalidValue": "1px"
+    },
+    {
+      "id": "svg.stop-color.currentcolor",
+      "root": "css.properties.stop-color",
+      "kind": "declaration",
+      "property": "stop-color",
+      "value": "currentColor",
+      "invalidValue": "none"
+    },
+    {
+      "id": "svg.stop-color.transparent",
+      "root": "css.properties.stop-color",
+      "kind": "declaration",
+      "property": "stop-color",
+      "value": "transparent",
+      "invalidValue": "url(\"#ink\")"
+    },
+    {
+      "id": "svg.stop-opacity",
+      "root": "css.properties.stop-opacity",
+      "kind": "declaration",
+      "property": "stop-opacity",
+      "value": "0.4",
+      "invalidValue": "30deg"
+    },
+    {
+      "id": "svg.stroke.none",
+      "root": "css.properties.stroke",
+      "kind": "declaration",
+      "property": "stroke",
+      "value": "none",
+      "invalidValue": "none red"
+    },
+    {
+      "id": "svg.stroke.url",
+      "root": "css.properties.stroke",
+      "kind": "declaration",
+      "property": "stroke",
+      "value": "url(\"#ink\") blue",
+      "invalidValue": "url(\"#ink\") 1px"
+    },
+    {
+      "id": "svg.stroke-dasharray.none",
+      "root": "css.properties.stroke-dasharray",
+      "kind": "declaration",
+      "property": "stroke-dasharray",
+      "value": "none",
+      "invalidValue": "none 2"
+    },
+    {
+      "id": "svg.stroke-dasharray.list",
+      "root": "css.properties.stroke-dasharray",
+      "kind": "declaration",
+      "property": "stroke-dasharray",
+      "value": "2px, 5%, 3",
+      "invalidValue": "1px, -2px"
+    },
+    {
+      "id": "svg.stroke-dashoffset",
+      "root": "css.properties.stroke-dashoffset",
+      "kind": "declaration",
+      "property": "stroke-dashoffset",
+      "value": "-3px",
+      "invalidValue": "2s"
+    },
+    {
+      "id": "svg.stroke-linecap.butt",
+      "root": "css.properties.stroke-linecap",
+      "kind": "declaration",
+      "property": "stroke-linecap",
+      "value": "butt",
+      "invalidValue": "flat"
+    },
+    {
+      "id": "svg.stroke-linecap.round",
+      "root": "css.properties.stroke-linecap",
+      "kind": "declaration",
+      "property": "stroke-linecap",
+      "value": "round",
+      "invalidValue": "round butt"
+    },
+    {
+      "id": "svg.stroke-linecap.square",
+      "root": "css.properties.stroke-linecap",
+      "kind": "declaration",
+      "property": "stroke-linecap",
+      "value": "square",
+      "invalidValue": "bevel"
+    },
+    {
+      "id": "svg.stroke-linejoin.bevel",
+      "root": "css.properties.stroke-linejoin",
+      "kind": "declaration",
+      "property": "stroke-linejoin",
+      "value": "bevel",
+      "invalidValue": "square"
+    },
+    {
+      "id": "svg.stroke-linejoin.miter",
+      "root": "css.properties.stroke-linejoin",
+      "kind": "declaration",
+      "property": "stroke-linejoin",
+      "value": "miter",
+      "invalidValue": "miter 3"
+    },
+    {
+      "id": "svg.stroke-linejoin.round",
+      "root": "css.properties.stroke-linejoin",
+      "kind": "declaration",
+      "property": "stroke-linejoin",
+      "value": "round",
+      "invalidValue": "butt"
+    },
+    {
+      "id": "svg.stroke-miterlimit",
+      "root": "css.properties.stroke-miterlimit",
+      "kind": "declaration",
+      "property": "stroke-miterlimit",
+      "value": "4",
+      "invalidValue": "-1"
+    },
+    {
+      "id": "svg.stroke-opacity",
+      "root": "css.properties.stroke-opacity",
+      "kind": "declaration",
+      "property": "stroke-opacity",
+      "value": "0.75",
+      "invalidValue": "5px"
+    },
+    {
+      "id": "svg.stroke-width",
+      "root": "css.properties.stroke-width",
+      "kind": "declaration",
+      "property": "stroke-width",
+      "value": "2px",
+      "invalidValue": "-1px"
+    },
+    {
+      "id": "svg.text-anchor.start",
+      "root": "css.properties.text-anchor",
+      "kind": "declaration",
+      "property": "text-anchor",
+      "value": "start",
+      "invalidValue": "left"
+    },
+    {
+      "id": "svg.text-anchor.middle",
+      "root": "css.properties.text-anchor",
+      "kind": "declaration",
+      "property": "text-anchor",
+      "value": "middle",
+      "invalidValue": "center"
+    },
+    {
+      "id": "svg.text-anchor.end",
+      "root": "css.properties.text-anchor",
+      "kind": "declaration",
+      "property": "text-anchor",
+      "value": "end",
+      "invalidValue": "right"
+    },
+    {
+      "id": "svg.stroke-miterlimit.fraction",
+      "root": "css.properties.stroke-miterlimit",
+      "kind": "declaration",
+      "property": "stroke-miterlimit",
+      "value": "0.5",
+      "invalidValue": "2px"
+    },
+    {
+      "id": "svg.stroke-dasharray.calc",
+      "root": "css.properties.stroke-dasharray",
+      "kind": "declaration",
+      "property": "stroke-dasharray",
+      "value": "calc(-1px) 2",
+      "invalidValue": "1 -2"
+    },
+    {
+      "id": "svg.stroke-dasharray.mixed",
+      "root": "css.properties.stroke-dasharray",
+      "kind": "declaration",
+      "property": "stroke-dasharray",
+      "value": "calc(2% + 1px) 1",
+      "invalidValue": "2, 1 -3%"
+    },
+    {
+      "id": "svg.stroke-dasharray.number",
+      "root": "css.properties.stroke-dasharray",
+      "kind": "declaration",
+      "property": "stroke-dasharray",
+      "value": "1, calc(1 + 1)",
+      "invalidValue": "1, calc(2s)"
     }
   ]
 }

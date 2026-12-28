@@ -208,3 +208,4 @@ accepted. New ADRs should declare `status: accepted` or a supported
 | 0197 | [Reify Typed OM from owned CSS syntax](./0197-reify-typed-om-from-owned-css-syntax.md) | accepted |
 | 0198 | [Validate anchor conditions and transition types](./0198-validate-anchor-conditions-and-transition-types.md) | accepted |
 | 0199 | [Author scoped random values and decoration insets](./0199-author-scoped-random-and-decoration-insets.md) | accepted |
+| 0200 | [Include bounded Baseline dates and validate SVG dashes](./0200-include-bounded-baseline-dates-and-validate-svg-dashes.md) | accepted |
