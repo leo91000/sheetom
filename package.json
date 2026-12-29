@@ -71,8 +71,8 @@
     "conformance:validate": "node scripts/validate-conformance.ts",
     "conformance:drift": "node scripts/check-wpt-drift.ts",
     "conformance:record": "node scripts/record-compatibility.ts",
-    "docs:build": "typedoc",
-    "docs:check": "node scripts/check-documentation.ts && typedoc --emit none",
+    "docs:build": "node scripts/patch-typedoc-minimatch.mjs && typedoc",
+    "docs:check": "node scripts/patch-typedoc-minimatch.mjs && node scripts/check-documentation.ts && typedoc --emit none",
     "fuzz": "vitest run --project fuzz",
     "generate:engine-abi": "node scripts/engine-abi.ts --check",
     "generate:css-style-declaration-types": "node scripts/generate-css-style-declaration-types.ts --check",
@@ -183,5 +183,10 @@
       "x86_64-apple-darwin",
       "aarch64-apple-darwin"
     ]
+  },
+  "overrides": {
+    "typedoc": {
+      "minimatch": "11.0.28"
+    }
   }
 }
